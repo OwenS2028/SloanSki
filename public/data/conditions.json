@@ -1,0 +1,2031 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-05T20:38:23.028Z",
+  "resorts": {
+    "killington": {
+      "snowfall_24h": {
+        "value": 3,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "snowfall_48h": {
+        "value": 5,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_snowfall_weekend": {
+        "value": 6,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T17:38:23.028Z",
+        "missing_reason": null,
+        "period_start": "2026-10-05",
+        "period_end": "2026-10-11"
+      },
+      "base_depth": {
+        "value": 18,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "open_trails": {
+        "value": 62,
+        "unit": "trails",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "temperature": {
+        "value": 24,
+        "unit": "°F",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T19:38:23.028Z",
+        "missing_reason": null
+      },
+      "iciness": {
+        "value": "low",
+        "unit": null,
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_daily": [
+        {
+          "date": "2026-10-05",
+          "snowfall": {
+            "value": 2,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 30,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 15,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-06",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 31,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 16,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-07",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0.2,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 32,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 17,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-08",
+          "snowfall": {
+            "value": 2,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 33,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 18,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 19,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-09",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 34,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 19,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-10",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 35,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 20,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-11",
+          "snowfall": {
+            "value": 2,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 36,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 21,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        }
+      ]
+    },
+    "stowe": {
+      "snowfall_24h": {
+        "value": 4,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "snowfall_48h": {
+        "value": 7,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_snowfall_weekend": {
+        "value": 6,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T17:38:23.028Z",
+        "missing_reason": null,
+        "period_start": "2026-10-05",
+        "period_end": "2026-10-11"
+      },
+      "base_depth": {
+        "value": 22,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "open_trails": {
+        "value": 58,
+        "unit": "trails",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "temperature": {
+        "value": 19,
+        "unit": "°F",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T19:38:23.028Z",
+        "missing_reason": null
+      },
+      "iciness": {
+        "value": "low",
+        "unit": null,
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_daily": [
+        {
+          "date": "2026-10-05",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 29,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 14,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-06",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 30,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 15,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-07",
+          "snowfall": {
+            "value": 3,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0.2,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 31,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 16,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-08",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 32,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 17,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 19,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-09",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 33,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 18,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-10",
+          "snowfall": {
+            "value": 3,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 34,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 19,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-11",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 35,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 20,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        }
+      ]
+    },
+    "sunday-river": {
+      "snowfall_24h": {
+        "value": 0,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "snowfall_48h": {
+        "value": 1,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_snowfall_weekend": {
+        "value": 8,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T17:38:23.028Z",
+        "missing_reason": null,
+        "period_start": "2026-10-05",
+        "period_end": "2026-10-11"
+      },
+      "base_depth": {
+        "value": 15,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "open_trails": {
+        "value": 70,
+        "unit": "trails",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T00:38:23.028Z",
+        "missing_reason": null
+      },
+      "temperature": {
+        "value": 27,
+        "unit": "°F",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T19:38:23.028Z",
+        "missing_reason": null
+      },
+      "iciness": {
+        "value": "moderate",
+        "unit": null,
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_daily": [
+        {
+          "date": "2026-10-05",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 28,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 13,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-06",
+          "snowfall": {
+            "value": 4,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 29,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 14,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-07",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0.2,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 30,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 15,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-08",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 31,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 16,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 19,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-09",
+          "snowfall": {
+            "value": 4,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 32,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 17,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-10",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 33,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 18,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-11",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 34,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 19,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        }
+      ]
+    },
+    "loon": {
+      "snowfall_24h": {
+        "value": 1,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "snowfall_48h": {
+        "value": 2,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_snowfall_weekend": {
+        "value": 15,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T17:38:23.028Z",
+        "missing_reason": null,
+        "period_start": "2026-10-05",
+        "period_end": "2026-10-11"
+      },
+      "base_depth": {
+        "value": 12,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "open_trails": {
+        "value": 30,
+        "unit": "trails",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "temperature": {
+        "value": 30,
+        "unit": "°F",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T19:38:23.028Z",
+        "missing_reason": null
+      },
+      "iciness": {
+        "value": "moderate",
+        "unit": null,
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_daily": [
+        {
+          "date": "2026-10-05",
+          "snowfall": {
+            "value": 5,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 27,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 12,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-06",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 28,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 13,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-07",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0.2,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 29,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 14,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-08",
+          "snowfall": {
+            "value": 5,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 30,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 15,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 19,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-09",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 31,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 16,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": null,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": null,
+            "missing_reason": "Mock gap: forecast had no wind for this day"
+          }
+        },
+        {
+          "date": "2026-10-10",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 32,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 17,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-11",
+          "snowfall": {
+            "value": 5,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 33,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 18,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        }
+      ]
+    },
+    "wachusett": {
+      "snowfall_24h": {
+        "value": 0,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "snowfall_48h": {
+        "value": 0,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_snowfall_weekend": {
+        "value": 12,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T17:38:23.028Z",
+        "missing_reason": null,
+        "period_start": "2026-10-05",
+        "period_end": "2026-10-11"
+      },
+      "base_depth": {
+        "value": null,
+        "unit": "in",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": null,
+        "missing_reason": "Mock gap: resort report did not list a base depth"
+      },
+      "open_trails": {
+        "value": 12,
+        "unit": "trails",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "temperature": {
+        "value": 34,
+        "unit": "°F",
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T19:38:23.028Z",
+        "missing_reason": null
+      },
+      "iciness": {
+        "value": "high",
+        "unit": null,
+        "source": "mock",
+        "source_url": null,
+        "fetched_at": "2026-10-05T20:38:23.028Z",
+        "observed_at": "2026-10-05T16:38:23.028Z",
+        "missing_reason": null
+      },
+      "forecast_daily": [
+        {
+          "date": "2026-10-05",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 26,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 11,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-06",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 27,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 12,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-07",
+          "snowfall": {
+            "value": 6,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0.2,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 28,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 13,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-08",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 29,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 14,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 19,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-09",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 30,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 15,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 10,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-10",
+          "snowfall": {
+            "value": 6,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 31,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 16,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 13,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        },
+        {
+          "date": "2026-10-11",
+          "snowfall": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "rain": {
+            "value": 0,
+            "unit": "in",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_high": {
+            "value": 32,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "temp_low": {
+            "value": 17,
+            "unit": "°F",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          },
+          "wind_speed": {
+            "value": 16,
+            "unit": "mph",
+            "source": "mock",
+            "source_url": null,
+            "fetched_at": "2026-10-05T20:38:23.028Z",
+            "observed_at": "2026-10-05T17:38:23.028Z",
+            "missing_reason": null
+          }
+        }
+      ]
+    }
+  }
+}

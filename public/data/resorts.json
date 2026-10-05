@@ -1,0 +1,47 @@
+[
+  {
+    "id": "killington",
+    "name": "Killington Resort",
+    "state": "VT",
+    "lat": 43.6262,
+    "lon": -72.7965,
+    "website": "https://www.killington.com",
+    "total_trails": 155
+  },
+  {
+    "id": "stowe",
+    "name": "Stowe Mountain Resort",
+    "state": "VT",
+    "lat": 44.5303,
+    "lon": -72.7814,
+    "website": "https://www.stowe.com",
+    "total_trails": 116
+  },
+  {
+    "id": "sunday-river",
+    "name": "Sunday River",
+    "state": "ME",
+    "lat": 44.4734,
+    "lon": -70.8568,
+    "website": "https://www.sundayriver.com",
+    "total_trails": 135
+  },
+  {
+    "id": "loon",
+    "name": "Loon Mountain",
+    "state": "NH",
+    "lat": 44.0364,
+    "lon": -71.6215,
+    "website": "https://www.loonmtn.com",
+    "total_trails": 61
+  },
+  {
+    "id": "wachusett",
+    "name": "Wachusett Mountain",
+    "state": "MA",
+    "lat": 42.5031,
+    "lon": -71.8865,
+    "website": "https://www.wachusett.com",
+    "total_trails": 27
+  }
+]
