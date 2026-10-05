@@ -66,7 +66,7 @@ SloanSki/
 ├── public/
 │   └── data/
 │       ├── resorts.json      # static resort info, edited by hand
-│       └── conditions.json   # generated; only the pipeline writes this
+│       └── conditions.json   # generated; only the pipeline writes this (not tracked by git)
 └── src/
     ├── main.jsx              # starts React
     ├── App.jsx               # loads both JSON files, lists the resorts
@@ -86,6 +86,8 @@ npm install
 ```
 
 Downloads React and Vite into `node_modules/`. Only needed once, or after dependencies change.
+
+`conditions.json` is **not stored in git**, because the pipeline rewrites it completely on every pull. On a fresh copy of the project, the page shows "missing data" until you pull data once, with the command below or the button on the page.
 
 ```bash
 npm run pipeline
