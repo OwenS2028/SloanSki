@@ -67,18 +67,79 @@ Starts the site at http://localhost:5173. It reloads automatically when you edit
 
 ### `resorts.json`: static resort info
 
-A list of resorts. These details rarely change and are edited by hand.
+A list of every New England ski area that meets the inclusion rule below. These details rarely change and are edited by hand. The list was researched on 2026-10-05.
+
+#### Inclusion rule
+
+A ski area is in `resorts.json` if, as of the date checked, **all** of these are true:
+
+1. **It's in New England** (ME, NH, VT, MA, CT or RI). Its base area and mailing address are in one of those states.
+2. **It has at least one chairlift or gondola.** Surface lifts (T-bars, J-bars, rope tows, magic carpets) don't count.
+3. **It publishes a snow/conditions report.** Either the resort posts one on its own website, or a *trusted* third-party service carries it. Trusted means the resort submits the data itself (not user-submitted or estimated), and the service has dated updates from the 2025–26 season. Facebook posts don't count.
+4. **It's open to the public and expected to operate in 2026–27.** The evidence is 2026–27 passes on sale or an announced opening. Recent sales, ownership changes and reopenings don't matter as long as it's going to be open.
+
+Everything else found during research is listed under [Excluded or uncertain](#excluded-or-uncertain), with the reason.
+
+#### Fields
 
 | Field | Meaning |
 |---|---|
-| `id` | Short, permanent key that links this resort to its entry in `conditions.json`. Never change it, even if the name changes. |
-| `name` | Name shown on the page |
-| `state` | Two-letter code. New England only: VT, NH, ME, MA, CT, RI |
-| `lat`, `lon` | Location in decimal degrees (used later to look up forecasts) |
+| `id` | Short, permanent, lowercase-hyphenated key that links this resort to its entry in `conditions.json`. Never change it, even if the name changes. |
+| `name` | Current official name |
+| `state` | Two-letter code: ME, NH, VT, MA, CT or RI |
+| `lat`, `lon` | A point roughly mid-mountain, used later for weather lookups. **Computed**: the midpoint of `summit_point` and `base_point`. |
+| `summit_elevation_ft` | Highest **lift-served** point, in feet. Hike-to peaks don't count. |
+| `base_elevation_ft` | Lowest lift-served base, in feet, as the resort or its best source states it. This can be lower than the main lodge (Killington's Skyeship base, for example). |
+| `total_trails` | Total trails as the resort publishes it. Resorts count differently (some include glades, some don't); `notes` says which when known. |
 | `website` | Resort homepage |
-| `total_trails` | Total trails on the mountain, so open trails can be shown as "42 of 155" |
+| `snow_report_url` | The page where daily conditions are posted. This is what later data-source work will read. |
+| `snow_report_kind` | `"official"` (the resort's own site) or `"third_party"` (a trusted service, per rule 3) |
+| `summit_point` | `{lat, lon}` of the top of the lift-served terrain, usually the top station of the highest lift |
+| `base_point` | `{lat, lon}` of the main base lodge |
+| `source` | The URL each fact came from, one entry per field. `lat_lon` says it was computed. |
+| `confidence` | `"high"`, `"medium"` or `"low"` for each researched value (see below) |
+| `notes` | Plain-English notes on anything null, conflicting or judgment-based |
+| `verified` | `false` until a person has checked the entry by hand and flipped it to `true` |
 
-> ⚠ The five placeholder resorts' coordinates and trail counts are **approximate** and have not been verified. Check them against each resort's website before relying on them.
+#### How the values were checked
+
+- **The rule for missing values.** If a value couldn't be confirmed, it's `null` with a note. We don't guess.
+- **Confidence.**
+  - `high`: the resort's own figure, consistent with other sources.
+  - `medium`: from a secondary source (usually Wikipedia), or a minor conflict between sources.
+  - `low`: weak sourcing or a significant conflict.
+- **Elevation cross-check.** Every stated summit and base elevation was compared with the [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) ground elevation at that resort's `summit_point` and `base_point`. Where a published figure differed by more than 150 ft and nothing explained the difference, it was set to `null`. A lower separate base area is one such explanation. The USGS readings are only used as a check and appear in `notes`; they are never stored as the value.
+- **Sources.** Coordinates come from OpenStreetMap lift stations, peaks and lodge buildings; `source` links the exact map feature.
+
+#### Excluded or uncertain
+
+**Have a chairlift but excluded:**
+
+| Area | State | Reason |
+|---|---|---|
+| Catamount | NY/MA line | Mailing address is Hillsdale, NY, and Wikipedia lists it under New York. Rule 1. |
+| Hermon Mountain | ME | HERMON_REASON |
+| Ski Quechee | VT | 2026–27 operation not confirmed. It's an amenity of the Quechee Lakes community that also sells public tickets. Rule 4. |
+| Campton Mountain | NH | Semi-private (Waterville Estates community), no conditions report, 2026–27 not confirmed. Rules 3 and 4. |
+| Hermitage Club at Haystack | VT | Private, members only. Rule 4. |
+| Easton Ski Area (Eaglebrook School) | MA | Private, for school students and faculty only. Rule 4. |
+| Lakeridge | CT | Private, for residents of the Lakeridge community only. Rule 4. |
+| Woodbury Ski Area | CT | Closed since 2016; property sold in 2024 with no plans to reopen |
+| Ski Blandford | MA | Closed permanently in 2020 |
+| Eaton Mountain | ME | Closed since 2018–19 |
+| The Balsams Wilderness | NH | Closed since 2011 |
+| Plymouth Notch | VT | Lifts not running since about 2018 |
+
+**Surface lifts only (rule 2).** These are small community, school, club and private hills. Several are open to the public and well loved, but none has a chairlift.
+
+- **ME:** Titcomb Mountain, Mt. Jefferson, Spruce Mountain, Lonesome Pine Trails, Quoggy Jo, Baker Mountain, Powderhouse Hill, Pinnacle Ski Club, Millinocket town hill, Quarry Road Trails, O'Connor slope (Kents Hill School), Caribou High School slope
+- **NH:** Abenaki, Arrowhead, Storrs Hill, Veterans Memorial Recreation Area, Kanc Rec Area, Mount Eustis, Red Hill Outing Club, Proctor Academy, Rowell Hill, Clancy Mountain (Cardigan Mountain School), Norm Wight Ski Area (Dublin School), Mount Prospect (dormant since 2020–21)
+- **VT:** Ascutney Outdoors, Brattleboro Ski Hill, Bellows Falls Ski Tow, Cochran's, Hard'Ack, Harrington Hill, Lyndon Outing Club, Northeast Slopes, Chapman Hill, Cosmic Hill, Gebbies' Maplehurst Farm, Grill Hill, High Pond, Hitching Post Farm, Pine Mountain, Seaver Hill, Vermont Academy, Vermont Tech (Sunset Hill)
+- **MA:** Mount Greylock Ski Club, Waidlich Family Tow, Osceola Park (likely closed)
+
+**Not separate entries:** Mittersill (part of Cannon), Carinthia (part of Mount Snow), Mt Ellen (part of Sugarbush), and Highland Mountain Bike Park (its chairlift runs only for summer biking).
+
+**Changes since the research date.** This list reflects 2026-10-05. Resorts open, close and sell, so re-check the excluded list each fall.
 
 ### `conditions.json`: generated conditions
 
