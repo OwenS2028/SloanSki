@@ -60,14 +60,23 @@ function MetricRow({ label, metric, now, totalTrails }) {
           </div>
         )}
       </td>
-      <td>{metric?.source ?? '—'}</td>
+      <td><SourceLink metric={metric} /></td>
       <td>
-        {metric?.observed_at ? 'observed ' : 'fetched '}
-        {formatAge(referenceTime(metric), now)}
+        {referenceTime(metric)
+          ? `${metric.observed_at ? 'observed' : 'fetched'} ${formatAge(referenceTime(metric), now)}`
+          : 'not fetched'}
         <StaleLabel reason={reason} />
       </td>
     </tr>
   );
+}
+
+// The source name, linked to the exact page or file the value came from (if any),
+// so any number on the page can be checked by hand in one click.
+function SourceLink({ metric }) {
+  if (!metric) return '—';
+  if (!metric.source_url) return metric.source;
+  return <a href={metric.source_url} target="_blank" rel="noreferrer">{metric.source}</a>;
 }
 
 function ForecastCell({ metric, now }) {
@@ -130,7 +139,11 @@ export default function ResortCard({ resort, conditions, now }) {
         </table>
       )}
       {forecast.length > 0 && (
-        <p className="muted">Forecast issued {formatAge(forecast[0].snowfall?.observed_at, now)}</p>
+        <p className="muted">
+          Forecast {forecast[0].snowfall?.observed_at ? 'issued' : 'fetched'}{' '}
+          {formatAge(referenceTime(forecast[0].snowfall), now)} · source:{' '}
+          <SourceLink metric={forecast[0].snowfall} />
+        </p>
       )}
     </section>
   );

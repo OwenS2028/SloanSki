@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "pipeline": "node pipeline/build-conditions.js",
+    "pipeline:mock": "node pipeline/build-conditions.js --mock",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "geotiff": "^3.0.5",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

@@ -2,7 +2,9 @@
 // These only look at timestamps. They never read or change a condition's value
 // beyond checking whether it is null.
 
-export const STALE_AFTER_HOURS = 12;
+// Used only if a metric doesn't say its own limit. Each metric normally carries
+// stale_after_hours, set by the pipeline, which knows how often each source updates.
+export const DEFAULT_STALE_AFTER_HOURS = 12;
 
 // Prefer when the source says the measurement was taken; fall back to when we fetched it.
 export function referenceTime(metric) {
@@ -29,6 +31,7 @@ export function staleReason(metric, now) {
   if (metric.value === null) return 'missing';
   const hours = ageInHours(referenceTime(metric), now);
   if (hours === null) return 'no timestamp';
-  if (hours > STALE_AFTER_HOURS) return `older than ${STALE_AFTER_HOURS}h`;
+  const limit = metric.stale_after_hours ?? DEFAULT_STALE_AFTER_HOURS;
+  if (hours > limit) return `older than ${limit}h`;
   return null;
 }

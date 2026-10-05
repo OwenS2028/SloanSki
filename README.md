@@ -2,7 +2,7 @@
 
 Ranks New England ski resorts by current conditions so MIT Sloan students can pick where to ski each weekend.
 
-> **Status:** all conditions are still **mock data**. Data sources have been chosen (see [Data sources](#data-sources)), but the fetchers and the ranking formula are later steps.
+> **Status:** the pipeline fetches **real** weather and new-snow data (see [Data sources](#data-sources)). Open trails and base depth are empty until a licensed source is available. Iciness and the ranking formula are later steps.
 
 ## How it works
 
@@ -13,14 +13,14 @@ The project has two halves that never talk to each other directly. The only thin
           (gathers data)                       (every number lives here)                (only displays)
 ```
 
-1. **The data pipeline** (`pipeline/`) is a script that gathers conditions for every resort and writes them to `public/data/conditions.json`. Eventually it will run on a schedule and fetch real data; for now it writes made-up values.
+1. **The data pipeline** (`pipeline/`) is a script that gathers conditions for every resort and writes them to `public/data/conditions.json`. Each data source has its own file in `pipeline/sources/`. Eventually the pipeline will run on a schedule; for now you run it by hand.
 2. **The frontend** (`src/`) is a web page built with React. It reads the JSON files and shows them. It **never calculates or changes a condition value**: every number you see on the page is in the JSON, so you can open the file and check it by hand.
 
 The frontend does work out one thing on its own: how old each value is and whether to flag it as stale. That comes from timestamps, not from the conditions themselves.
 
 ## Data sources
 
-Chosen 2026-10-05. Not yet implemented; the pipeline still writes mock data.
+Chosen and implemented 2026-10-05.
 
 | Metric | Source | Notes |
 |---|---|---|
@@ -51,7 +51,16 @@ SloanSki/
 ├── vite.config.js            # settings for Vite, the dev server/build tool
 ├── index.html                # page shell; React draws everything inside <div id="root">
 ├── pipeline/
-│   └── build-conditions.js   # reads resorts.json, writes conditions.json (mock for now)
+│   ├── build-conditions.js   # the coordinator: calls each source, checks, writes conditions.json
+│   ├── sources/
+│   │   ├── open-meteo.js     # 7-day forecast + current temperature
+│   │   ├── nohrsc.js         # NOAA observed 24h/48h snowfall
+│   │   └── mock.js           # made-up data for offline work (npm run pipeline:mock)
+│   ├── derived.js            # values the pipeline calculates (weekend snow total) + placeholders
+│   ├── metric.js             # builds every metric in the standard shape
+│   ├── validate.js           # safety checks on resorts.json and conditions.json
+│   ├── dates.js              # Eastern-time calendar helpers
+│   └── http.js               # downloads with a timeout and retries
 ├── public/
 │   └── data/
 │       ├── resorts.json      # static resort info, edited by hand
@@ -79,7 +88,13 @@ Downloads React and Vite into `node_modules/`. Only needed once, or after depend
 npm run pipeline
 ```
 
-Regenerates `public/data/conditions.json`. Mock timestamps are relative to when you run it, so re-run this if the page shows everything as stale.
+Fetches real data and rewrites `public/data/conditions.json`. It takes about 30 seconds. It prints ✓ or ✗ for each source: if a source fails, its values become `null` with the reason, and everything else is still written.
+
+To work offline, or to see the stale flags in action, use made-up data instead (the page shows a MOCK DATA banner):
+
+```bash
+npm run pipeline:mock
+```
 
 ```bash
 npm run dev
@@ -171,6 +186,7 @@ Everything else found during research is listed under [Excluded or uncertain](#e
 {
   "schema_version": 1,
   "generated_at": "2026-10-05T20:15:00Z",
+  "mock": false,
   "resorts": {
     "killington": { "snowfall_24h": { ... }, "forecast_daily": [ ... ], ... }
   }
@@ -180,6 +196,7 @@ Everything else found during research is listed under [Excluded or uncertain](#e
 | Field | Meaning |
 |---|---|
 | `schema_version` | Version of this file's format. Bumped if the shape changes, so the page can warn if it's out of date. |
+| `mock` | `true` if the file was made by `npm run pipeline:mock`. The page shows a warning banner. |
 | `generated_at` | When the pipeline wrote the file (UTC) |
 | `resorts` | Conditions for each resort, looked up by the resort's `id` |
 
@@ -189,13 +206,14 @@ Every value in the file, current or forecast, uses this same shape:
 
 ```json
 {
-  "value": 3,
+  "value": 0.8,
   "unit": "in",
-  "source": "mock",
-  "source_url": null,
-  "fetched_at": "2026-10-05T20:15:00Z",
-  "observed_at": "2026-10-05T16:00:00Z",
-  "missing_reason": null
+  "source": "NOAA National Snowfall Analysis v2",
+  "source_url": "https://www.nohrsc.noaa.gov/snowfall_v2/data/202602/sfav2_CONUS_24h_2026021512.tif",
+  "fetched_at": "2026-02-15T16:05:00.000Z",
+  "observed_at": "2026-02-15T12:00:00.000Z",
+  "missing_reason": null,
+  "stale_after_hours": 18
 }
 ```
 
@@ -203,11 +221,12 @@ Every value in the file, current or forecast, uses this same shape:
 |---|---|
 | `value` | The number, or a label for iciness. `null` if we don't have it. |
 | `unit` | `"in"`, `"°F"`, `"mph"`, `"trails"`, or `null` for labels |
-| `source` | Where the value came from (`"mock"` for now) |
+| `source` | Where the value came from, e.g. `"NOAA National Snowfall Analysis v2"` |
 | `source_url` | A link you can open to check the value, or `null` |
 | `fetched_at` | When the pipeline downloaded it |
 | `observed_at` | When the **source** says the measurement was taken (for forecasts: when the forecast was issued). `null` if the source doesn't say. |
 | `missing_reason` | Plain-English reason the value is missing. Required whenever `value` is `null`; otherwise `null`. |
+| `stale_after_hours` | How old the value may get before the page flags it. Set by the pipeline per source, because only the pipeline knows how often each source updates. |
 
 Why `observed_at` matters: once the pipeline runs on a schedule, `fetched_at` will always look recent, even if a resort hasn't updated its snow report in days. Ages are measured from `observed_at` when it's available, and from `fetched_at` when it isn't.
 
@@ -241,13 +260,21 @@ Each field except `date` is a metric object. The forecast stops at 7 days becaus
 
 The page highlights a value in red with a "⚠ STALE" label when it is:
 - **missing**: `value` is `null`, or the field isn't in the file at all
-- **old**: more than 12 hours since `observed_at` (or `fetched_at` if there's no `observed_at`)
+- **old**: more than `stale_after_hours` since `observed_at` (or `fetched_at` if there's no `observed_at`)
 - **untimestamped**: it has no timestamp, so its age is unknown
 
-The 12-hour limit is `STALE_AFTER_HOURS` in `src/freshness.js`.
+Each source sets its own limit, based on how often it updates:
 
-The mock data includes three deliberate problems so you can see the flags work: Sunday River's open trails are 20 hours old, Wachusett's base depth is missing, and one day of Loon's wind forecast is missing. Every other mock value is generated from the resort's position in the list.
+| Source | Limit | Why |
+|---|---|---|
+| NOAA new snowfall | 18h | A new map every 12h, plus a few hours for NOAA to publish it |
+| Open-Meteo current temperature | 6h | Temperature changes fast |
+| Open-Meteo forecasts | 12h | Forecasts update several times a day. Open-Meteo doesn't say when a forecast was issued, so the age is measured from `fetched_at`. |
+
+If a metric has no limit, the page uses 12h (`DEFAULT_STALE_AFTER_HOURS` in `src/freshness.js`).
+
+With `npm run pipeline:mock`, the made-up data includes three deliberate problems so you can see the flags work: Sunday River's open trails are 20 hours old, Wachusett's base depth is missing, and one day of Loon's wind forecast is missing. Every other mock value is generated from the resort's position in the list.
 
 ## Safety check in the pipeline
 
-Before writing, `build-conditions.js` checks that every metric has all seven fields, that the timestamps are valid, and that every `null` value has a `missing_reason`. If anything fails, it prints the problems and **does not overwrite** `conditions.json`, so the page keeps showing the last good file.
+Before writing, `build-conditions.js` checks that every metric has all eight fields, that the timestamps are valid, that `stale_after_hours` is positive, and that every `null` value has a `missing_reason`. If anything fails, it prints the problems and **does not overwrite** `conditions.json`, so the page keeps showing the last good file.
