@@ -1,14 +1,21 @@
 import { useEffect, useState } from 'react';
 import ResortCard from './ResortCard.jsx';
+import RefreshButton from './RefreshButton.jsx';
 import { formatAge } from './freshness.js';
 
 const SUPPORTED_SCHEMA_VERSION = 1;
+
+// True only while running `npm run dev`. Vite sets this; in the built site it is
+// false, so the button and its code are left out entirely.
+const IS_DEV = import.meta.env.DEV;
 
 // Downloads one JSON file from public/data. `cache: 'no-store'` makes the browser
 // always get the latest file instead of a saved copy.
 async function loadJson(path) {
   const response = await fetch(path, { cache: 'no-store' });
-  if (!response.ok) throw new Error(`Could not load ${path} (HTTP ${response.status})`);
+  // A missing file can come back as the HTML page instead of an error, so check the type too.
+  const isJson = response.headers.get('content-type')?.includes('json');
+  if (!response.ok || !isJson) throw new Error(`Could not load ${path} (missing or not JSON)`);
   return response.json();
 }
 
@@ -18,16 +25,22 @@ export default function App() {
   const [conditions, setConditions] = useState(null);
   const [error, setError] = useState(null);
   const [now, setNow] = useState(() => new Date());
+  // Bumped after each data pull; the effect below re-runs whenever it changes.
+  const [dataVersion, setDataVersion] = useState(0);
 
-  // Runs once when the page first appears: load both files at the same time.
+  // Load both files at the same time: when the page first appears, and again after each pull.
   useEffect(() => {
     Promise.all([loadJson('/data/resorts.json'), loadJson('/data/conditions.json')])
       .then(([resortsData, conditionsData]) => {
         setResorts(resortsData);
         setConditions(conditionsData);
+        setError(null);
+        setNow(new Date());
       })
       .catch((err) => setError(err.message));
-  }, []);
+  }, [dataVersion]);
+
+  const refreshButton = IS_DEV && <RefreshButton onRefreshed={() => setDataVersion((v) => v + 1)} />;
 
   // Update "now" every minute so the "3h ago" labels stay correct if the tab stays open.
   useEffect(() => {
@@ -35,7 +48,15 @@ export default function App() {
     return () => clearInterval(timer); // cleanup: stop the timer if this component goes away
   }, []);
 
-  if (error) return <p className="warning">Error: {error}</p>;
+  // Even when loading fails, show the button: pulling data is usually the fix.
+  if (error) {
+    return (
+      <main>
+        <p className="warning">Error: {error}</p>
+        {refreshButton}
+      </main>
+    );
+  }
   if (!resorts || !conditions) return <p>Loading…</p>;
 
   return (
@@ -44,6 +65,7 @@ export default function App() {
       <p className="muted">
         conditions.json generated {formatAge(conditions.generated_at, now)} ({conditions.generated_at})
       </p>
+      {refreshButton}
 
       {conditions.mock && (
         <p className="warning">

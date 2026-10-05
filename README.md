@@ -49,6 +49,8 @@ SloanSki/
 ├── README.md
 ├── package.json              # project dependencies + npm scripts (shortcuts like `npm run dev`)
 ├── vite.config.js            # settings for Vite, the dev server/build tool
+├── dev/
+│   └── pipeline-refresh-plugin.js  # dev-server-only: lets the page's button run the pipeline
 ├── index.html                # page shell; React draws everything inside <div id="root">
 ├── pipeline/
 │   ├── build-conditions.js   # the coordinator: calls each source, checks, writes conditions.json
@@ -69,6 +71,7 @@ SloanSki/
     ├── main.jsx              # starts React
     ├── App.jsx               # loads both JSON files, lists the resorts
     ├── ResortCard.jsx        # one resort: current conditions table + 7-day forecast table
+    ├── RefreshButton.jsx     # "Pull fresh data" button (only shown during npm run dev)
     └── freshness.js          # "how old is this?" and "is it stale?" helpers
 ```
 
@@ -101,6 +104,23 @@ npm run dev
 ```
 
 Starts the site at http://localhost:5173. It reloads automatically when you edit files. Press `Ctrl+C` to stop it.
+
+### Pulling fresh data
+
+For now, data is only fetched when you ask for it; nothing runs on a schedule. Either:
+- click **Pull fresh data** at the top of the page (while `npm run dev` is running), or
+- run `npm run pipeline` in a terminal.
+
+Both run exactly the same script.
+
+**How the button works.** A web page isn't allowed to run programs on your computer, but the Vite dev server is a Node program that can. The button sends `POST /api/refresh` to the dev server. A small plugin (`dev/pipeline-refresh-plugin.js`) runs `node pipeline/build-conditions.js` and sends back the ✓/✗ summary, and then the page reloads `conditions.json`. The page itself still only reads the JSON.
+
+**Safety rules the plugin follows:**
+- It only accepts requests from the dashboard page itself; other websites open in your browser can't trigger it.
+- It runs one pull at a time.
+- It exists only in dev mode, so the built site (`npm run build`) contains no button and no endpoint.
+
+Later the pipeline will run on a schedule (GitHub Actions), and that will replace the button.
 
 ## Data files
 
