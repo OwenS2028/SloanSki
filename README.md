@@ -2,7 +2,7 @@
 
 Ranks New England ski resorts by current conditions so MIT Sloan students can pick where to ski each weekend.
 
-> **Status:** skeleton only. All conditions are **mock data**. Real data sources and the ranking formula come in later steps.
+> **Status:** all conditions are still **mock data**. Data sources have been chosen (see [Data sources](#data-sources)), but the fetchers and the ranking formula are later steps.
 
 ## How it works
 
@@ -17,6 +17,30 @@ The project has two halves that never talk to each other directly. The only thin
 2. **The frontend** (`src/`) is a web page built with React. It reads the JSON files and shows them. It **never calculates or changes a condition value**: every number you see on the page is in the JSON, so you can open the file and check it by hand.
 
 The frontend does work out one thing on its own: how old each value is and whether to flag it as stale. That comes from timestamps, not from the conditions themselves.
+
+## Data sources
+
+Chosen 2026-10-05. Not yet implemented; the pipeline still writes mock data.
+
+| Metric | Source | Notes |
+|---|---|---|
+| `forecast_daily` (snow, rain, high/low, wind) | [Open-Meteo](https://open-meteo.com) forecast API | 7 days, at each resort's mid-mountain `lat`/`lon`. One request covers all resorts. |
+| `forecast_snowfall_weekend` | Open-Meteo | The pipeline adds up the daily snowfall from today through Sunday. |
+| `temperature` | Open-Meteo "current" value | A model estimate at mid-mountain, **not** a thermometer reading. |
+| `snowfall_24h`, `snowfall_48h` | [NOAA National Snowfall Analysis](https://www.nohrsc.noaa.gov/snowfall/) | Measured snowfall maps (weather stations + radar), published twice daily; the pipeline reads the value at each resort's point. Independent and consistent across resorts. Can undercount mountain snow, because most stations are in valleys. |
+| `iciness` | Computed by the pipeline from Open-Meteo's recent temperature and rain history | The formula is a later step. |
+| `base_depth`, `open_trails` | **None yet.** Written as `null` with the reason "No licensed source yet", plus a link to the resort's own `snow_report_url`. | The intended source is the [SnoCountry feed API](https://feeds.snocountry.net/): resort-submitted reports covering all 60 resorts, with a report timestamp. It needs a purchased key; access has been requested. |
+
+**Terms we've agreed to by using these:**
+- **Open-Meteo** is free for non-commercial use (no ads or subscriptions), under 10,000 calls a day, and requires the credit "Weather data by Open-Meteo.com" ([CC BY 4.0](https://open-meteo.com/en/licence)).
+- **NOAA** data is US government work and in the public domain.
+
+**Sources we considered and rejected:**
+- **National Weather Service API:** snowfall amounts only reach about 3.5 days ahead, which isn't far enough for weekend planning. We may use it later as a cross-check.
+- **Scraping resort websites directly:** it would take about 39 different parsers, and Vail, Alterra, Killington and Jiminy forbid automated collection in their terms.
+- **OnTheSnow:** its terms limit use to "strictly personal use". A dashboard shared with classmates goes beyond that.
+- **OpenSnow:** its API is for commercial partners only.
+- **skiresort.info:** it blocks automated crawlers.
 
 ## Folder structure
 
