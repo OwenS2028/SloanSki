@@ -67,7 +67,7 @@ Starts the site at http://localhost:5173. It reloads automatically when you edit
 
 ### `resorts.json`: static resort info
 
-A list of every New England ski area that meets the inclusion rule below. These details rarely change and are edited by hand. The list was researched on 2026-10-05.
+A list of every New England ski area that meets the inclusion rule below: **60 resorts** (ME 10, NH 19, VT 16, MA 10, CT 4, RI 1). These details rarely change and are edited by hand. The list was researched on 2026-10-05.
 
 #### Inclusion rule
 
@@ -118,7 +118,7 @@ Everything else found during research is listed under [Excluded or uncertain](#e
 | Area | State | Reason |
 |---|---|---|
 | Catamount | NY/MA line | Mailing address is Hillsdale, NY, and Wikipedia lists it under New York. Rule 1. |
-| Hermon Mountain | ME | HERMON_REASON |
+| Hermon Mountain | ME | No snow report on its own site and not in SnoCountry. OnTheSnow carries 2025–26 reports, but its listing has the wrong town and no website, so it couldn't be confirmed that the resort submits them. Rule 3. **Closest call on this list.** |
 | Ski Quechee | VT | 2026–27 operation not confirmed. It's an amenity of the Quechee Lakes community that also sells public tickets. Rule 4. |
 | Campton Mountain | NH | Semi-private (Waterville Estates community), no conditions report, 2026–27 not confirmed. Rules 3 and 4. |
 | Hermitage Club at Haystack | VT | Private, members only. Rule 4. |
@@ -222,7 +222,7 @@ The page highlights a value in red with a "⚠ STALE" label when it is:
 
 The 12-hour limit is `STALE_AFTER_HOURS` in `src/freshness.js`.
 
-The mock data includes three deliberate problems so you can see the flags work: Sunday River's open trails are 20 hours old, Wachusett's base depth is missing, and one day of Loon's wind forecast is missing.
+The mock data includes three deliberate problems so you can see the flags work: Sunday River's open trails are 20 hours old, Wachusett's base depth is missing, and one day of Loon's wind forecast is missing. Every other mock value is generated from the resort's position in the list.
 
 ## Safety check in the pipeline
 
