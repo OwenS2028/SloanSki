@@ -65,20 +65,31 @@ function upcomingDays() {
 
 // ---------- mock data ----------
 
-// Hand-written so the numbers are easy to recognize when you check the page.
+// Made-up values generated from each resort's position in the list, so every
+// resort gets different but repeatable numbers (same input -> same output).
 // A few values are deliberately missing or old so the stale flags have something to show.
-const MOCK_CURRENT = {
-  killington:     { snow24: 3, snow48: 5, base: 18, open: 62, temp: 24, ice: 'low' },
-  stowe:          { snow24: 4, snow48: 7, base: 22, open: 58, temp: 19, ice: 'low' },
-  'sunday-river': { snow24: 0, snow48: 1, base: 15, open: 70, temp: 27, ice: 'moderate' },
-  loon:           { snow24: 1, snow48: 2, base: 12, open: 30, temp: 30, ice: 'moderate' },
-  wachusett:      { snow24: 0, snow48: 0, base: null, open: 12, temp: 34, ice: 'high' },
-};
+const ICINESS_LEVELS = ['low', 'moderate', 'high'];
+
+function mockCurrent(resort, index) {
+  const snow24 = index % 5;
+  // Open trails can't exceed the resort's total; if the total is unknown, use a small number.
+  const open = resort.total_trails === null
+    ? 5 + (index % 10)
+    : Math.round(resort.total_trails * (0.3 + (index % 6) * 0.1));
+  return {
+    snow24,
+    snow48: snow24 + (index % 3), // 48h always includes the 24h amount
+    base: resort.id === 'wachusett' ? null : 8 + ((index * 7) % 30),
+    open,
+    temp: 14 + ((index * 5) % 21),
+    ice: ICINESS_LEVELS[index % 3],
+  };
+}
 
 function buildMockForecast(resortIndex, resortId) {
   return upcomingDays().map(({ date }, i) => {
     // Simple made-up pattern that varies by day and resort.
-    const snowfall = (i + resortIndex) % 3 === 0 ? 2 + resortIndex : 0;
+    const snowfall = (i + resortIndex) % 3 === 0 ? 1 + (resortIndex % 6) : 0;
     const issuedHoursAgo = 3; // pretend the forecast was issued 3 hours ago
 
     // Deliberate gap: Loon's wind forecast is missing for the 5th day.
@@ -88,8 +99,8 @@ function buildMockForecast(resortIndex, resortId) {
       date,
       snowfall: metric({ value: snowfall, unit: 'in', observedHoursAgo: issuedHoursAgo }),
       rain: metric({ value: i === 2 ? 0.2 : 0, unit: 'in', observedHoursAgo: issuedHoursAgo }),
-      temp_high: metric({ value: 30 - resortIndex + i, unit: '°F', observedHoursAgo: issuedHoursAgo }),
-      temp_low: metric({ value: 15 - resortIndex + i, unit: '°F', observedHoursAgo: issuedHoursAgo }),
+      temp_high: metric({ value: 25 + (resortIndex % 10) + i, unit: '°F', observedHoursAgo: issuedHoursAgo }),
+      temp_low: metric({ value: 10 + (resortIndex % 10) + i, unit: '°F', observedHoursAgo: issuedHoursAgo }),
       wind_speed: windMissing
         ? metric({ value: null, unit: 'mph', missingReason: 'Mock gap: forecast had no wind for this day' })
         : metric({ value: 10 + ((i * 3) % 12), unit: 'mph', observedHoursAgo: issuedHoursAgo }),
@@ -123,9 +134,7 @@ function weekendSnowfallTotal(forecastDaily) {
 function buildMockConditions(resorts) {
   const result = {};
   resorts.forEach((resort, index) => {
-    const m = MOCK_CURRENT[resort.id];
-    if (!m) return; // a resort with no mock entry shows up as all-missing on the page
-
+    const m = mockCurrent(resort, index);
     const forecastDaily = buildMockForecast(index, resort.id);
     result[resort.id] = {
       snowfall_24h: metric({ value: m.snow24, unit: 'in', observedHoursAgo: 4 }),
@@ -198,9 +207,32 @@ function validate(data, resorts) {
   return errors;
 }
 
+// Checks the hand-edited resort list, since a typo there would break everything downstream.
+const NEW_ENGLAND_STATES = ['ME', 'NH', 'VT', 'MA', 'CT', 'RI'];
+
+function validateResorts(resorts) {
+  const errors = [];
+  const seen = new Set();
+  for (const r of resorts) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.id)) errors.push(`resort id "${r.id}" must be lowercase-hyphenated`);
+    if (seen.has(r.id)) errors.push(`resort id "${r.id}" is used twice`);
+    seen.add(r.id);
+    if (!NEW_ENGLAND_STATES.includes(r.state)) errors.push(`${r.id}: state "${r.state}" is not in New England`);
+    if (typeof r.verified !== 'boolean') errors.push(`${r.id}: verified must be true or false`);
+  }
+  return errors;
+}
+
 // ---------- main ----------
 
 const resorts = JSON.parse(readFileSync(RESORTS_PATH, 'utf8'));
+
+const resortErrors = validateResorts(resorts);
+if (resortErrors.length > 0) {
+  console.error('resorts.json has problems; conditions.json NOT written:');
+  for (const e of resortErrors) console.error('  - ' + e);
+  process.exit(1);
+}
 
 const data = {
   schema_version: SCHEMA_VERSION,

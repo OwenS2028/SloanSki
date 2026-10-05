@@ -33,6 +33,14 @@ function displayValue(metric) {
   return metric.unit ? `${metric.value} ${metric.unit}` : String(metric.value);
 }
 
+// "62 of 155 trails", or "62 trails (total unknown)" if resorts.json has no total.
+// Returns null for every other metric so the caller falls back to displayValue.
+function displayOpenTrails(metric, totalTrails) {
+  if (totalTrails === undefined || !metric || metric.value === null) return null;
+  if (totalTrails === null) return `${metric.value} ${metric.unit} (total unknown)`;
+  return `${metric.value} of ${totalTrails} ${metric.unit}`;
+}
+
 function StaleLabel({ reason }) {
   // Text label as well as color, so the flag is readable without seeing color.
   return reason ? <span className="stale-label"> ⚠ STALE: {reason}</span> : null;
@@ -44,9 +52,7 @@ function MetricRow({ label, metric, now, totalTrails }) {
     <tr className={reason ? 'stale' : ''}>
       <th scope="row">{label}</th>
       <td>
-        {totalTrails !== undefined && metric && metric.value !== null
-          ? `${metric.value} of ${totalTrails} ${metric.unit}`
-          : displayValue(metric)}
+        {displayOpenTrails(metric, totalTrails) ?? displayValue(metric)}
         {metric?.missing_reason && <div className="muted">{metric.missing_reason}</div>}
         {metric?.period_start && (
           <div className="muted">
