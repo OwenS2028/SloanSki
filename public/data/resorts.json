@@ -2,12 +2,18 @@
   {
     "id": "big-moose",
     "name": "Big Moose Mountain",
+    "short_name": "Big Moose Mountain",
     "state": "ME",
     "lat": 45.5029,
     "lon": -69.7023,
     "summit_elevation_ft": null,
     "base_elevation_ft": 1300,
     "total_trails": 20,
+    "drive_minutes_from_cambridge": 295,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://skibigmoose.com",
     "snow_report_url": "https://skibigmoose.com/trail-report-1",
     "snow_report_kind": "official",
@@ -27,14 +33,20 @@
       "total_trails": "https://skibigmoose.com/trail-report-1",
       "summit_point": "https://www.openstreetmap.org/node/2497343435",
       "base_point": "https://www.openstreetmap.org/way/380855083",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A45.5067%2C%22lon%22%3A-69.7021%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/big-moose"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Summit 2,950 ft is the resort's figure for the snowcat-served summit (cat skiing), NOT lift-served. The highest lift (Donaher Triple) tops out far lower, ~1,900 ft per USGS DEM; resort publishes no lift-served summit figure. Wikipedia ski-area infobox says 2,920 ft (old upper-mountain lifts); Big Moose Mountain's true peak is 3,196 ft.",
@@ -42,19 +54,26 @@
       "20 = lift-served trails on resort trail report (5 green, 11 blue, 4 black, plus terrain park); Wikipedia says 33 (historic incl. upper mountain). Cat-skiing trails not included.",
       "summit_point = top of Donaher Triple (OSM lift end node). base_point = unnamed OSM building at the bottom of the Triple/T-bar (presumed base lodge; not named in OSM).",
       "Website title is 'Friends of the Mountain' (nonprofit operator); a fundraising campaign to purchase the mountain is underway per homepage.",
-      "summit_elevation_ft set to null: the resort's 2,950 ft is the snowcat-only summit. The highest chairlift (Donaher Triple) tops out at about 1,904 ft (USGS 3DEP), and no published figure for the lift-served top was found."
+      "summit_elevation_ft set to null: the resort's 2,950 ft is the snowcat-only summit. The highest chairlift (Donaher Triple) tops out at about 1,904 ft (USGS 3DEP), and no published figure for the lift-served top was found.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 294 min, 274 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "big-rock",
     "name": "Big Rock Mountain",
+    "short_name": "Big Rock Mountain",
     "state": "ME",
     "lat": 46.5241,
     "lon": -67.8221,
     "summit_elevation_ft": 1590,
     "base_elevation_ft": 670,
     "total_trails": 26,
+    "drive_minutes_from_cambridge": 380,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://bigrockmaine.com",
     "snow_report_url": "https://bigrockmaine.com/mountain/trail-report/",
     "snow_report_kind": "official",
@@ -74,14 +93,20 @@
       "total_trails": "https://bigrockmaine.com/mountain/",
       "summit_point": "https://www.openstreetmap.org/node/12272227324",
       "base_point": "https://www.openstreetmap.org/way/242102519",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A46.5224%2C%22lon%22%3A-67.8289%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/big-rock-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Summit conflict (>50 ft): resort says '1,748 ft Elevation' = the Mars Hill true summit (OSM peak 46.5214,-67.8136), which is above the top lift. Wikipedia says 1,590 ft, matching the top of the Sunrise summit quad (USGS DEM ~1,600 ft).",
@@ -89,19 +114,26 @@
       "Trail count: resort says 26 trails; Wikipedia 28.",
       "summit_point = top of 'Sunrise' summit quad (OSM lift end node; older North Star Double top is ~40 m away); base_point = Bigrock Mountain Lodge (OSM). Ignore OSM 'Big Rock Mountain' peak node beside the lodge (mis-tagged).",
       "Wikipedia article title is 'Bigrock'; resort now brands as 'Big Rock Mountain'.",
-      "summit_elevation_ft changed from the resort's 1,748 ft (the Mars Hill true summit) to Wikipedia's 1,590 ft for the top of the summit quad, to match the definition 'highest lift-served point'."
+      "summit_elevation_ft changed from the resort's 1,748 ft (the Mars Hill true summit) to Wikipedia's 1,590 ft for the top of the summit quad, to match the definition 'highest lift-served point'.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 379 min, 387 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "black-mountain-me",
     "name": "Black Mountain of Maine",
+    "short_name": "Black Mountain of Maine",
     "state": "ME",
     "lat": 44.5782,
     "lon": -70.6215,
     "summit_elevation_ft": null,
     "base_elevation_ft": 1000,
     "total_trails": 39,
+    "drive_minutes_from_cambridge": 215,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.skiblackmountain.org",
     "snow_report_url": "https://www.skiblackmountain.org/mountain-report",
     "snow_report_kind": "official",
@@ -121,33 +153,46 @@
       "total_trails": "https://www.skiblackmountain.org/mountain-report",
       "summit_point": "https://www.openstreetmap.org/node/2496567115",
       "base_point": "https://www.openstreetmap.org/way/242107175",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.5771%2C%22lon%22%3A-70.6134%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/black-mountain-of-maine"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "medium",
       "total_trails": "low",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort publishes only vertical (1,380 ft), no summit/base. Wikipedia has base 1,000 ft but no summit. Summit 2,350 ft is from OnTheSnow and matches the true Black Mountain peak (USGS DEM ~2,350 ft), which is reached by non-lift/backcountry terrain; top of Summit Lift is only ~2,020 ft per USGS DEM.",
       "Base conflict (>50 ft): Wikipedia 1,000 ft vs OnTheSnow 1,250 ft; USGS DEM at the ski lodge ~950 ft supports Wikipedia.",
       "Trail count: resort marketing says 'over 50 trails & glades' (not exact). 39 = runs listed on the resort's mountain report (7 green, 12 blue, 10 black/double-black, plus 10 'backcountry' glades; terrain park excluded) — counted by me. Wikipedia infobox 46, Wikipedia list 35, OnTheSnow 38.",
       "summit_point = top of Summit Lift (OSM station node); base_point = Black Mountain Ski Lodge (OSM).",
-      "summit_elevation_ft set to null: OnTheSnow's 2,350 ft (the only source) is the true peak, about 330 ft above the USGS 3DEP ground elevation at the Summit Lift top (about 2,020 ft)."
+      "summit_elevation_ft set to null: OnTheSnow's 2,350 ft (the only source) is the true peak, about 330 ft above the USGS 3DEP ground elevation at the Summit Lift top (about 2,020 ft).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 215 min, 189 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "camden-snow-bowl",
     "name": "Camden Snow Bowl",
+    "short_name": "Camden Snow Bowl",
     "state": "ME",
     "lat": 44.2142,
     "lon": -69.1413,
     "summit_elevation_ft": 1070,
     "base_elevation_ft": 220,
     "total_trails": 26,
+    "drive_minutes_from_cambridge": 215,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://camdensnowbowl.com",
     "snow_report_url": "https://camdensnowbowl.com/current-conditions/",
     "snow_report_kind": "official",
@@ -167,32 +212,45 @@
       "total_trails": "https://camdensnowbowl.com/about/",
       "summit_point": "https://www.openstreetmap.org/node/2496605334",
       "base_point": "https://www.openstreetmap.org/node/6286722604",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.2167%2C%22lon%22%3A-69.1345%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/camden-snow-bowl"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort publishes only verticals: current site says '1000 vertical feet'; archived stats page (Aug 2025, web.archive.org) said total vertical 1,070 ft incl. hiking/biking terrain and lift-served vertical 850 ft. No summit/base figures on resort site.",
       "Summit 1,070 / base 220 from Wikipedia (base uncited). USGS DEM: ~1,070 ft at Triple Chair top, ~240 ft at lodge; Ragged Mountain true summit ~1,290 ft. OnTheSnow says 1,080/150 (base differs by 70 ft).",
       "26 = 15 ski trails + 11 glades as published on resort site (4 green, 14 blue, 2 black trails per archived stats; note those sum to 20, not 15). Wikipedia infobox 15 (trails only); OnTheSnow 20.",
-      "summit_point = top of Triple Chair (OSM lift end node); base_point = 'Snow Bowl Ski Lodge' (OSM node at 20 Barnestown Rd, ~80 m from Triple bottom)."
+      "summit_point = top of Triple Chair (OSM lift end node); base_point = 'Snow Bowl Ski Lodge' (OSM node at 20 Barnestown Rd, ~80 m from Triple bottom).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 215 min, 195 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "lost-valley",
     "name": "Lost Valley",
+    "short_name": "Lost Valley",
     "state": "ME",
     "lat": 44.1351,
     "lon": -70.282,
     "summit_elevation_ft": 480,
     "base_elevation_ft": 240,
     "total_trails": 31,
+    "drive_minutes_from_cambridge": 150,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.lostvalleyski.com",
     "snow_report_url": "https://www.lostvalleyski.com/trails-conditions/",
     "snow_report_kind": "official",
@@ -212,33 +270,46 @@
       "total_trails": "https://www.lostvalleyski.com/trails-conditions/",
       "summit_point": "https://www.openstreetmap.org/node/2496624672",
       "base_point": "https://www.openstreetmap.org/way/822070840",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.1358%2C%22lon%22%3A-70.2807%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/lost-valley"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "medium",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort site publishes no elevations; 480/240 ft from Wikipedia. OnTheSnow says 495/255 (within 15 ft).",
       "31 = total downhill trails in the SnoCountry data embedded on the resort's conditions page (unlabeled field) and Wikipedia ('31 including glades'). The page itself lists only 18 named trails plus parks/glades; OnTheSnow says 32.",
       "Two chairs reach similar heights: Chair #1 top (used, USGS DEM ~486 ft) and Chair #2 top (44.1381,-70.2849, DEM ~476 ft). summit_point = Chair #1 top (OSM lift end node).",
       "Summit-to-base distance is only ~0.26 km, just under the usual 0.3 km floor; checked: it is a small 240 ft hill and both points are on-site. base_point = Base Lodge (OSM).",
-      "Website homepage now markets the brewpub/event venue; ski conditions page still active (closed for 25/26 on 3/29/26)."
+      "Website homepage now markets the brewpub/event venue; ski conditions page still active (closed for 25/26 on 3/29/26).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 149 min, 146 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "mt-abram",
     "name": "Mt. Abram",
+    "short_name": "Mt. Abram",
     "state": "ME",
     "lat": 44.3747,
     "lon": -70.7099,
     "summit_elevation_ft": 1990,
     "base_elevation_ft": 940,
     "total_trails": 42,
+    "drive_minutes_from_cambridge": 195,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.mtabram.com",
     "snow_report_url": "https://www.mtabram.com/winter/mountain-report/",
     "snow_report_kind": "official",
@@ -258,31 +329,42 @@
       "total_trails": "https://www.mtabram.com/winter/trail-map/",
       "summit_point": "https://www.openstreetmap.org/node/102030658",
       "base_point": "https://www.openstreetmap.org/way/255088002",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.3798%2C%22lon%22%3A-70.7068%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/mt-abram"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort publishes vertical 1,150 ft but no summit/base; 1,990/940 ft are from Wikipedia (implies 1,050 ft vertical, inconsistent with 1,150). OnTheSnow says 2,250/1,050 (conflict >50 ft). USGS DEM supports Wikipedia: ~1,990 ft at Way Back Machine top, ~950 ft at Main Lodge.",
       "Trail count conflict: resort stats box and FAQ say 42 trails; same resort page text says 10 easy + 21 intermediate + 13 expert = 44; Wikipedia 44; OnTheSnow 54.",
-      "summit_point = top station of Way Back Machine chair (OSM), beside Mount Abram peak; base_point = Main Lodge (OSM). Resort also has a West Side Lodge."
+      "summit_point = top station of Way Back Machine chair (OSM), beside Mount Abram peak; base_point = Main Lodge (OSM). Resort also has a West Side Lodge.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 194 min, 173 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "pleasant-mountain",
     "name": "Pleasant Mountain",
+    "short_name": "Pleasant Mountain",
     "state": "ME",
     "lat": 44.0532,
     "lon": -70.8183,
     "summit_elevation_ft": 1900,
     "base_elevation_ft": 600,
     "total_trails": 44,
+    "drive_minutes_from_cambridge": 170,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://www.pleasantmountain.com",
     "snow_report_url": "https://www.pleasantmountain.com/mountain-report",
     "snow_report_kind": "official",
@@ -302,33 +384,47 @@
       "total_trails": "https://www.pleasantmountain.com/",
       "summit_point": "https://www.openstreetmap.org/node/2098017770",
       "base_point": "https://www.openstreetmap.org/way/255096222",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.0589%2C%22lon%22%3A-70.8156%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Neither the resort site nor Wikipedia publishes summit/base elevation; 1,900/600 ft are from OnTheSnow (third-party). OnTheSnow's own vertical (1,350) disagrees with its numbers; Wikipedia vertical is 1,300; resort says Summit Express vertical rise is 1,200 ft.",
       "USGS DEM sanity check: ~1,760 ft at Summit Express top station and ~530 ft at Base Lodge, i.e. OnTheSnow summit may be ~140 ft high.",
       "44 = 'Trails and Glades' on resort homepage; live trail report also lists 44 (includes glades such as East Glades, Dungeon's Glade). OnTheSnow says 43; Wikipedia list table 40.",
       "Formerly Shawnee Peak; name restored to Pleasant Mountain in 2022.",
-      "summit_point = top of Summit Express (OSM lift end node); base_point = Base Lodge (OSM)."
+      "summit_point = top of Summit Express (OSM lift end node); base_point = Base Lodge (OSM).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 170 min, 155 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "saddleback",
     "name": "Saddleback Mountain",
+    "short_name": "Saddleback Mountain",
     "state": "ME",
     "lat": 44.9406,
     "lon": -70.5182,
     "summit_elevation_ft": 4120,
     "base_elevation_ft": 2460,
     "total_trails": 68,
+    "drive_minutes_from_cambridge": 285,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.saddlebackmaine.com",
     "snow_report_url": "https://www.saddlebackmaine.com/mountain-report/",
     "snow_report_kind": "official",
@@ -348,32 +444,45 @@
       "total_trails": "https://www.saddlebackmaine.com/the-stats/",
       "summit_point": "https://www.openstreetmap.org/node/1934052525",
       "base_point": "https://www.openstreetmap.org/way/255093851",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.9461%2C%22lon%22%3A-70.5272%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/saddleback-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Base elevation conflict (>50 ft): resort says 2,460 ft (matches Saddleback Lodge, USGS DEM ~2,450 ft); Wikipedia says 2,120 ft (matches bottom of South Branch Quad, DEM ~2,140 ft). Resort's own 2,000 ft vertical is consistent with 2,120, not 2,460.",
       "Summit 4,120 ft is the mountain's true summit (OSM peak 44.9365,-70.5046); top of Kennebago Quad (highest lift) is lower, ~4,000 ft per USGS DEM, so the figure includes terrain above the top lift.",
       "68 = 'named runs' (23 green, 20 blue, 18 black, 7 double-black); Wikipedia agrees. Glades count not broken out.",
-      "summit_point = top of Kennebago Quad (OSM lift end node); base_point = Saddleback Lodge (OSM)."
+      "summit_point = top of Kennebago Quad (OSM lift end node); base_point = Saddleback Lodge (OSM).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 283 min, 232 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "sugarloaf",
     "name": "Sugarloaf",
+    "short_name": "Sugarloaf",
     "state": "ME",
     "lat": 45.0427,
     "lon": -70.3114,
     "summit_elevation_ft": 4237,
     "base_elevation_ft": 1417,
     "total_trails": 176,
+    "drive_minutes_from_cambridge": 260,
+    "passes": [
+      "Ikon"
+    ],
+    "bonus_passes": [],
     "website": "https://www.sugarloaf.com",
     "snow_report_url": "https://www.sugarloaf.com/mountain-report",
     "snow_report_kind": "official",
@@ -393,33 +502,47 @@
       "total_trails": "https://www.sugarloaf.com/mountain-info",
       "summit_point": "https://www.openstreetmap.org/node/1511080525",
       "base_point": "https://www.openstreetmap.org/way/372416479",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A45.0536%2C%22lon%22%3A-70.3078%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/destinations"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort publishes summit 4,237 ft and vertical 2,820 ft but not a base figure; 1,417 ft is from Wikipedia and equals 4,237 - 2,820.",
       "Base elevation 1,417 ft is the lowest lift-served point, not the base lodge (USGS DEM ~1,760 ft at Base Lodge).",
       "176 = 'trails & glades' (resort count includes glades); Wikipedia agrees.",
       "summit_point = top station of Timberline lift (OSM); the true 4,237 ft summit (OSM peak node 2690721108, 45.0318,-70.3131) is ~140 m east, reached via summit snowfields terrain.",
-      "base_elevation_ft (1,417 ft) is below the main base lodge (USGS 3DEP about 1,760 ft), but equals the resort's own 4,237 ft summit minus its 2,820 ft vertical, so it is treated as the lowest lift-served point."
+      "base_elevation_ft (1,417 ft) is below the main base lodge (USGS 3DEP about 1,760 ft), but equals the resort's own 4,237 ft summit minus its 2,820 ft vertical, so it is treated as the lowest lift-served point.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 262 min, 225 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon Pass up to 7 days, Ikon Base up to 5 days."
     ],
     "verified": false
   },
   {
     "id": "sunday-river",
     "name": "Sunday River",
+    "short_name": "Sunday River",
     "state": "ME",
     "lat": 44.4671,
     "lon": -70.8812,
     "summit_elevation_ft": 3150,
     "base_elevation_ft": 800,
     "total_trails": 139,
+    "drive_minutes_from_cambridge": 205,
+    "passes": [
+      "Ikon"
+    ],
+    "bonus_passes": [],
     "website": "https://www.sundayriver.com",
     "snow_report_url": "https://www.sundayriver.com/mountain-report",
     "snow_report_kind": "official",
@@ -439,33 +562,47 @@
       "total_trails": "https://www.sundayriver.com/the-mountain",
       "summit_point": "https://www.openstreetmap.org/node/2086689319",
       "base_point": "https://www.openstreetmap.org/way/375636594",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.4737%2C%22lon%22%3A-70.8569%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/destinations"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Summit 3,150 ft is the resort's Oz peak elevation (8-peaks stats table); Wikipedia and OnTheSnow say 3,140 ft (10 ft difference).",
       "Resort site publishes no base elevation; 800 ft is from Wikipedia (OnTheSnow agrees). It is the lowest base (White Cap/Grand Summit area, USGS DEM ~830 ft), not South Ridge Lodge (~980 ft per USGS DEM).",
       "Trail count conflict: resort's /the-mountain page says '139 Trails & Glades' (includes glades); resort's own page meta description and Wikipedia say 135; OnTheSnow says 140; the per-peak table on /8-peaks sums to 117.",
       "summit_point = top station of Oz Quad (OSM), next to the Oz peak; base_point = South Ridge Base Lodge (main base, OSM). Summit-to-base distance ~4.1 km.",
-      "base_elevation_ft (800 ft, Wikipedia) is about 180 ft below the USGS 3DEP ground elevation at the base_point lodge (about 983 ft). It may be a lower base area, but that could not be confirmed. Check this one."
+      "base_elevation_ft (800 ft, Wikipedia) is about 180 ft below the USGS 3DEP ground elevation at the base_point lodge (about 983 ft). It may be a lower base area, but that could not be confirmed. Check this one.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 204 min, 183 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon Pass up to 7 days, Ikon Base up to 5 days."
     ],
     "verified": false
   },
   {
     "id": "attitash",
     "name": "Attitash Mountain Resort",
+    "short_name": "Attitash",
     "state": "NH",
     "lat": 44.0757,
     "lon": -71.2246,
     "summit_elevation_ft": 2350,
     "base_elevation_ft": 600,
     "total_trails": 76,
+    "drive_minutes_from_cambridge": 165,
+    "passes": [
+      "Epic"
+    ],
+    "bonus_passes": [],
     "website": "https://www.attitash.com",
     "snow_report_url": "https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
     "snow_report_kind": "official",
@@ -485,33 +622,47 @@
       "total_trails": "https://www.attitash.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "summit_point": "https://www.openstreetmap.org/way/205580574",
       "base_point": "https://www.openstreetmap.org/way/255928026",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.0828%2C%22lon%22%3A-71.2296%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Epic": "https://www.epicpass.com/regions/us/northeast.aspx"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Snow report URL confirmed (Vail page; conditions data loads dynamically).",
       "Summit 2,350 ft is Attitash peak; Bear Peak summit is 2,050 ft (Wikipedia). Resort and Wikipedia agree on 2,350/600.",
       "Summit point = top station of The Mountaineer HSQ to the Attitash summit (OSM way 205580574). USGS 3DEP elevation (epqs.nationalmap.gov) there reads ~2,279 ft, ~70 ft below the stated 2,350.",
       "Trails: resort mountain-info page says 76 (60+ acres tree skiing noted separately; unclear whether glades are in the 76). Wikipedia says 68 trails and glades.",
-      "Base point = Attitash Base Lodge (OSM way 255928026); Bear Peak has a separate base lodge."
+      "Base point = Attitash Base Lodge (OSM way 255928026); Bear Peak has a separate base lodge.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 163 min, 152 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Listed on epicpass.com Northeast region page, which advertises 2026/27 passes on sale."
     ],
     "verified": false
   },
   {
     "id": "black-mountain-nh",
     "name": "Black Mountain",
+    "short_name": "Black Mountain",
     "state": "NH",
     "lat": 44.1721,
     "lon": -71.1663,
     "summit_elevation_ft": 2350,
     "base_elevation_ft": 1250,
     "total_trails": 61,
+    "drive_minutes_from_cambridge": 165,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.blackmt.com",
     "snow_report_url": "https://www.blackmt.com/conditions",
     "snow_report_kind": "official",
@@ -531,31 +682,42 @@
       "total_trails": "https://www.blackmt.com/the-mountain",
       "summit_point": "https://www.openstreetmap.org/way/242288237",
       "base_point": "https://www.openstreetmap.org/node/2612336097",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.1668%2C%22lon%22%3A-71.1639%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/black-mountain-ski-area"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort 'Black Mountain Facts' list summit 2,350 ft and vertical 1,100 ft but no base elevation; base 1,250 ft is from Indy Pass page (consistent with 2,350 - 1,100; USGS 3DEP elevation (epqs.nationalmap.gov) at base lodge ~1,257 ft).",
       "The ski-area summit is a shoulder, not the true Black Mountain peak (~3,300 ft). Summit point = top of Summit Double chair (OSM way 242288237); USGS 3DEP elevation (epqs.nationalmap.gov) there ~2,258 ft, ~90 ft below stated 2,350.",
-      "Trails: resort says 61 (appears to include glades). Wikipedia says 45 plus 15 glades; Indy Pass says 45; OnTheSnow says 68."
+      "Trails: resort says 61 (appears to include glades). Wikipedia says 45 plus 15 glades; Indy Pass says 45; OnTheSnow says 68.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 165 min, 153 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "bretton-woods",
     "name": "Bretton Woods",
+    "short_name": "Bretton Woods",
     "state": "NH",
     "lat": 44.2515,
     "lon": -71.4654,
     "summit_elevation_ft": 3100,
     "base_elevation_ft": 1600,
     "total_trails": 103,
+    "drive_minutes_from_cambridge": 160,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://www.brettonwoods.com",
     "snow_report_url": "https://www.brettonwoods.com/snow-trail-report/",
     "snow_report_kind": "official",
@@ -575,33 +737,47 @@
       "total_trails": "https://www.brettonwoods.com/alpine-report-stats/",
       "summit_point": "https://www.openstreetmap.org/way/207260260",
       "base_point": "https://www.brettonwoods.com/alpine-map-signage/",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.2598%2C%22lon%22%3A-71.4601%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "No summit/base elevation found on brettonwoods.com pages read; the Omni stats page (cited in search results as 3,100/1,600) returned HTTP 403/503. Values are from Wikipedia infobox.",
       "Conflict >50 ft: Mount Rosebrook summit is ~3,004 ft (newenglandskihistory.com) / 916 m in OSM; USGS 3DEP elevation (epqs.nationalmap.gov) at the Rosebrook Summit Express top reads ~2,991 ft, ~110 ft below the stated 3,100. Base 1,600 matches DEM at base lodge (~1,598 ft).",
       "Summit point = top of Rosebrook Summit Express Quad on Mount Rosebrook (OSM way 207260260), the highest lift-served point; West Mountain is lower.",
       "Trails: official report shows 63 trails + 40 glades = 103 (SkiNH agrees: 63 trails, 40 glades). Wikipedia infobox says 102, its body text says 99.",
-      "Base point = Bretton Woods Base Lodge coordinates from the resort's own map page (matches OSM way 951691948)."
+      "Base point = Bretton Woods Base Lodge coordinates from the resort's own map page (matches OSM way 951691948).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 162 min, 157 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "cannon",
     "name": "Cannon Mountain",
+    "short_name": "Cannon Mountain",
     "state": "NH",
     "lat": 44.1675,
     "lon": -71.7005,
     "summit_elevation_ft": 4080,
     "base_elevation_ft": 1900,
     "total_trails": 97,
+    "drive_minutes_from_cambridge": 140,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.cannonmt.com",
     "snow_report_url": "https://www.cannonmt.com/mountain-report",
     "snow_report_kind": "official",
@@ -621,33 +797,47 @@
       "total_trails": "https://www.nhstateparks.org/find-parks-trails/cannon-mountain-ski-area",
       "summit_point": "https://www.openstreetmap.org/node/1705329055",
       "base_point": "https://www.openstreetmap.org/way/254036858",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.1773%2C%22lon%22%3A-71.7019%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/cannon-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "CORRECTED snow report URL: /notch-report is a Franconia Notch State Park visitor report, not a ski report; the ski 'Mountain Report' is https://www.cannonmt.com/mountain-report.",
       "Stats are from NH State Parks (state owner/operator) page; cannonmt.com itself shows no elevation stats.",
       "Base: Cannon 1,900 ft, Mittersill 1,850 ft (Wikipedia infobox uses 1,850/Mittersill, vertical 2,230). USGS 3DEP elevation (epqs.nationalmap.gov) at Peabody Base Lodge reads ~2,040 ft and Tram base ~1,980 ft, so 1,900 is likely the lowest skiable point, not the lodge.",
       "Summit point = top station of Cannonball Quad near the summit (OSM node 1705329055, ~120 m from the 4,080 ft summit node); the aerial tram is not mapped as a lift in OSM.",
-      "Trails: 97 'Trails & Glades' per NH State Parks; Wikipedia says 73 trails plus Mittersill backcountry."
+      "Trails: 97 'Trails & Glades' per NH State Parks; Wikipedia says 73 trails plus Mittersill backcountry.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 138 min, 142 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: reservations required and blackout dates apply (Indy resort page)."
     ],
     "verified": false
   },
   {
     "id": "cranmore",
     "name": "Cranmore Mountain Resort",
+    "short_name": "Cranmore",
     "state": "NH",
     "lat": 44.057,
     "lon": -71.1014,
     "summit_elevation_ft": null,
     "base_elevation_ft": null,
     "total_trails": 62,
+    "drive_minutes_from_cambridge": 155,
+    "passes": [],
+    "bonus_passes": [
+      "Ikon"
+    ],
     "website": "https://cranmore.com",
     "snow_report_url": "https://cranmore.com/snow-report",
     "snow_report_kind": "official",
@@ -667,33 +857,49 @@
       "total_trails": "https://cranmore.com/snow-report",
       "summit_point": "https://www.openstreetmap.org/way/242364585",
       "base_point": "https://www.openstreetmap.org/way/1154602063",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.0564%2C%22lon%22%3A-71.1098%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/shop-passes/ikon-pass"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Summit: resort 'Mountain Stats' says 'Elevation 2000 ft', 'Vertical Rise 1200 ft'. Large conflict: OSM Cranmore Mountain peak is 510 m (~1,673 ft) and USGS 3DEP elevation (epqs.nationalmap.gov) at the Skimobile Express top reads ~1,667 ft.",
       "base_elevation_ft null: resort does not state it; implied 800 ft (2,000-1,200) conflicts with SnowStash 600 ft and USGS 3DEP elevation (epqs.nationalmap.gov) ~546 ft at Fairbank Lodge. Wikipedia gives no base elevation.",
       "Trails: snow report shows 62 total trails; Wikipedia says 56 trails and glades.",
       "Summit point = top of Skimobile Express (OSM way 242364585), at the summit. Base point = Fairbank Lodge (main base lodge opened Dec 2023; OSM way 1154602063).",
-      "summit_elevation_ft set to null: the resort's stated 2,000 ft is about 340 ft above the USGS 3DEP ground elevation at the Skimobile top (about 1,660 ft), and no other published source was confirmed."
+      "summit_elevation_ft set to null: the resort's stated 2,000 ft is about 340 ft above the USGS 3DEP ground elevation at the Skimobile top (about 1,660 ft), and no other published source was confirmed.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 155 min, 144 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon 'Bonus Mountain' for 26/27: up to 2 days on the full Ikon Pass only (not Ikon Base/Session), blackout dates Dec 26-30 2026, Jan 16-17 2027, Feb 13-14 2027. Not a regular Ikon destination.",
+      "passes: NOT on the 26/27 Indy Pass resort list (mockup guessed Indy).",
+      "passes: Ikon Bonus Mountain (up to 2 days, full Ikon Pass only, blackout dates). Listed in 'bonus_passes' and labeled 'Ikon bonus' on the site."
     ],
     "verified": false
   },
   {
     "id": "crotched",
     "name": "Crotched Mountain",
+    "short_name": "Crotched Mountain",
     "state": "NH",
     "lat": 43.0074,
     "lon": -71.8787,
     "summit_elevation_ft": 2066,
     "base_elevation_ft": 1050,
     "total_trails": 25,
+    "drive_minutes_from_cambridge": 95,
+    "passes": [
+      "Epic"
+    ],
+    "bonus_passes": [],
     "website": "https://www.crotchedmtn.com",
     "snow_report_url": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
     "snow_report_kind": "official",
@@ -713,32 +919,46 @@
       "total_trails": "https://www.crotchedmtn.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "summit_point": "https://www.openstreetmap.org/way/255586621",
       "base_point": "https://www.openstreetmap.org/way/360390136",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.012%2C%22lon%22%3A-71.8788%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Epic": "https://www.epicpass.com/regions/us/northeast.aspx"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "high",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Snow report URL confirmed (Vail page; conditions load dynamically).",
       "Summit 2,066 ft (resort and Wikipedia agree) matches the true Crotched Mountain summit (NGS 2,063 ft, ~0.6 km SE of the lifts). Top of lift-served terrain (Crotched Rocket top, OSM way 255586621) reads ~1,920 ft on USGS 3DEP elevation (epqs.nationalmap.gov), ~145 ft lower. NESH gives 1,000 ft vertical; Wikipedia's Crotched Mountain peak article gives 900 ft.",
       "Trails: resort says 25 (tree glades mentioned but not counted separately); Wikipedia ski-area infobox says 23.",
-      "Base point = 'Crotched Mountain Ski & Ride' lodge building (OSM way 360390136); USGS 3DEP elevation (epqs.nationalmap.gov) ~1,050 ft, matches stated base."
+      "Base point = 'Crotched Mountain Ski & Ride' lodge building (OSM way 360390136); USGS 3DEP elevation (epqs.nationalmap.gov) ~1,050 ft, matches stated base.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 97 min, 73 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Listed on epicpass.com Northeast region page, which advertises 2026/27 passes on sale."
     ],
     "verified": false
   },
   {
     "id": "dartmouth-skiway",
     "name": "Dartmouth Skiway",
+    "short_name": "Dartmouth Skiway",
     "state": "NH",
     "lat": 43.7831,
     "lon": -72.1023,
     "summit_elevation_ft": 1943,
     "base_elevation_ft": 968,
     "total_trails": 28,
+    "drive_minutes_from_cambridge": 150,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://dartmouthskiway.com",
     "snow_report_url": "https://www.snocountry.com/snow-report/new-hampshire/dartmouth-skiway",
     "snow_report_kind": "third_party",
@@ -758,14 +978,20 @@
       "total_trails": "https://good-cormorant-17.convex.site/api/resort-data?resortId=603008",
       "summit_point": "https://www.openstreetmap.org/way/242365342",
       "base_point": "https://www.openstreetmap.org/way/296382919",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.7878%2C%22lon%22%3A-72.0997%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/dartmouth-skiway"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "medium",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Third-party report qualifies. SnoCountry's data feed (resortId 603008, flagged nesacMember=1) has a 2025-26 series of 67 dated daily reports from 2025-12-20 (opening day) to 2026-03-14, with open trails varying 5 -> 28 -> 14 and base depth 15-24 in. reportDateTime is 2026-03-15 14:38. The feed also has dated new-snow entries Dec 24 2025 - Mar 4 2026.",
@@ -774,19 +1000,24 @@
       "Resort mountain page: summit 1,943 ft and 'base elevation is 968 feet', but also 'vertical drop is 968 feet', which is internally inconsistent (1,943 - 968 = 975). Wikipedia and SnoCountry give a 975 ft base, a 7 ft difference. USGS 3DEP at McLane Family Lodge ~966 ft.",
       "total_trails: the resort site gives no trail count. 28 is SnoCountry's maxOpenDownHillTrails (reached during 2025-26); OnTheSnow also gives 28. Wikipedia says 30.",
       "summit_point = top of the Holt's Ledge Double (OSM way 242365342). USGS 3DEP is ~1,903 ft there vs ~1,810 ft at the Winslow Quad top, so Holt's is the higher lift. The Holts Ledge peak itself (OSM 43.7730,-72.1082) is ~0.7 km south, beyond the lift.",
-      "base_point = McLane Family Lodge (OSM way 296382919, 39 Grafton Turnpike)."
+      "base_point = McLane Family Lodge (OSM way 296382919, 39 Grafton Turnpike).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 151 min, 140 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "granite-gorge",
     "name": "Granite Gorge Mountain Park",
+    "short_name": "Granite Gorge",
     "state": "NH",
     "lat": 42.969,
     "lon": -72.2124,
     "summit_elevation_ft": 1325,
     "base_elevation_ft": 800,
     "total_trails": 18,
+    "drive_minutes_from_cambridge": 115,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://granitegorge.com",
     "snow_report_url": "https://granitegorge.com/conditions/",
     "snow_report_kind": "official",
@@ -806,32 +1037,45 @@
       "total_trails": "https://granitegorge.com/conditions/",
       "summit_point": "https://www.openstreetmap.org/way/242365861",
       "base_point": "https://www.openstreetmap.org/way/450429235",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.9711%2C%22lon%22%3A-72.2119%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort site publishes no elevation stats; 1,325/800 ft from Storm Skiing Journal; consistent with skiresort.com (248-404 m) and USGS 3DEP elevation (epqs.nationalmap.gov) (~1,312 ft at lift top, ~815 ft at lodge).",
       "Vertical conflict: Wikipedia says 390 ft; NESH 525 ft; SkiNH 500 ft.",
       "Trails: conditions page shows TOTAL 18; winter trail map lists 17 named runs incl. 2 glades; Wikipedia and SkiNH say 19; Storm Skiing says 17.",
-      "Location is Roxbury, NH (Keene mailing address). Summit point = top of Pinnacle Double Chair (OSM way 242365861); base = Main Lodge, 341 NH Route 9 (OSM way 450429235)."
+      "Location is Roxbury, NH (Keene mailing address). Summit point = top of Pinnacle Double Chair (OSM way 242365861); base = Main Lodge, 341 NH Route 9 (OSM way 450429235).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 114 min, 92 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any.",
+      "passes: NOT on the 26/27 Indy Pass resort list (mockup guessed Indy); no Indy mention on resort homepage."
     ],
     "verified": false
   },
   {
     "id": "gunstock",
     "name": "Gunstock Mountain Resort",
+    "short_name": "Gunstock",
     "state": "NH",
     "lat": 43.5341,
     "lon": -71.372,
     "summit_elevation_ft": 2300,
     "base_elevation_ft": 867,
     "total_trails": 44,
+    "drive_minutes_from_cambridge": 110,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://www.gunstock.com",
     "snow_report_url": "https://www.gunstock.com/winter/snow-report/",
     "snow_report_kind": "official",
@@ -851,33 +1095,47 @@
       "total_trails": "https://www.gunstock.com/about-us/resort-stats/",
       "summit_point": "https://www.openstreetmap.org/way/18796615",
       "base_point": "https://www.openstreetmap.org/way/219697412",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.542%2C%22lon%22%3A-71.3656%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Snow report URL confirmed via WebFetch (direct curl gets HTTP 403 bot block).",
       "Summit: resort says 2,300 ft; Wikipedia 2,267 ft; OSM Gunstock Mountain peak 674 m (~2,211 ft); USGS 3DEP elevation (epqs.nationalmap.gov) at Panorama HSQ top ~2,245 ft.",
       "Base: resort gives none (only 1,340 ft vertical, implying ~960 ft). 867 ft is Wikipedia's, which is inconsistent with its own 1,340 ft vertical; USGS 3DEP elevation (epqs.nationalmap.gov) at Main Lodge ~927 ft. NESH lists 1,400 ft vertical.",
       "Trails: resort says '44 (plus 5 glades)'; total_trails=44 excludes the 5 glades. Wikipedia agrees.",
-      "Summit point = top of Panorama High Speed Quad at Gunstock Mountain summit (OSM way 18796615); base = The Main Lodge (OSM way 219697412)."
+      "Summit point = top of Panorama High Speed Quad at Gunstock Mountain summit (OSM way 18796615); base = The Main Lodge (OSM way 219697412).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 110 min, 103 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "king-pine",
     "name": "King Pine Ski Area",
+    "short_name": "King Pine",
     "state": "NH",
     "lat": 43.8701,
     "lon": -71.09,
     "summit_elevation_ft": 850,
     "base_elevation_ft": 500,
     "total_trails": 17,
+    "drive_minutes_from_cambridge": 140,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.kingpine.com",
     "snow_report_url": "https://www.kingpine.com/the-mountain/snow-report/",
     "snow_report_kind": "official",
@@ -897,32 +1155,47 @@
       "total_trails": "https://conditions.kingpine.com/conditions/snow-report/",
       "summit_point": "https://www.openstreetmap.org/way/242368170",
       "base_point": "https://www.openstreetmap.org/way/674514429",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.8679%2C%22lon%22%3A-71.0891%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/king-pine"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Snow report page embeds its data from https://conditions.kingpine.com/conditions/snow-report/ (iframe).",
       "No elevations on kingpine.com; 850/500 ft from Indy Pass page. USGS 3DEP elevation (epqs.nationalmap.gov) reads ~793-796 ft at the top lift terminals and ~485 ft at the base lodge, so the summit figure is ~55 ft higher than terrain data. Vertical 350 ft agrees (Wikipedia, SkiNH, NESH).",
       "Trails: official snow report shows 17 total (Wikipedia and SkiNH agree); Indy Pass says 23.",
-      "Summit point = top of Polar Bear Triple (OSM way 242368170), next to the Black Bear Triple top; base = King Pine Base Lodge (OSM way 674514429)."
+      "Summit point = top of Polar Bear Triple (OSM way 242368170), next to the Black Bear Triple top; base = King Pine Base Lodge (OSM way 674514429).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 139 min, 127 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: blackout dates apply (Indy resort page).",
+      "passes: Listed among resorts named in Indy's Sept 2026 '26/27 Fall Public Sale' update (https://www.indyskipass.com/this-is-indy/news/2627-fall-indy-pass-sale)."
     ],
     "verified": false
   },
   {
     "id": "loon",
     "name": "Loon Mountain Resort",
+    "short_name": "Loon",
     "state": "NH",
     "lat": 44.0464,
     "lon": -71.6254,
     "summit_elevation_ft": 3050,
     "base_elevation_ft": 860,
     "total_trails": 73,
+    "drive_minutes_from_cambridge": 130,
+    "passes": [
+      "Ikon"
+    ],
+    "bonus_passes": [],
     "website": "https://www.loonmtn.com",
     "snow_report_url": "https://www.loonmtn.com/mountain-report",
     "snow_report_kind": "official",
@@ -942,32 +1215,46 @@
       "total_trails": "https://www.loonmtn.com/mountain-stats",
       "summit_point": "https://www.openstreetmap.org/node/357730471",
       "base_point": "https://www.openstreetmap.org/way/234433545",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.0565%2C%22lon%22%3A-71.6296%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/destinations"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort stats: '3,050 ft. Summit of North Peak', '860 ft. Base', 73 trails (glade count not broken out); Wikipedia (Loon Mountain Ski Resort) agrees on all three.",
       "summit_point = OSM 'North Peak' node (GNIS 872403); within ~30 m of the GNIS 'Loon Mountain' coordinate on Wikipedia (44.03597,-71.62144). USGS 3DEP elevation there = 3,050 ft. North Peak Express Quad top station is ~110 m SE (44.0351,-71.6199). The gondola tops out lower, on Loon Peak (Summit Lodge, 44.0377,-71.6282).",
       "Wikipedia's Loon Mountain article gives North Peak as 3,065 ft (USGS quad); the resort says 3,050 ft. That is a 15 ft difference, within tolerance.",
-      "base_point = Octagon Lodge (main base at the gondola, OSM way 234433545). USGS elevation there is about 1,000 ft. The resort's 860 ft base is presumably the lowest lift-served point (Governor's/South Peak side), not the Octagon base."
+      "base_point = Octagon Lodge (main base at the gondola, OSM way 234433545). USGS elevation there is about 1,000 ft. The resort's 860 ft base is presumably the lowest lift-served point (Governor's/South Peak side), not the Octagon base.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 132 min, 134 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon Pass up to 7 days, Ikon Base up to 5 days."
     ],
     "verified": false
   },
   {
     "id": "mcintyre",
     "name": "McIntyre Ski Area",
+    "short_name": "McIntyre",
     "state": "NH",
     "lat": 43.0052,
     "lon": -71.44,
     "summit_elevation_ft": 510,
     "base_elevation_ft": 340,
     "total_trails": 11,
+    "drive_minutes_from_cambridge": 60,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.mcintyreskiarea.com",
     "snow_report_url": "https://www.mcintyreskiarea.com/mountain-report/",
     "snow_report_kind": "official",
@@ -987,14 +1274,20 @@
       "total_trails": "https://www.mcintyreskiarea.com/trail-map/",
       "summit_point": "https://www.openstreetmap.org/way/242370236",
       "base_point": "https://www.openstreetmap.org/way/244606744",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.0066%2C%22lon%22%3A-71.4412%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/mcintyre-ski-area"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort site gives no summit/base elevation and Wikipedia has no elevations. 510/340 ft come from SnoCountry's resort-data feed (the JSON behind snocountry.com/snow-report/new-hampshire/mcintyre-ski-area/). USGS 3DEP at the lift top and lodge gives about 512/355 ft, which roughly agrees.",
@@ -1002,19 +1295,26 @@
       "total_trails 11: from the resort trail map page ('With 11 trails'), the homepage and the about-page counter; Ski NH and SnoCountry also say 11. Wikipedia infobox (9) is outdated.",
       "summit_point = shared top of the East/West Double chairs (OSM ways 242370236/242370234). The OSM peak node for Oak Hill/Weston Observatory (43.0011,-71.4389) is about 300 m south and not lift-served.",
       "Summit and base are only ~0.35 km apart (a small hill), near the low end of the expected range.",
-      "The mountain-report page still read 'CLOSED for the 2025 Season' when checked on 2026-10-05, so it may be stale text."
+      "The mountain-report page still read 'CLOSED for the 2025 Season' when checked on 2026-10-05, so it may be stale text.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 62 min, 54 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "mount-sunapee",
     "name": "Mount Sunapee Resort",
+    "short_name": "Mount Sunapee",
     "state": "NH",
     "lat": 43.3224,
     "lon": -72.077,
     "summit_elevation_ft": 2743,
     "base_elevation_ft": 1233,
     "total_trails": 67,
+    "drive_minutes_from_cambridge": 115,
+    "passes": [
+      "Epic"
+    ],
+    "bonus_passes": [],
     "website": "https://www.mountsunapee.com",
     "snow_report_url": "https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
     "snow_report_kind": "official",
@@ -1034,33 +1334,47 @@
       "total_trails": "https://www.mountsunapee.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "summit_point": "https://www.openstreetmap.org/node/357729473",
       "base_point": "https://www.openstreetmap.org/node/2612914175",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.3306%2C%22lon%22%3A-72.0804%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Epic": "https://www.epicpass.com/regions/us/northeast.aspx"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Vail site blocks curl; pages were read via a fetch tool. Resort lists 'Highest Elevation: 2,743 ft' and 'Base Elevation: 1,233 ft'. Wikipedia resort infobox: 2,743/1,230.",
       "Wikipedia's Mount Sunapee (mountain) article gives the summit as 2,726 ft, 17 ft below the resort figure, which is within tolerance.",
       "total_trails 67 (resort; SnoCountry also 67). Wikipedia infobox says 66 (likely outdated). The resort does not say whether glades are counted.",
       "summit_point = OSM summit peak node (GNIS 871339) next to Summit Lodge and the Sunapee Express top station; ~80 m from the Wikipedia Mount Sunapee coordinate.",
-      "base_point = Sunapee Lodge (OSM node 2612914175) at the main base. It matches the Wikipedia resort coordinate (43.3306,-72.0800)."
+      "base_point = Sunapee Lodge (OSM node 2612914175) at the main base. It matches the Wikipedia resort coordinate (43.3306,-72.0800).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 114 min, 110 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Listed on epicpass.com Northeast region page, which advertises 2026/27 passes on sale."
     ],
     "verified": false
   },
   {
     "id": "pats-peak",
     "name": "Pats Peak",
+    "short_name": "Pats Peak",
     "state": "NH",
     "lat": 43.1572,
     "lon": -71.7967,
     "summit_elevation_ft": 1460,
     "base_elevation_ft": 690,
     "total_trails": 28,
+    "drive_minutes_from_cambridge": 90,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.patspeak.com",
     "snow_report_url": "https://www.patspeak.com/the-mountain/mountain-info/snow-report/",
     "snow_report_kind": "official",
@@ -1080,33 +1394,47 @@
       "total_trails": "https://www.patspeak.com/the-mountain/mountain-info/trail-map/",
       "summit_point": "https://www.openstreetmap.org/way/266010975",
       "base_point": "https://www.openstreetmap.org/way/1235601087",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.1625%2C%22lon%22%3A-71.7962%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/pats-peak"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "medium",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Site returns 403 to curl/fetch tools; it was read in a real browser. The snow report page loads and shows the 2025-26 season ended March 29.",
       "Resort 'Trail Map + Stats' page: Summit 1,460 ft, Base 690 ft, Vertical 770 ft, '28 TRAILS & SLOPES WITH 9 GLADED AREAS'. The 9 glades are listed separately from the 28. Wikipedia and SnoCountry agree (1,460/690/28).",
       "Elevation conflict: USGS 3DEP gives only ~1,285 ft at the Peak/Vortex/Hurricane chair tops, ~1,351 ft at the Cascade Basin chair top, ~1,409 ft at the nearby Craney Hill summit (OSM peak, 420 m) and ~615 ft at the main base lodge. The resort's 1,460 ft is higher than any DEM point near the lifts.",
       "summit_point = top station of the Cascade Basin triple (OSM way 266010975), the highest lift top by DEM. The main 'Peak' chair top is at 43.1553,-71.7949. Wikipedia's infobox coordinate (43.1633,-71.7958) is the base area, not the summit.",
-      "base_point = Main Base Lodge (OSM way 1235601087)."
+      "base_point = Main Base Lodge (OSM way 1235601087).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 92 min, 85 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: reservations required and blackout dates apply (Indy resort page)."
     ],
     "verified": false
   },
   {
     "id": "ragged",
     "name": "Ragged Mountain Resort",
+    "short_name": "Ragged",
     "state": "NH",
     "lat": 43.4785,
     "lon": -71.844,
     "summit_elevation_ft": 2225,
     "base_elevation_ft": 1000,
     "total_trails": 57,
+    "drive_minutes_from_cambridge": 120,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.raggedmountainresort.com",
     "snow_report_url": "https://www.raggedmountainresort.com/mountain-report-cams/",
     "snow_report_kind": "official",
@@ -1126,14 +1454,20 @@
       "total_trails": "https://www.raggedmountainresort.com/about/",
       "summit_point": "https://www.openstreetmap.org/node/357726378",
       "base_point": "https://www.openstreetmap.org/way/1471991774",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.4848%2C%22lon%22%3A-71.8425%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/ragged-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort about page: 'The top of Ragged Mountain Resort is Pinnacle Peak at 2,286 feet'. Wikipedia (Ragged Mountain NH) says the 2,286 ft Pinnacle is the EAST summit in Andover. The ski resort's own top (west summit) is 2,225 ft per Wikipedia (USGS 3DEP ~2,217 ft at the Summit Six top). The Pinnacle (OSM 43.4681,-71.8295) is ~1.3 km east and not lift-served. So the resort figure is about 60 ft above the lift-served top.",
@@ -1142,19 +1476,27 @@
       "total_trails 57 'total including glades' (resort about page); the snow report also shows 'of 57'. Wikipedia agrees.",
       "summit_point = OSM 'Ragged Mountain' peak node (GNIS 869426, west/ski summit), ~50 m from the Summit Six Express top. It matches Wikipedia's 'West summit (ski resort)' coordinate 43.472254,-71.845639.",
       "base_point = Meeting House Lodge (OSM way 1471991774), at the Summit Six base.",
-      "summit_elevation_ft changed from the resort's 2,286 ft (Pinnacle Peak, the east summit, not lift-served) to Wikipedia's 2,225 ft for the ski area's west summit, to match the definition 'highest lift-served point'. USGS 3DEP at the Summit Six top reads about 2,217 ft."
+      "summit_elevation_ft changed from the resort's 2,286 ft (Pinnacle Peak, the east summit, not lift-served) to Wikipedia's 2,225 ft for the ski area's west summit, to match the definition 'highest lift-served point'. USGS 3DEP at the Summit Six top reads about 2,217 ft.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 119 min, 110 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: blackout dates apply (Indy resort page)."
     ],
     "verified": false
   },
   {
     "id": "tenney",
     "name": "Tenney Mountain Resort",
+    "short_name": "Tenney",
     "state": "NH",
     "lat": 43.7428,
     "lon": -71.7739,
     "summit_elevation_ft": 2100,
     "base_elevation_ft": 709,
     "total_trails": 53,
+    "drive_minutes_from_cambridge": 120,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://skitenney.com",
     "snow_report_url": "https://skitenney.com/snow-report/",
     "snow_report_kind": "official",
@@ -1174,14 +1516,20 @@
       "total_trails": "https://skitenney.com/about/mountain-information/",
       "summit_point": "https://www.openstreetmap.org/way/568785740",
       "base_point": "https://maps.app.goo.gl/BowBWSj8g583c5b17",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.7471%2C%22lon%22%3A-71.7646%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/tenney-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "The snow report page fetched fine with curl (no bot block seen). It is JS-driven, and the static header shows '0/53 TRAILS 0/4 LIFTS'.",
@@ -1189,19 +1537,27 @@
       "base_elevation_ft: the resort publishes no base elevation and Wikipedia has none. 709 ft is from SnoCountry's resort-data feed. USGS 3DEP is ~737 ft at the lowest lift (Platter Pull bottom) and ~858 ft at the lodge. The resort's 2,100 summit minus its 1,500 ft vertical would be 600 ft, so the sources do not agree.",
       "total_trails 53: the snow report header, 'by the numbers' and SnoCountry agree. The same resort page also says 50, and Ski NH says 49.",
       "summit_point = top station of the Hornet Double (OSM way 568785740), the summit chair.",
-      "base_point = the pin from the resort's own Google Maps link (place 'Tenney Mountain Resort', 43.7470855,-71.7645874). It sits at the base area between the Hornet and Eclipse bottom stations; the lodge building is not named in OSM."
+      "base_point = the pin from the resort's own Google Maps link (place 'Tenney Mountain Resort', 43.7470855,-71.7645874). It sits at the base area between the Hornet and Eclipse bottom stations; the lodge building is not named in OSM.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 119 min, 117 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: blackout dates apply (Indy resort page)."
     ],
     "verified": false
   },
   {
     "id": "waterville-valley",
     "name": "Waterville Valley Resort",
+    "short_name": "Waterville Valley",
     "state": "NH",
     "lat": 43.9624,
     "lon": -71.5419,
     "summit_elevation_ft": 3840,
     "base_elevation_ft": 1820,
     "total_trails": 62,
+    "drive_minutes_from_cambridge": 140,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.waterville.com",
     "snow_report_url": "https://features.waterville.com/propsnow/",
     "snow_report_kind": "official",
@@ -1221,14 +1577,20 @@
       "total_trails": "https://www.waterville.com/mountain-stats",
       "summit_point": "https://www.openstreetmap.org/way/766382966",
       "base_point": "https://www.openstreetmap.org/way/255664435",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.9653%2C%22lon%22%3A-71.528%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/waterville-valley-resort"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "The resort's 'Summit Elevation: 4,004 ft.' is the Mount Tecumseh summit, which is hike-to and not lift-served. Wikipedia gives 3,840 ft (lift-served) and 3,997 ft (summit); OSM Mount Tecumseh is 1,218.3 m. USGS 3DEP is ~3,819 ft at the High Country T-Bar top.",
@@ -1236,19 +1598,27 @@
       "total_trails 62 (resort; Wikipedia agrees). The resort lists 'Glades (all levels): 5' separately; it is unclear whether those are inside the 62.",
       "summit_point = top of the High Country T-Bar (OSM way 766382966), the highest lift. The true summit (OSM node 357730887, 43.9665,-71.5566) is ~0.8 km north and hike-to.",
       "base_point = Base Lodge (OSM way 255664435).",
-      "summit_elevation_ft changed from the resort's 4,004 ft (the hike-to Mount Tecumseh summit) to Wikipedia's lift-served 3,840 ft, to match the definition 'highest lift-served point'. USGS 3DEP at the top lift reads about 3,819 ft."
+      "summit_elevation_ft changed from the resort's 4,004 ft (the hike-to Mount Tecumseh summit) to Wikipedia's lift-served 3,840 ft, to match the definition 'highest lift-served point'. USGS 3DEP at the top lift reads about 3,819 ft.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 138 min, 129 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: no blackout dates (Indy resort page). Long-time Indy partner since 2020-21; not in the mockup guesses."
     ],
     "verified": false
   },
   {
     "id": "whaleback",
     "name": "Whaleback Mountain",
+    "short_name": "Whaleback Mountain",
     "state": "NH",
     "lat": 43.5984,
     "lon": -72.1818,
     "summit_elevation_ft": 1800,
     "base_elevation_ft": 1100,
     "total_trails": 30,
+    "drive_minutes_from_cambridge": 120,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.whaleback.com",
     "snow_report_url": "https://www.whaleback.com/trail-report",
     "snow_report_kind": "official",
@@ -1268,33 +1638,46 @@
       "total_trails": "https://www.whaleback.com/trail-report",
       "summit_point": "https://www.openstreetmap.org/way/252693149",
       "base_point": "https://www.openstreetmap.org/way/252785554",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.6016%2C%22lon%22%3A-72.1802%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/whaleback-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "The trail report is a Google Sheet embedded on the resort page. Its summary tab shows 'Trails Open: 0 /30' and 'Lifts Open: 0 /5'. The 30 includes 6 glade runs (🌲), the learning area and the hike park. The trail tab lists 31 rows, counting 'HIKE PARK'.",
       "The resort website publishes no elevations. 1,800/1,100 ft are from Wikipedia (Whaleback (ski area)), and SnoCountry agrees. USGS 3DEP gives ~1,784 ft at the Sky Lift top and ~1,145 ft at the Main Lodge.",
       "The Wikipedia page 'Whaleback Mountain' is a Canadian peak; the correct article is 'Whaleback (ski area)'.",
       "summit_point = top of the Sky Lift (summit chair, OSM way 252693149).",
-      "base_point = Whaleback Mountain Main Lodge (OSM way 252785554)."
+      "base_point = Whaleback Mountain Main Lodge (OSM way 252785554).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 118 min, 118 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "wildcat",
     "name": "Wildcat Mountain",
+    "short_name": "Wildcat Mountain",
     "state": "NH",
     "lat": 44.2567,
     "lon": -71.2314,
     "summit_elevation_ft": 4062,
     "base_elevation_ft": 1950,
     "total_trails": 48,
+    "drive_minutes_from_cambridge": 175,
+    "passes": [
+      "Epic"
+    ],
+    "bonus_passes": [],
     "website": "https://www.skiwildcat.com",
     "snow_report_url": "https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
     "snow_report_kind": "official",
@@ -1314,31 +1697,45 @@
       "total_trails": "https://www.skiwildcat.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "summit_point": "https://www.openstreetmap.org/node/5550578026",
       "base_point": "https://www.openstreetmap.org/way/252491032",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.2641%2C%22lon%22%3A-71.2393%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Epic": "https://www.epicpass.com/regions/us/northeast.aspx"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Vail site blocks curl; pages were read via a fetch tool. Resort lists summit 4,062 ft, base 1,950 ft, vertical 2,112 ft and 48 trails. Wikipedia's ski-area infobox has 4,062/1,950/49 trails; the resort figure (also SnoCountry's) was used.",
       "summit_point = OSM 'Wildcat D' peak node (ele 1238 m = 4,062 ft), ~100 m east of the Wildcat Express Quad top station (44.2494,-71.2249). Wikipedia confirms D is 4,062 ft and reachable by the ski area lift. USGS 3DEP ~4,058 ft.",
-      "base_point = Main Base Lodge (OSM way 252491032). It matches the Wikipedia ski-area coordinate (44.2631,-71.2383) within ~120 m."
+      "base_point = Main Base Lodge (OSM way 252491032). It matches the Wikipedia ski-area coordinate (44.2631,-71.2383) within ~120 m.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 173 min, 161 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Listed on epicpass.com Northeast region page, which advertises 2026/27 passes on sale."
     ],
     "verified": false
   },
   {
     "id": "bolton-valley",
     "name": "Bolton Valley",
+    "short_name": "Bolton Valley",
     "state": "VT",
     "lat": 44.4181,
     "lon": -72.8417,
     "summit_elevation_ft": 3150,
     "base_elevation_ft": 2100,
     "total_trails": 71,
+    "drive_minutes_from_cambridge": 205,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.boltonvalley.com",
     "snow_report_url": "https://www.boltonvalley.com/winter/trail-maps-snow-reports/snow-reports/",
     "snow_report_kind": "official",
@@ -1358,14 +1755,20 @@
       "total_trails": "https://www.boltonvalley.com/the-resort/about-us/",
       "summit_point": "https://www.openstreetmap.org/way/43746400",
       "base_point": "https://www.openstreetmap.org/way/91536946",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.4212%2C%22lon%22%3A-72.8489%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/bolton-valley-resort"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Snow report page is a hub that embeds the live report from snow.boltonvalley.com/snow-report/snow/snow-report/ (iframe); in October it shows no conditions data.",
@@ -1373,19 +1776,25 @@
       "Wikipedia lists vertical 1,625 ft vs resort 1,704 ft.",
       "total_trails: resort says '71 trails' (glades not broken out separately); Wikipedia also 71.",
       "summit_point = top station of Vista Quad (OSM way 43746400, top node 553786181), the lift serving Vista Peak; no Vista Peak summit node exists in OSM.",
-      "base_point = 'Bolton Valley Base Lodge' building (OSM way 91536946 via Nominatim)."
+      "base_point = 'Bolton Valley Base Lodge' building (OSM way 91536946 via Nominatim).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 203 min, 202 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: no blackout dates for Indy Base; blackouts apply only to the Learn to Turn pass (Indy resort page)."
     ],
     "verified": false
   },
   {
     "id": "bromley",
     "name": "Bromley Mountain",
+    "short_name": "Bromley Mountain",
     "state": "VT",
     "lat": 43.2206,
     "lon": -72.9373,
     "summit_elevation_ft": 3284,
     "base_elevation_ft": 1950,
     "total_trails": 47,
+    "drive_minutes_from_cambridge": 180,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://bromley.com",
     "snow_report_url": "https://bromley.com/snow-report",
     "snow_report_kind": "official",
@@ -1405,31 +1814,46 @@
       "total_trails": "https://bromley.com/about",
       "summit_point": "https://www.openstreetmap.org/node/553722154",
       "base_point": "https://www.openstreetmap.org/way/995018876",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.2136%2C%22lon%22%3A-72.9349%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "total_trails: About page says '47 trails cover 178 of Bromley's 300 acres' (Wikipedia also 47), but the snow report shows 'Trails Open: 0 / 48' - 1-trail conflict.",
       "summit_point = Bromley Mountain peak (OSM node 553722154, ele 1000 m); top stations of Sun Mountain Express and Blue Ribbon Quad are within ~60 m.",
-      "base_point: the base lodge is not named in OSM. Used the largest building at the base (OSM way 995018876, ~3,300 m2 footprint) beside the bottom terminals of Sun Mountain Express/Alpine/Sun/Plaza lifts. Lodge identity is inferred, but the point is definitely in the base area. Resort mailing address (3984 VT Route 11) geocodes ~200 m east."
+      "base_point: the base lodge is not named in OSM. Used the largest building at the base (OSM way 995018876, ~3,300 m2 footprint) beside the bottom terminals of Sun Mountain Express/Alpine/Sun/Plaza lifts. Lodge identity is inferred, but the point is definitely in the base area. Resort mailing address (3984 VT Route 11) geocodes ~200 m east.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 182 min, 142 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any.",
+      "passes: Bromley's site advertises an 'Ikon Session 3-Day Pass' product, but Bromley itself is not an Ikon destination or Bonus Mountain."
     ],
     "verified": false
   },
   {
     "id": "burke",
     "name": "Burke Mountain",
+    "short_name": "Burke Mountain",
     "state": "VT",
     "lat": 44.5791,
     "lon": -71.9045,
     "summit_elevation_ft": 3267,
     "base_elevation_ft": 1210,
     "total_trails": 53,
+    "drive_minutes_from_cambridge": 185,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://skiburke.com",
     "snow_report_url": "https://skiburke.com/ski-ride/weather-conditions",
     "snow_report_kind": "official",
@@ -1449,33 +1873,48 @@
       "total_trails": "https://skiburke.com/ski-ride/skiing-riding",
       "summit_point": "https://www.openstreetmap.org/node/356552705",
       "base_point": "https://www.openstreetmap.org/way/105091206",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.5876%2C%22lon%22%3A-71.9162%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/burke-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "base_elevation_ft: resort does not state a base elevation. Used Wikipedia's 1,210 ft. Resort's '3,267 ft Summit Elevation' minus its '2011 ft Vertical Drop' implies ~1,256 ft (46 ft difference); Wikipedia lists vertical 2,057 ft.",
       "total_trails: resort Skiing & Riding page and homepage say '53 Trails', but the snow report lists 'Runs Open 0/56' (with glades listed separately) and Wikipedia says 55. Recorded the resort's published 53.",
       "Burke Mountain peak article (Wikipedia) gives 3,270 ft, consistent with the resort's 3,267.",
       "summit_point = Burke Mountain peak (OSM node 356552705); Mid-Burke Express top station is ~100 m west.",
-      "base_point = Sherburne Base Lodge (OSM way 105091206), at the bottom of the Sherburne Express."
+      "base_point = Sherburne Base Lodge (OSM way 105091206), at the bottom of the Sherburne Express.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 187 min, 190 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: no blackout dates (Indy resort page).",
+      "passes: Owned by Bear Den Partners; still listed on the 26/27 Indy resort list."
     ],
     "verified": false
   },
   {
     "id": "jay-peak",
     "name": "Jay Peak Resort",
+    "short_name": "Jay Peak",
     "state": "VT",
     "lat": 44.9316,
     "lon": -72.516,
     "summit_elevation_ft": 3862,
     "base_elevation_ft": 1750,
     "total_trails": 81,
+    "drive_minutes_from_cambridge": 240,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://jaypeakresort.com",
     "snow_report_url": "https://jaypeakresort.com/skiing-riding/snow-report-maps/snow-report",
     "snow_report_kind": "official",
@@ -1495,14 +1934,20 @@
       "total_trails": "https://jaypeakresort.com/skiing-riding/mountain",
       "summit_point": "https://www.openstreetmap.org/node/2099133181",
       "base_point": "https://www.openstreetmap.org/way/200238255",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.9388%2C%22lon%22%3A-72.506%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/jay-peak-resort"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Snow report URL is the resort's canonical snow report page; in the off-season (Oct) it shows only links/newsletter sign-up, no live data.",
@@ -1510,19 +1955,26 @@
       "base_elevation_ft conflict: resort 1,750 ft vs Wikipedia 1,815 ft (65 ft).",
       "total_trails: resort says '81 trails, slopes, and glades' (glades included).",
       "summit_point = Aerial Tram top station 'Sky Haus' (OSM node 2099133181), ~25 m from the Jay Peak summit node.",
-      "base_point = Tramside Base Lodge (OSM way 200238255), at the tram's bottom station. Jay also has a separate Stateside base lodge (~1.1 km south)."
+      "base_point = Tramside Base Lodge (OSM way 200238255), at the tram's bottom station. Jay also has a separate Stateside base lodge (~1.1 km south).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 239 min, 231 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "killington",
     "name": "Killington Resort",
+    "short_name": "Killington",
     "state": "VT",
     "lat": 43.6108,
     "lon": -72.8119,
     "summit_elevation_ft": 4241,
     "base_elevation_ft": 1165,
     "total_trails": 155,
+    "drive_minutes_from_cambridge": 215,
+    "passes": [
+      "Ikon"
+    ],
+    "bonus_passes": [],
     "website": "https://killington.com",
     "snow_report_url": "https://killington.com/mountain-report",
     "snow_report_kind": "official",
@@ -1542,14 +1994,20 @@
       "total_trails": "https://killington.com/mountain-stats",
       "summit_point": "https://www.openstreetmap.org/node/3139475460",
       "base_point": "https://www.openstreetmap.org/way/255677020",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.6171%2C%22lon%22%3A-72.8037%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/destinations"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "www.killington.com redirects to killington.com.",
@@ -1558,19 +2016,26 @@
       "total_trails = 155 for Killington Resort alone. The stats page also gives 213 combined with Pico Mountain (58 trails).",
       "summit_point = Killington Peak (OSM node 3139475460, matches GNIS 43.6045, -72.8201 on Wikipedia). K-1 Express Gondola top station is ~120 m east.",
       "base_point = K-1 Lodge building (OSM way 255677020), next to K-1 Express Gondola bottom station.",
-      "base_elevation_ft (1,165 ft) is the Skyeship base on Route 4, the lowest lift-served base. The coordinates use the K-1 Base Lodge, which is higher (USGS 3DEP about 2,510 ft)."
+      "base_elevation_ft (1,165 ft) is the Skyeship base on Route 4, the lowest lift-served base. The coordinates use the K-1 Base Lodge, which is higher (USGS 3DEP about 2,510 ft).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 215 min, 170 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon Pass up to 7 days, Ikon Base up to 5 days (listed as 'Killington - Pico' on ikonpass.com 26/27).",
+      "passes: Ownership: POWDR sold Killington and Pico to a local investor group in 2024; still on Ikon for 26/27."
     ],
     "verified": false
   },
   {
     "id": "mad-river-glen",
     "name": "Mad River Glen",
+    "short_name": "Mad River Glen",
     "state": "VT",
     "lat": 44.197,
     "lon": -72.9245,
     "summit_elevation_ft": 3637,
     "base_elevation_ft": 1600,
     "total_trails": 60,
+    "drive_minutes_from_cambridge": 210,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://www.madriverglen.com",
     "snow_report_url": "https://www.madriverglen.com/conditions/",
     "snow_report_kind": "official",
@@ -1590,33 +2055,47 @@
       "total_trails": "https://www.madriverglen.com/quick-facts/",
       "summit_point": "https://www.openstreetmap.org/node/12745018965",
       "base_point": "https://www.openstreetmap.org/way/31433179",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.2026%2C%22lon%22%3A-72.9182%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "summit: resort says 'Summit Elevation of General Stark Mountain: 3,637 feet'; Wikipedia's Stark Mountain article gives 3,662 ft (GMC Long Trail map) - 25 ft difference.",
       "base_elevation_ft: resort Quick Facts gives no base elevation. Used Wikipedia's 1,600 ft, which matches the resort's 3,637 summit minus 2,037 vertical.",
       "total_trails: '60 Marked Trails'; tree skiing (~2,000 acres) is not counted as trails.",
       "summit_point = top station of the Single Chair (OSM node 12745018965), the top of lift-served terrain. The Stark Mountain summit itself (OSM node 356555292 / GNIS 44.1842, -72.9289) is ~0.8 km south along the ridge.",
-      "base_point = Basebox base lodge (OSM way 31433179), next to the Single Chair bottom station."
+      "base_point = Basebox base lodge (OSM way 31433179), next to the Single Chair bottom station.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 208 min, 204 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "magic-mountain",
     "name": "Magic Mountain",
+    "short_name": "Magic Mountain",
     "state": "VT",
     "lat": 43.1968,
     "lon": -72.7655,
     "summit_elevation_ft": 2850,
     "base_elevation_ft": 1350,
     "total_trails": 39,
+    "drive_minutes_from_cambridge": 170,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.magicmtn.com",
     "snow_report_url": "https://www.magicmtn.com/snow-report",
     "snow_report_kind": "official",
@@ -1636,31 +2115,45 @@
       "total_trails": "https://www.magicmtn.com/about-magic",
       "summit_point": "https://www.openstreetmap.org/way/233471851",
       "base_point": "https://www.openstreetmap.org/way/233021633",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.2017%2C%22lon%22%3A-72.7726%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/magic-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "total_trails: resort says '39 Trails / 11 Glades (on map)'. Recorded 39 (glades excluded); 50 if the 11 mapped glades are counted.",
       "summit_point = top station of the Red Chair (OSM way 233471851 top end); the Black Line Quad top is ~50 m away.",
-      "base_point = Magic Mountain Base Lodge (OSM way 233021633)."
+      "base_point = Magic Mountain Base Lodge (OSM way 233021633).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 168 min, 133 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: reservations required, no blackout dates (Indy resort page)."
     ],
     "verified": false
   },
   {
     "id": "middlebury-snowbowl",
     "name": "Middlebury Snowbowl",
+    "short_name": "Middlebury Snowbowl",
     "state": "VT",
     "lat": 43.9339,
     "lon": -72.9597,
     "summit_elevation_ft": 2720,
     "base_elevation_ft": 1720,
     "total_trails": 28,
+    "drive_minutes_from_cambridge": 190,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://middleburysnowbowl.com",
     "snow_report_url": "https://middleburysnowbowl.com/conditions/",
     "snow_report_kind": "official",
@@ -1680,33 +2173,46 @@
       "total_trails": "https://middleburysnowbowl.com/mountain-info/",
       "summit_point": "https://www.openstreetmap.org/way/255716279",
       "base_point": "https://www.openstreetmap.org/way/444989220",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.9392%2C%22lon%22%3A-72.9577%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/middlebury-snowbowl"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Name: the website brands itself 'Middlebury Snowbowl' (historically 'Middlebury College Snow Bowl', the Wikipedia title).",
       "base_elevation_ft: resort page gives summit 2,720 ft and vertical 1,020 ft but no base elevation (implies 1,700 ft). Used Wikipedia's 1,720 ft (Wikipedia lists vertical 1,000 ft).",
       "total_trails: resort says '28 trails plus 11 glades'. Recorded 28 (glades excluded). Wikipedia's 17 looks outdated.",
       "summit_point = top station of the Worth Mountain Triple (OSM way 255716279). This is the ski-area summit, NOT the Worth Mountain peak (~2.1 km south). The Bailey Falls Triple top is ~150 m away.",
-      "base_point = Neil Starr Shelter (base lodge) (OSM way 444989220, address 6886 VT Route 125). A web search confirms this is the base lodge at the base of Worth Mountain."
+      "base_point = Neil Starr Shelter (base lodge) (OSM way 444989220, address 6886 VT Route 125). A web search confirms this is the base lodge at the base of Worth Mountain.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 191 min, 176 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "mount-snow",
     "name": "Mount Snow",
+    "short_name": "Mount Snow",
     "state": "VT",
     "lat": 42.9636,
     "lon": -72.9091,
     "summit_elevation_ft": 3600,
     "base_elevation_ft": 1900,
     "total_trails": 86,
+    "drive_minutes_from_cambridge": 165,
+    "passes": [
+      "Epic"
+    ],
+    "bonus_passes": [],
     "website": "https://www.mountsnow.com",
     "snow_report_url": "https://www.mountsnow.com/the-mountain/mountain-conditions/weather-report.aspx",
     "snow_report_kind": "official",
@@ -1726,31 +2232,45 @@
       "total_trails": "https://www.mountsnow.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "summit_point": "https://www.openstreetmap.org/node/356555273",
       "base_point": "https://www.openstreetmap.org/way/255720183",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.9679%2C%22lon%22%3A-72.8944%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Epic": "https://www.epicpass.com/regions/us/northeast.aspx"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Confirmed snow-and-weather-report.aspx returns 404; weather-report.aspx is the live 'Weather and Ski Conditions' page (lift/trail status is at /the-mountain/mountain-conditions/lift-and-terrain-status.aspx).",
       "Resort stats (3,600/1,900/86 trails/601 acres) match Wikipedia. Resort page does not say whether the 86 includes glades or parks (8 terrain parks listed separately).",
-      "summit_point = Mount Snow peak (OSM natural=peak, GNIS 1461417, ele 1092 m); Sunbrook Express top station is ~80 m away. base_point = Main Base Lodge (OSM). Summit-base distance ~2.6 km."
+      "summit_point = Mount Snow peak (OSM natural=peak, GNIS 1461417, ele 1092 m); Sunbrook Express top station is ~80 m away. base_point = Main Base Lodge (OSM). Summit-base distance ~2.6 km.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 163 min, 137 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Listed on epicpass.com Northeast region page, which advertises 2026/27 passes on sale."
     ],
     "verified": false
   },
   {
     "id": "okemo",
     "name": "Okemo Mountain Resort",
+    "short_name": "Okemo",
     "state": "VT",
     "lat": 43.4029,
     "lon": -72.7343,
     "summit_elevation_ft": 3344,
     "base_elevation_ft": 1144,
     "total_trails": 123,
+    "drive_minutes_from_cambridge": 160,
+    "passes": [
+      "Epic"
+    ],
+    "bonus_passes": [],
     "website": "https://www.okemo.com",
     "snow_report_url": "https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
     "snow_report_kind": "official",
@@ -1770,32 +2290,46 @@
       "total_trails": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "summit_point": "https://www.openstreetmap.org/node/356555123",
       "base_point": "https://www.openstreetmap.org/way/251437974",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.4018%2C%22lon%22%3A-72.7171%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Epic": "https://www.epicpass.com/regions/us/northeast.aspx"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Base elevation: resort says 1,144 ft; Wikipedia says 1,134 ft (10 ft difference, used resort figure). Resort stats page does not say which base area (Clock Tower vs Jackson Gore) the 1,144 ft refers to.",
       "123 trails per resort stats page (matches Wikipedia); page does not say whether glades are included. A search snippet cited '121 trails, slopes and glades' from an Okemo 'about' page, but that URL now 404s, so not verified.",
       "summit_point = Okemo summit, OSM peak named 'Ludlow Mountain' (alt_name Okemo, GNIS 1461105); South Face Express Quad top station is ~40 m away; SummitPost gives 43.40421,-72.75164 (consistent). base_point = Clock Tower Base Lodge (main/original base); Jackson Gore is the other base area. Distance ~2.8 km.",
-      "base_elevation_ft (1,144 ft) is the resort's lowest stated base; the base_point is the main base lodge, which is higher (USGS 3DEP about 1,303 ft)."
+      "base_elevation_ft (1,144 ft) is the resort's lowest stated base; the base_point is the main base lodge, which is higher (USGS 3DEP about 1,303 ft).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 160 min, 146 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Listed on epicpass.com Northeast region page, which advertises 2026/27 passes on sale."
     ],
     "verified": false
   },
   {
     "id": "pico",
     "name": "Pico Mountain",
+    "short_name": "Pico Mountain",
     "state": "VT",
     "lat": 43.6504,
     "lon": -72.8397,
     "summit_elevation_ft": 3967,
     "base_elevation_ft": 2000,
     "total_trails": 58,
+    "drive_minutes_from_cambridge": 165,
+    "passes": [
+      "Ikon"
+    ],
+    "bonus_passes": [],
     "website": "https://www.picomountain.com",
     "snow_report_url": "https://www.picomountain.com/mountain-report",
     "snow_report_kind": "official",
@@ -1815,31 +2349,46 @@
       "total_trails": "https://picomountain.com/mountain-stats",
       "summit_point": "https://www.openstreetmap.org/node/356555193",
       "base_point": "https://www.openstreetmap.org/node/2614076473",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.6613%2C%22lon%22%3A-72.8429%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/destinations"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort stats page: summit 3,967', base 2,000', vertical 1,967', 58 trails (Wikipedia agrees). Killington's help-center stats page lists Pico base as 1,165' (identical to Killington's base, looks like a copy error) - ignored.",
       "58 trails includes glades (Doozie, Outlaw, Birch Woods listed); the page's difficulty breakdown (10+26+21) sums to 57, not 58.",
-      "summit_point = Pico Peak (OSM node, ele 1206 m; Wikipedia Pico Peak 43.63933,-72.83633 agrees); Summit Express Quad top station is ~70 m away. base_point = OSM 'Pico Mountain' ski-area node on Alpine Drive beside the Golden Express/Little Pico bottom terminals; no separately named base-lodge building found in OSM. Distance ~2.5 km."
+      "summit_point = Pico Peak (OSM node, ele 1206 m; Wikipedia Pico Peak 43.63933,-72.83633 agrees); Summit Express Quad top station is ~70 m away. base_point = OSM 'Pico Mountain' ski-area node on Alpine Drive beside the Golden Express/Little Pico bottom terminals; no separately named base-lodge building found in OSM. Distance ~2.5 km.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 167 min, 163 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Listed jointly as 'Killington - Pico' on ikonpass.com 26/27: Ikon Pass up to 7 days, Ikon Base up to 5 days.",
+      "passes: Ownership: POWDR sold Killington and Pico to a local investor group in 2024; still on Ikon for 26/27."
     ],
     "verified": false
   },
   {
     "id": "saskadena-six",
     "name": "Saskadena Six Ski Area",
+    "short_name": "Saskadena Six",
     "state": "VT",
     "lat": 43.6632,
     "lon": -72.5463,
     "summit_elevation_ft": 1200,
     "base_elevation_ft": null,
     "total_trails": 28,
+    "drive_minutes_from_cambridge": 145,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.saskadenasix.com",
     "snow_report_url": "https://www.saskadenasix.com/winter/conditions",
     "snow_report_kind": "official",
@@ -1859,33 +2408,46 @@
       "total_trails": "https://www.saskadenasix.com/the-mountain/mountain-info",
       "summit_point": "https://www.openstreetmap.org/way/141914144",
       "base_point": "https://www.openstreetmap.org/relation/15548912",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.6648%2C%22lon%22%3A-72.5439%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/saskadena-six-ski-area"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Formerly Suicide Six (renamed 2022).",
       "Resort website (mountain-info, conditions pages) publishes no summit/base elevation; elevations are from Wikipedia only (top 1,200 ft, base 550 ft, vertical 650 ft). The trail-map PDF could not be text-parsed.",
       "Resort says '2 Lifts. 28 Trails.'; the conditions page lists 28 downhill trails (including Begin-A-Glade, Spring Pine Glade, The Glade) plus 4 separate UPHILL routes not counted. Wikipedia also says 28.",
       "summit_point = top terminal of Chair 1 ('2000' Quad Chair 1', OSM way 141914144, upper end), the summit lift; no named peak in OSM. base_point = Saskadena Six Base Lodge (OSM relation). Distance ~0.54 km.",
-      "base_elevation_ft set to null: Wikipedia's 550 ft (the only source; the resort publishes none) is about 190 ft below the USGS 3DEP ground elevation at the base lodge (about 742 ft)."
+      "base_elevation_ft set to null: Wikipedia's 550 ft (the only source; the resort publishes none) is about 190 ft below the USGS 3DEP ground elevation at the base lodge (about 742 ft).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 146 min, 144 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "smugglers-notch",
     "name": "Smugglers' Notch Resort",
+    "short_name": "Smugglers' Notch",
     "state": "VT",
     "lat": 44.5751,
     "lon": -72.7728,
     "summit_elevation_ft": 3640,
     "base_elevation_ft": 1030,
     "total_trails": 78,
+    "drive_minutes_from_cambridge": 220,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.smuggs.com",
     "snow_report_url": "https://www.smuggs.com/conditions/winter-report/",
     "snow_report_kind": "official",
@@ -1905,32 +2467,48 @@
       "total_trails": "https://www.smuggs.com/conditions-stats/trail-map/",
       "summit_point": "https://www.openstreetmap.org/node/356553783",
       "base_point": "https://www.openstreetmap.org/way/979432329",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.5888%2C%22lon%22%3A-72.787%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/smugglers-notch-resort"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Snow report URL confirmed ('No Bull Snow Report' page, shows 'x out of 78' trails). Site returns 402 to some fetchers but loads with a browser user agent.",
       "No resort page found that states summit/base elevation (trail-map PDF not text-parseable); elevations from Wikipedia (top 3,640 ft Madonna, base 1,030 ft, vertical 2,610 ft measured from top of Madonna to bottom of Morse). OSM Madonna Peak ele 1107 m (~3,632 ft) is consistent.",
       "78 trails per resort trail-map page ('78 trails covering 310+ acres, plus over 750 acres of woods between trails') and the snow report; unclear whether named glades are inside the 78.",
-      "summit_point = Madonna Peak (OSM natural=peak, GNIS 1458334); Madonna 1 Lift top station is ~30 m away. base_point = The Village Lodge in Smugglers' Village (Morse Mountain base, the resort hub and the lowest base the 1,030 ft figure refers to). Alternative: the Madonna/Sterling 'Base Lodge' at 44.5724,-72.7747 (where Wikipedia's resort coordinates point). Village-to-Madonna distance ~3.8 km."
+      "summit_point = Madonna Peak (OSM natural=peak, GNIS 1458334); Madonna 1 Lift top station is ~30 m away. base_point = The Village Lodge in Smugglers' Village (Morse Mountain base, the resort hub and the lowest base the 1,030 ft figure refers to). Alternative: the Madonna/Sterling 'Base Lodge' at 44.5724,-72.7747 (where Wikipedia's resort coordinates point). Village-to-Madonna distance ~3.8 km.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 218 min, 212 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: NEW for 2026-27: Indy announced Smugglers' Notch as its 60th new resort for 26/27 on Sept 8, 2026 (https://www.indyskipass.com/this-is-indy/news/a-significant-addition-a-letter-from-indy-pass-director-erik-mogensen).",
+      "passes: Indy: reservations required ('check back soon'), no blackout dates.",
+      "passes: Owned by Bear Den Partners."
     ],
     "verified": false
   },
   {
     "id": "stowe",
     "name": "Stowe Mountain Resort",
+    "short_name": "Stowe",
     "state": "VT",
     "lat": 44.5333,
     "lon": -72.7993,
     "summit_elevation_ft": 3625,
     "base_elevation_ft": 1559,
     "total_trails": 116,
+    "drive_minutes_from_cambridge": 210,
+    "passes": [
+      "Epic"
+    ],
+    "bonus_passes": [],
     "website": "https://www.stowe.com",
     "snow_report_url": "https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
     "snow_report_kind": "official",
@@ -1950,32 +2528,47 @@
       "total_trails": "https://www.stowe.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "summit_point": "https://www.openstreetmap.org/node/204614449",
       "base_point": "https://www.openstreetmap.org/way/46372052",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.529%2C%22lon%22%3A-72.7843%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Epic": "https://www.epicpass.com/regions/us/northeast.aspx"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "medium",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "summit_elevation_ft uses the resort's 'Highest Skiing Elevation' 3,625 ft (lift-served). The resort's 'Summit Elevation' 4,395 ft is Mt. Mansfield's Chin, hike-to only (conditions page says 4,393). Wikipedia gives top elevation 3,719 ft, and the Vail tip sheet's base 1,559 + vertical 2,160 also implies ~3,719 - a 94 ft conflict with 3,625.",
       "base_elevation_ft 1,559 from Vail Resorts' official 2024-25 Stowe tip sheet (Wikipedia agrees); current stowe.com mountain-info page gives no base. OnTheSnow lists 2,035 ft (conflict). Vertical is quoted as 2,160 (tip sheet) and 2,360 (Wikipedia / OnTheSnow).",
       "116 trails per resort mountain-info and the tip sheet (Wikipedia agrees); OnTheSnow says 126. Not stated whether glades are included.",
-      "summit_point = top station of the Gondola SkyRide at the Cliff House (OSM node 204614449), the highest lift-served point near the ridge; the FourRunner Quad top (Octagon, 44.5240,-72.8079) is the other Mansfield summit lift. Not the hiking-only Chin (44.5440,-72.8143). base_point = Mansfield Base Lodge (OSM); Spruce Peak village is the other base. Distance ~2.6 km."
+      "summit_point = top station of the Gondola SkyRide at the Cliff House (OSM node 204614449), the highest lift-served point near the ridge; the FourRunner Quad top (Octagon, 44.5240,-72.8079) is the other Mansfield summit lift. Not the hiking-only Chin (44.5440,-72.8143). base_point = Mansfield Base Lodge (OSM); Spruce Peak village is the other base. Distance ~2.6 km.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 211 min, 207 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Listed on epicpass.com Northeast region page, which advertises 2026/27 passes on sale.",
+      "passes: On Epic Pass / Epic Local / Northeast Value per epicpass.com Northeast region page (26/27 passes on sale); some products have limited days or peak restrictions at Stowe."
     ],
     "verified": false
   },
   {
     "id": "stratton",
     "name": "Stratton Mountain Resort",
+    "short_name": "Stratton",
     "state": "VT",
     "lat": 43.1046,
     "lon": -72.9145,
     "summit_elevation_ft": 3875,
     "base_elevation_ft": 1872,
     "total_trails": 99,
+    "drive_minutes_from_cambridge": 185,
+    "passes": [
+      "Ikon"
+    ],
+    "bonus_passes": [],
     "website": "https://www.stratton.com",
     "snow_report_url": "https://www.stratton.com/the-mountain/mountain-report",
     "snow_report_kind": "official",
@@ -1995,33 +2588,47 @@
       "total_trails": "https://www.onthesnow.com/vermont/stratton-mountain/ski-resort",
       "summit_point": "https://www.openstreetmap.org/node/343597684",
       "base_point": "https://www.openstreetmap.org/way/1085119532",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A43.1135%2C%22lon%22%3A-72.908%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/destinations"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "stratton.com is bot-protected (Incapsula); neither the mountain-report nor the mountain-statistics page could be read directly. The mountain-report URL is confirmed only via search-engine index/description.",
       "Elevations and trail count from OnTheSnow and Wikipedia (both: summit 3,875, base 1,872, vertical 2,003, 99 trails); a search summary attributes the same 3,875/2,003/99 to stratton.com/the-mountain/mountain-statistics but it was not read directly. Not known whether glades are included in 99.",
       "3,875 ft is Stratton's lift-served north peak (gondola top); the true summit (south peak, fire tower) is 3,940 ft per Wikipedia and is not lift-served.",
       "summit_point = Summit Gondola top station (OSM node 343597684). base_point = Main Base Lodge (OSM); Sun Bowl Base Lodge is a secondary base. Distance ~2.2 km.",
-      "base_elevation_ft (1,872 ft) is about 250 ft below the USGS 3DEP ground elevation at the main village base point (about 2,122 ft). It may be the lower Sunbowl base, but that could not be confirmed. Check this one."
+      "base_elevation_ft (1,872 ft) is about 250 ft below the USGS 3DEP ground elevation at the main village base point (about 2,122 ft). It may be the lower Sunbowl base, but that could not be confirmed. Check this one.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 183 min, 136 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon Pass and Ikon Base: unlimited (Base with blackout dates)."
     ],
     "verified": false
   },
   {
     "id": "sugarbush",
     "name": "Sugarbush Resort",
+    "short_name": "Sugarbush",
     "state": "VT",
     "lat": 44.1316,
     "lon": -72.912,
     "summit_elevation_ft": 4083,
     "base_elevation_ft": 1483,
     "total_trails": 111,
+    "drive_minutes_from_cambridge": 205,
+    "passes": [
+      "Ikon"
+    ],
+    "bonus_passes": [],
     "website": "https://www.sugarbush.com",
     "snow_report_url": "https://www.sugarbush.com/mountain/conditions",
     "snow_report_kind": "official",
@@ -2041,32 +2648,46 @@
       "total_trails": "https://www.sugarbush.com/terrain/lincoln-peak/",
       "summit_point": "https://en.wikipedia.org/wiki/Lincoln_Peak_(Vermont)",
       "base_point": "https://www.openstreetmap.org/way/44972489",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A44.1359%2C%22lon%22%3A-72.8957%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/destinations"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "high",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Elevations are the resort-wide figures from Sugarbush's terrain page: summit 4,083 ft and base 1,483 ft are both at Mt Ellen (vertical 2,600). Lincoln Peak (where the coordinates are) is summit 3,975 ft / base 1,575 ft / vertical 2,400. Use the Lincoln Peak numbers if elevations must match the points.",
       "111 trails = Lincoln Peak 72 + Mt Ellen 39; glades are counted separately (28 'wooded areas': 17 Lincoln + 11 Ellen) and are NOT in 111. Wikipedia also says 111.",
       "Conditions page title is 'Snow Report & Mountain Conditions'; report data loads dynamically and was not visible to the fetcher.",
-      "summit_point = Lincoln Peak (Wikipedia 44.127282,-72.928449; OSM 44.12697,-72.92794 agrees); Heaven's Gate Quad top is ~70 m away. Mt Ellen (4,083 ft) is the other summit. base_point = Gate House Lodge, Lincoln Peak base (OSM). Wikipedia's resort coordinate (44.1351,-72.8860) sits ~0.8 km east, on the access road. Distance ~2.8 km."
+      "summit_point = Lincoln Peak (Wikipedia 44.127282,-72.928449; OSM 44.12697,-72.92794 agrees); Heaven's Gate Quad top is ~70 m away. Mt Ellen (4,083 ft) is the other summit. base_point = Gate House Lodge, Lincoln Peak base (OSM). Wikipedia's resort coordinate (44.1351,-72.8860) sits ~0.8 km east, on the access road. Distance ~2.8 km.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 205 min, 192 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon Pass and Ikon Base: unlimited (Base with blackout dates)."
     ],
     "verified": false
   },
   {
     "id": "berkshire-east",
     "name": "Berkshire East Mountain Resort",
+    "short_name": "Berkshire East",
     "state": "MA",
     "lat": 42.6173,
     "lon": -72.8735,
     "summit_elevation_ft": null,
     "base_elevation_ft": 520,
     "total_trails": 45,
+    "drive_minutes_from_cambridge": 135,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://berkshireeast.com",
     "snow_report_url": "https://berkshireeast.com/winter/mountain-conditions",
     "snow_report_kind": "official",
@@ -2086,14 +2707,20 @@
       "total_trails": "https://berkshireeast.com/the-resort",
       "summit_point": "https://www.openstreetmap.org/node/358270042",
       "base_point": "https://www.openstreetmap.org/way/212328954",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.621%2C%22lon%22%3A-72.877%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/berkshire-east-mountain-resort"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Summit 1,840 ft is the resort's stated figure (The Resort page), but USGS 3DEP point elevation (epqs.nationalmap.gov) gives ~1,538 ft at the top of the Summit Quad/T-Bar Express (Mount Institute; OSM peak ele 460 m = ~1,509 ft). ~300 ft conflict.",
@@ -2101,19 +2728,26 @@
       "Total trails 45 per resort 'TOTAL TRAILS 45' (night trails 18 counted separately; terrain park listed as 'Yes'). Wikipedia also 45; OnTheSnow 43.",
       "Snow report page is the live mountain-conditions page; in early October it shows summer bike-park status.",
       "summit_point = Mount Institute peak node at the top of the Summit Quad/T-Bar Express; base_point = OSM 'Main Lodge' building centroid (~1.0 km apart).",
-      "summit_elevation_ft set to null: the resort's stated 1,840 ft is about 300 ft above the USGS 3DEP ground elevation at the top lift (about 1,538 ft), and no other published source was confirmed."
+      "summit_elevation_ft set to null: the resort's stated 1,840 ft is about 300 ft above the USGS 3DEP ground elevation at the top lift (about 1,538 ft), and no other published source was confirmed.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 134 min, 111 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: reservations required, no blackout dates (Indy resort page).",
+      "passes: Owned by Bear Den Partners; per Indy/news coverage Smuggs is the only Bear Den resort newly joining Indy this year, Berkshire East remains on the 26/27 Indy list."
     ],
     "verified": false
   },
   {
     "id": "blue-hills",
     "name": "Blue Hills Ski Area",
+    "short_name": "Blue Hills",
     "state": "MA",
     "lat": 42.2141,
     "lon": -71.1175,
     "summit_elevation_ft": null,
     "base_elevation_ft": null,
     "total_trails": 16,
+    "drive_minutes_from_cambridge": 25,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://bluehillsboston.com",
     "snow_report_url": "https://bluehillsboston.com/conditions/",
     "snow_report_kind": "official",
@@ -2133,31 +2767,45 @@
       "total_trails": "https://bluehillsboston.com",
       "summit_point": "https://www.openstreetmap.org/way/255805182",
       "base_point": "https://www.openstreetmap.org/way/76859916",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.2154%2C%22lon%22%3A-71.1193%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Summit/base elevation null: the resort site gives only vertical drop (309 ft) and Wikipedia's infobox leaves both blank. OnTheSnow lists 635/326 ft, but 635 ft is the Great Blue Hill summit, not the lift top; USGS DEM is ~578 ft at the Summit Double top and ~265-270 ft at the base lodge.",
       "Total trails 16 from the resort homepage stats counter (with 309 ft vertical, 60 acres, 4 lifts). Wikipedia says 8 (outdated). OnTheSnow also says 16.",
-      "summit_point = top terminal of the Summit Double chair (OSM way 255805182); base_point = OSM cafeteria/lodge building next to the ticket office at 4001 Washington St (~0.4 km apart). The base building has no name in OSM."
+      "summit_point = top terminal of the Summit Double chair (OSM way 255805182); base_point = OSM cafeteria/lodge building next to the ticket office at 4001 Washington St (~0.4 km apart). The base building has no name in OSM.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 24 min, 19 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "bousquet",
     "name": "Bousquet Mountain",
+    "short_name": "Bousquet Mountain",
     "state": "MA",
     "lat": 42.4161,
     "lon": -73.2807,
     "summit_elevation_ft": 1818,
     "base_elevation_ft": 1068,
     "total_trails": 23,
+    "drive_minutes_from_cambridge": 140,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://bousquetmountain.com",
     "snow_report_url": "https://bousquetmountain.com/lift-trail-status/",
     "snow_report_kind": "official",
@@ -2177,32 +2825,45 @@
       "total_trails": "https://bousquetmountain.com/statistics/",
       "summit_point": "https://www.openstreetmap.org/way/1237404073",
       "base_point": "https://www.openstreetmap.org/way/1237409026",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.4191%2C%22lon%22%3A-73.2771%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/bousquet-mountain-0"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort stats page: 1,818 ft peak, 1,068 ft base, 750 ft vertical, 23 trails. Wikipedia matches the elevations but says 24 trails; OnTheSnow says 22 trails and 1,875/1,125 ft.",
       "USGS DEM at the base lodge is ~1,129 ft, about 60 ft above the stated base.",
       "Lift/trail status page returns 403 to non-browser clients but loads with a browser user agent.",
-      "summit_point = top terminal of the Yellow Chair triple (OSM way 1237404073, DEM ~1,800 ft); base_point = OSM 'Base Lodge' (~0.9 km apart)."
+      "summit_point = top terminal of the Yellow Chair triple (OSM way 1237404073, DEM ~1,800 ft); base_point = OSM 'Base Lodge' (~0.9 km apart).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 139 min, 134 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app."
     ],
     "verified": false
   },
   {
     "id": "jiminy-peak",
     "name": "Jiminy Peak Mountain Resort",
+    "short_name": "Jiminy Peak",
     "state": "MA",
     "lat": 42.5495,
     "lon": -73.2884,
     "summit_elevation_ft": 2380,
     "base_elevation_ft": 1245,
     "total_trails": 45,
+    "drive_minutes_from_cambridge": 165,
+    "passes": [],
+    "bonus_passes": [
+      "Ikon"
+    ],
     "website": "https://www.jiminypeak.com",
     "snow_report_url": "https://www.jiminypeak.com/the-mountain/mountain-information/snow-report/",
     "snow_report_kind": "official",
@@ -2222,31 +2883,44 @@
       "total_trails": "https://www.jiminypeak.com/the-mountain/mountain-information/",
       "summit_point": "https://www.openstreetmap.org/way/143873083",
       "base_point": "https://www.openstreetmap.org/way/213402025",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.5551%2C%22lon%22%3A-73.289%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/shop-passes/ikon-pass"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort lists 'Elevation 2,380 ft' and 'Vertical Rise 1,150 ft' but no base elevation. Base 1,245 ft is from Wikipedia; the resort's figures imply 1,230 ft (OnTheSnow also says 1,230). Wikipedia summit is 2,375 ft.",
       "Total trails 45 per the resort (17 easy, 6 low intermediate, 7 intermediate, 6 high intermediate, 6 black, 3 double black); 3 terrain parks are listed separately.",
-      "summit_point = top terminal of the Summit Triple (OSM way 143873083, DEM ~2,379 ft). base_point = J.J.'s Lodge in the main base cluster next to the Summit Triple and Berkshire Express bottom terminals; OSM does not tag a single 'main base lodge'. They are ~1.3 km apart."
+      "summit_point = top terminal of the Summit Triple (OSM way 143873083, DEM ~2,379 ft). base_point = J.J.'s Lodge in the main base cluster next to the Summit Triple and Berkshire Express bottom terminals; OSM does not tag a single 'main base lodge'. They are ~1.3 km apart.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 165 min, 154 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon 'Bonus Mountain' for 26/27: up to 2 days on the full Ikon Pass only (not Ikon Base/Session), with blackout dates. Not a regular Ikon destination.",
+      "passes: Ikon Bonus Mountain (up to 2 days, full Ikon Pass only, blackout dates). Listed in 'bonus_passes' and labeled 'Ikon bonus' on the site."
     ],
     "verified": false
   },
   {
     "id": "nashoba-valley",
     "name": "Nashoba Valley Ski Area",
+    "short_name": "Nashoba Valley",
     "state": "MA",
     "lat": 42.5414,
     "lon": -71.4466,
     "summit_elevation_ft": 422,
     "base_elevation_ft": 194,
     "total_trails": 17,
+    "drive_minutes_from_cambridge": 45,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://skinashoba.com",
     "snow_report_url": "https://skinashoba.com/snow_report/",
     "snow_report_kind": "official",
@@ -2266,31 +2940,43 @@
       "total_trails": "https://skinashoba.com/trail-map/",
       "summit_point": "https://www.openstreetmap.org/node/358272066",
       "base_point": "https://www.openstreetmap.org/way/214006472",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.5424%2C%22lon%22%3A-71.4446%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort site gives only vertical (240 ft), not elevations. 422/194 ft are from Wikipedia and match the USGS DEM (~422 ft at the Nashoba Hill summit, ~196 ft at the Main Lodge). OnTheSnow says 440/200.",
       "Total trails 17 per the resort trail-map page; Wikipedia and OnTheSnow agree. The resort counts 2 terrain parks separately.",
-      "summit_point = Nashoba Hill peak node at the top of the chairlifts; base_point = OSM 'Main Lodge' (~0.4 km apart)."
+      "summit_point = Nashoba Hill peak node at the top of the chairlifts; base_point = OSM 'Main Lodge' (~0.4 km apart).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 44 min, 27 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "otis-ridge",
     "name": "Otis Ridge",
+    "short_name": "Otis Ridge",
     "state": "MA",
     "lat": 42.1949,
     "lon": -73.0995,
     "summit_elevation_ft": 1490,
     "base_elevation_ft": null,
     "total_trails": 15,
+    "drive_minutes_from_cambridge": 135,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://otisridge.com",
     "snow_report_url": "https://otisridge.com/conditions/",
     "snow_report_kind": "official",
@@ -2310,33 +2996,45 @@
       "total_trails": "https://otisridge.com/conditions/",
       "summit_point": "https://www.openstreetmap.org/way/255833619",
       "base_point": "https://www.openstreetmap.org/way/214952601",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.1964%2C%22lon%22%3A-73.0984%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "The official site states no elevations (homepage, trail map and conditions pages checked). The site blocks curl with 403, so it was read through a fetch tool.",
       "Summit 1,490 ft is from Wikipedia, but sources conflict: OnTheSnow says 1,700 ft and the USGS DEM is ~1,557 ft at the double chair top.",
       "Base elevation null: Wikipedia's 1,025 ft is ~220 ft below the USGS DEM at the base lodge (~1,243 ft), and OnTheSnow says 1,300 ft. No reliable stated value was found.",
       "Total trails 15 = the trails listed on the official conditions page (7 easiest, 5 intermediate, 3 difficult). The resort does not publish a total; Wikipedia says 11 and OnTheSnow says 15.",
-      "summit_point = top terminal of the Double Chair (OSM way 255833619; 'The Pinacle' peak is about 70 m away); base_point = OSM 'Base Lodge' (~0.4 km apart)."
+      "summit_point = top terminal of the Double Chair (OSM way 255833619; 'The Pinacle' peak is about 70 m away); base_point = OSM 'Base Lodge' (~0.4 km apart).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 137 min, 117 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "ski-bradford",
     "name": "Ski Bradford",
+    "short_name": "Ski Bradford",
     "state": "MA",
     "lat": 42.743,
     "lon": -71.0577,
     "summit_elevation_ft": 272,
     "base_elevation_ft": null,
     "total_trails": 15,
+    "drive_minutes_from_cambridge": 50,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://skibradford.com",
     "snow_report_url": "https://skibradford.com/snow-report/",
     "snow_report_kind": "official",
@@ -2356,32 +3054,46 @@
       "total_trails": "https://skibradford.com/about/",
       "summit_point": "https://www.openstreetmap.org/node/358272933",
       "base_point": "https://www.openstreetmap.org/way/213585667",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.7446%2C%22lon%22%3A-71.0564%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort states no elevations. Summit 272 ft is Wikipedia's figure for Dead Hill, matching the USGS DEM (~271 ft). OnTheSnow's 1,548/1,300 ft is clearly wrong.",
       "Base elevation null: no resort or Wikipedia value. A stated vertical of ~248 ft (NewEnglandSkiHistory) and the USGS DEM (~50 ft at the lodge) suggest roughly 25-50 ft, but no source states it.",
       "Total trails 15 per the resort's About page; Wikipedia agrees.",
-      "summit_point = Dead Hill peak node, ~40 m from the Hornet/Wasp chair tops. base_point = an unnamed OSM building about 50 m from the Hornet chair bottom; Wikipedia says that chair runs 'directly out of the base lodge'. They are ~0.4 km apart."
+      "summit_point = Dead Hill peak node, ~40 m from the Hornet/Wasp chair tops. base_point = an unnamed OSM building about 50 m from the Hornet chair bottom; Wikipedia says that chair runs 'directly out of the base lodge'. They are ~0.4 km apart.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 50 min, 40 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "ski-butternut",
     "name": "Ski Butternut",
+    "short_name": "Ski Butternut",
     "state": "MA",
     "lat": 42.1778,
     "lon": -73.3181,
     "summit_elevation_ft": 1800,
     "base_elevation_ft": 820,
     "total_trails": 22,
+    "drive_minutes_from_cambridge": 150,
+    "passes": [],
+    "bonus_passes": [
+      "Ikon"
+    ],
     "website": "https://skibutternut.com",
     "snow_report_url": "https://skibutternut.com/the-mountain/trails-conditions/condition-report/",
     "snow_report_kind": "official",
@@ -2401,32 +3113,46 @@
       "total_trails": "https://www.skibutternut.com/the-mountain/mountain-info/mountain-stats",
       "summit_point": "https://www.openstreetmap.org/way/143792517",
       "base_point": "https://www.openstreetmap.org/way/213357909",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.1828%2C%22lon%22%3A-73.3215%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Ikon": "https://www.ikonpass.com/en/shop-passes/ikon-pass"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "www.skibutternut.com redirects to skibutternut.com.",
       "Resort stats give summit 1,800 ft and 1,000 ft vertical but no base. Base 820 ft is from Wikipedia; the resort's figures imply 800 ft (OnTheSnow also says 800). USGS DEM at the lodges is ~840-867 ft.",
       "Total trails 22 per the resort stats page; Wikipedia and OnTheSnow agree. Wikipedia lists 2 terrain parks separately.",
-      "summit_point = top terminal of the Top Flight Quad (DEM ~1,770 ft). base_point = OSM 'Upper Lodge', the larger of two base lodges (the resort says it has more dining and seating). They are ~1.3 km apart."
+      "summit_point = top terminal of the Top Flight Quad (DEM ~1,770 ft). base_point = OSM 'Upper Lodge', the larger of two base lodges (the resort says it has more dining and seating). They are ~1.3 km apart.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 150 min, 137 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Ikon 'Bonus Mountain' for 26/27: up to 2 days on the full Ikon Pass only (not Ikon Base/Session), with blackout dates. Not a regular Ikon destination.",
+      "passes: Not on the 26/27 Indy list.",
+      "passes: Ikon Bonus Mountain (up to 2 days, full Ikon Pass only, blackout dates). Listed in 'bonus_passes' and labeled 'Ikon bonus' on the site."
     ],
     "verified": false
   },
   {
     "id": "ski-ward",
     "name": "Ski Ward",
+    "short_name": "Ski Ward",
     "state": "MA",
     "lat": 42.3001,
     "lon": -71.682,
     "summit_elevation_ft": null,
     "base_elevation_ft": null,
     "total_trails": 9,
+    "drive_minutes_from_cambridge": 50,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://skiward.com",
     "snow_report_url": "https://skiward.com/mountain-info/conditions/",
     "snow_report_kind": "official",
@@ -2446,32 +3172,44 @@
       "total_trails": "https://skiward.com/mountain-info/conditions/",
       "summit_point": "https://www.openstreetmap.org/way/143792869",
       "base_point": "https://www.openstreetmap.org/way/208645228",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.3016%2C%22lon%22%3A-71.6829%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Summit/base elevation null: the resort gives only 220 ft vertical and Wikipedia has no elevations. OnTheSnow's 420/210 ft conflicts badly with the USGS DEM (~528 ft at the triple chair top, ~354 ft at the lodge).",
       "Total trails 9 (3 expert, 3 intermediate, 3 beginner) per the resort conditions/stats block and About page; Wikipedia agrees.",
       "Wikipedia's infobox coordinate is ~0.7 km east of the lifts; not used.",
-      "summit_point = top terminal of the Triple Chair (OSM way 143792869); base_point = OSM 'Ski Ward Lodge' (~0.36 km apart)."
+      "summit_point = top terminal of the Triple Chair (OSM way 143792869); base_point = OSM 'Ski Ward Lodge' (~0.36 km apart).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 48 min, 37 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "wachusett",
     "name": "Wachusett Mountain",
+    "short_name": "Wachusett Mountain",
     "state": "MA",
     "lat": 42.4962,
     "lon": -71.8868,
     "summit_elevation_ft": 2006,
     "base_elevation_ft": 1000,
     "total_trails": 27,
+    "drive_minutes_from_cambridge": 65,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://www.wachusett.com",
     "snow_report_url": "https://www.wachusett.com/the-mountain/your-visit/snow-report/",
     "snow_report_kind": "official",
@@ -2491,32 +3229,46 @@
       "total_trails": "https://www.wachusett.com/the-mountain/about-wachusett/mountain-stats/",
       "summit_point": "https://www.openstreetmap.org/way/90943188",
       "base_point": "https://www.openstreetmap.org/way/90943187",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A42.5024%2C%22lon%22%3A-71.8861%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort stats: summit 2,006 ft, 1,000 ft vertical, 27 trails, 8 lifts. The resort states no base elevation; 1,000 ft is from Wikipedia (OnTheSnow says 1,006; USGS DEM at the base lodge is ~1,031).",
       "2,006 ft is the true mountain summit; the Polar Express top terminal is ~1,967 ft on the DEM.",
       "Snow report data loads from wp-api.wachusett.com/api/SnowReport/Status; the trail list is empty in the off-season.",
-      "summit_point = top terminal of the Polar Express quad; base_point = OSM 'Wachusett Mountain Base Lodge' (~1.4 km apart)."
+      "summit_point = top terminal of the Polar Express quad; base_point = OSM 'Wachusett Mountain Base Lodge' (~1.4 km apart).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 67 min, 53 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "mohawk-mountain",
     "name": "Mohawk Mountain Ski Area",
+    "short_name": "Mohawk",
     "state": "CT",
     "lat": 41.8351,
     "lon": -73.3111,
     "summit_elevation_ft": 1600,
     "base_elevation_ft": 960,
     "total_trails": 27,
+    "drive_minutes_from_cambridge": 160,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://www.mohawkmtn.com",
     "snow_report_url": "https://www.mohawkmtn.com/snow-report/",
     "snow_report_kind": "official",
@@ -2536,31 +3288,43 @@
       "total_trails": "https://www.mohawkmtn.com/mountains-stats/",
       "summit_point": "https://www.openstreetmap.org/way/255838562",
       "base_point": "https://www.openstreetmap.org/way/257027197",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A41.8382%2C%22lon%22%3A-73.3152%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/mohawk-mountain"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort stats: summit 1,600 ft, base 960 ft, 650 ft vertical, 27 trails. Wikipedia agrees on 27 trails and 650 ft vertical. OnTheSnow says base 950.",
       "The USGS DEM is ~1,500 ft at the highest lift tops (Mohawk/Arrowhead triples), ~100 ft below the stated summit. The OSM/GNIS Base Lodge has ele 277 m (~909 ft), ~50 ft below the stated base.",
-      "summit_point = top terminal of the Mohawk Triple (highest lift top); base_point = OSM/GNIS 'Base Lodge' (~0.95 km apart)."
+      "summit_point = top terminal of the Mohawk Triple (highest lift top); base_point = OSM/GNIS 'Base Lodge' (~0.95 km apart).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 159 min, 138 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: blackout dates apply (Indy resort page)."
     ],
     "verified": false
   },
   {
     "id": "mount-southington",
     "name": "Mount Southington",
+    "short_name": "Mount Southington",
     "state": "CT",
     "lat": 41.5821,
     "lon": -72.929,
     "summit_elevation_ft": 525,
     "base_elevation_ft": 100,
     "total_trails": 14,
+    "drive_minutes_from_cambridge": 125,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://mountsouthington.com",
     "snow_report_url": "https://mountsouthington.com/trails-and-conditions",
     "snow_report_kind": "official",
@@ -2580,32 +3344,46 @@
       "total_trails": "https://mountsouthington.com/about-the-mountain",
       "summit_point": "https://www.openstreetmap.org/way/143791587",
       "base_point": "https://www.openstreetmap.org/way/390808164",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A41.5829%2C%22lon%22%3A-72.9251%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "low",
       "total_trails": "high",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "The current site gives only 425 ft vertical. Elevations (525 ft peak, 100 ft base) come from the resort's own stats page as archived in 2013; Wikipedia and OnTheSnow repeat them.",
       "The USGS DEM is ~563 ft at the Avalanche Double top but ~200 ft at the base area, about 100 ft above the stated base.",
       "Total trails 14 per the resort's 'Mountain Facts' (2 terrain parks listed separately); the snow report also shows '0/14'.",
-      "summit_point = top terminal of the Avalanche Double (highest lift top). base_point = the OSM ski-rental/lodge building beside the Guest Services ticket building; there is no named lodge in OSM. They are ~0.65 km apart."
+      "summit_point = top terminal of the Avalanche Double (highest lift top). base_point = the OSM ski-rental/lodge building beside the Guest Services ticket building; there is no named lodge in OSM. They are ~0.65 km apart.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 123 min, 122 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "powder-ridge",
     "name": "Powder Ridge Mountain Park & Resort",
+    "short_name": "Powder Ridge",
     "state": "CT",
     "lat": 41.501,
     "lon": -72.7413,
     "summit_elevation_ft": 720,
     "base_elevation_ft": null,
     "total_trails": 22,
+    "drive_minutes_from_cambridge": 130,
+    "passes": [
+      "Indy"
+    ],
+    "bonus_passes": [],
     "website": "https://powderridgepark.com",
     "snow_report_url": "https://powderridgepark.com/trail-report/",
     "snow_report_kind": "official",
@@ -2625,32 +3403,45 @@
       "total_trails": "https://powderridgepark.com/park-info/frequently-asked-questions/",
       "summit_point": "https://www.openstreetmap.org/way/661408142",
       "base_point": "https://www.openstreetmap.org/way/475394942",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A41.5017%2C%22lon%22%3A-72.7364%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "Indy": "https://www.indyskipass.com/our-resorts/powder-ridge-0"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "low",
       "base_elevation_ft": "low",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "The resort FAQ says the peak is 'about 720 feet' and the base 'about 170 feet' (550 ft vertical). The USGS DEM gives ~805 ft at the top lift terminals and ~370-385 ft at the base lodge, so the stated base is ~200 ft too low. OnTheSnow says 790/500. Treat both values with caution.",
       "Total trails 22 per the resort FAQ (terrain park features are spread across trails, not counted separately). Wikipedia says 20 and OnTheSnow 13.",
       "summit_point = top terminal of the 747 Lift (highest of three summit chairs). base_point = OSM 'Fire at the Ridge' building; that restaurant is on the second floor of the base lodge (ctvisit.com). They are ~0.8 km apart.",
-      "base_elevation_ft set to null: the resort's 'about 170 ft' is about 200 ft below the USGS 3DEP ground elevation at the base lodge (about 371 ft); OnTheSnow says 500 ft. No figure could be confirmed."
+      "base_elevation_ft set to null: the resort's 'about 170 ft' is about 200 ft below the USGS 3DEP ground elevation at the base lodge (about 371 ft); OnTheSnow says 500 ft. No figure could be confirmed.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 129 min, 121 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Indy: no blackout dates (Indy resort page; slug powder-ridge-0, Middlefield CT, not the Minnesota Powder Ridge).",
+      "passes: New for 26/27 per Indy's Sept 2026 '26/27 Fall Public Sale' update (https://www.indyskipass.com/this-is-indy/news/2627-fall-indy-pass-sale)."
     ],
     "verified": false
   },
   {
     "id": "ski-sundown",
     "name": "Ski Sundown",
+    "short_name": "Ski Sundown",
     "state": "CT",
     "lat": 41.8834,
     "lon": -72.9434,
     "summit_elevation_ft": 1075,
     "base_elevation_ft": 450,
     "total_trails": 17,
+    "drive_minutes_from_cambridge": 135,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://skisundown.com",
     "snow_report_url": "https://skisundown.com/the-mountain/mountain-information/conditions-report/",
     "snow_report_kind": "official",
@@ -2670,32 +3461,44 @@
       "total_trails": "https://skisundown.com/plan-your-trip/trail-map-statistics/",
       "summit_point": "https://www.openstreetmap.org/way/32504839",
       "base_point": "https://www.openstreetmap.org/way/255841879",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A41.8847%2C%22lon%22%3A-72.9468%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "high",
       "base_elevation_ft": "medium",
       "total_trails": "medium",
       "summit_point": "high",
-      "base_point": "high"
+      "base_point": "high",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "Resort stats: top 1,075 ft, base 450 ft, 625 ft vertical, 17 trails.",
       "Wikipedia says 16 trails; OnTheSnow says 17.",
       "The USGS DEM is ~500 ft at the lodge, ~50 ft above the stated base, and ~1,053 ft at the top lift terminals.",
-      "summit_point = top terminal of the Exhibition Quad; base_point = OSM 'Ski Sundown Lodge' (~0.65 km apart)."
+      "summit_point = top terminal of the Exhibition Quad; base_point = OSM 'Ski Sundown Lodge' (~0.65 km apart).",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 133 min, 121 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   },
   {
     "id": "yawgoo-valley",
     "name": "Yawgoo Valley Ski Area",
+    "short_name": "Yawgoo Valley",
     "state": "RI",
     "lat": 41.5169,
     "lon": -71.5299,
     "summit_elevation_ft": 310,
     "base_elevation_ft": 70,
     "total_trails": 12,
+    "drive_minutes_from_cambridge": 90,
+    "passes": [],
+    "bonus_passes": [],
     "website": "https://yawgoo.com",
     "snow_report_url": "https://yawgoo.com/winter/report/",
     "snow_report_kind": "official",
@@ -2715,21 +3518,29 @@
       "total_trails": "https://yawgoo.com/winter/report/",
       "summit_point": "https://www.openstreetmap.org/way/255801266",
       "base_point": "https://www.openstreetmap.org/way/772513095",
-      "lat_lon": "computed: midpoint of summit_point and base_point"
+      "lat_lon": "computed: midpoint of summit_point and base_point",
+      "drive_minutes_from_cambridge": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%5B%7B%22lat%22%3A42.361%2C%22lon%22%3A-71.0827%7D%2C%7B%22lat%22%3A41.5173%2C%22lon%22%3A-71.5271%7D%5D%2C%22costing%22%3A%22auto%22%2C%22units%22%3A%22miles%22%7D",
+      "passes": {
+        "none": "https://www.indyskipass.com/our-resorts"
+      }
     },
     "confidence": {
       "summit_elevation_ft": "medium",
       "base_elevation_ft": "medium",
       "total_trails": "low",
       "summit_point": "high",
-      "base_point": "medium"
+      "base_point": "medium",
+      "drive_minutes_from_cambridge": "medium",
+      "passes": "high"
     },
     "notes": [
       "The official site states no elevations or vertical (winter page gives 36 acres, 2,200 ft longest trail, 2 doubles and 2 rope tows). 310/70 ft are from Wikipedia; OnTheSnow says 315/70.",
       "The USGS DEM is ~299 ft at the Conan lift top and ~115 ft at the base lodge, ~45 ft above Wikipedia's base.",
       "Total trails 12 = trails listed on the official Operations Report (Upper/Lower Ledges, Upper/Lower Hubs Folly, Down Under, Crossroads, Gnarnia, Yellow Jacket, North Forte, TNT, Outback, Jack Attack), not counting the Novice Area. The resort publishes no total; Wikipedia says 14 and OnTheSnow 13.",
       "The 'Trail Map & Stats' page linked in the site menu could not be read (429/404).",
-      "summit_point = top terminal of the Conan chairlift. base_point = an unnamed OSM building at the Mary lift bottom terminal, taken as the base lodge. They are ~0.47 km apart."
+      "summit_point = top terminal of the Conan chairlift. base_point = an unnamed OSM building at the Mary lift bottom terminal, taken as the base lodge. They are ~0.47 km apart.",
+      "drive_minutes_from_cambridge: Valhalla routing (OpenStreetMap data) from MIT Sloan, 100 Main St, Cambridge, to base_point: 88 min, 78 mi, no traffic, rounded to 5 min. In spot checks these estimates ran longer than commonly quoted times on rural routes; confirm in a map app.",
+      "passes: Checked official 26/27 lists: epicpass.com Northeast region page, ikonpass.com destinations + 26/27 Ikon Pass Bonus Mountains, and indyskipass.com/our-resorts (includes Smuggs, i.e. current 26/27 list). Not found on any."
     ],
     "verified": false
   }

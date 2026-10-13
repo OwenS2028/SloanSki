@@ -2,9 +2,9 @@
 // demonstrating the stale flags. Run with: npm run pipeline:mock
 //
 // Values are generated from each resort's position in the list, so every resort
-// gets different but repeatable numbers. Three are deliberately bad:
-// Sunday River's open trails are 20h old, Wachusett's base depth is missing,
-// and Loon's wind forecast is missing for the 5th day.
+// gets different but repeatable numbers. Four are deliberately bad:
+// Sunday River's open trails and current temperature are 20h old, Wachusett's
+// base depth is missing, and Loon's wind forecast is missing for the 5th day.
 
 import { metric, missingMetric } from '../metric.js';
 import { hoursAgo } from '../dates.js';
@@ -49,7 +49,8 @@ export function buildMockConditions(resorts, { now, days }) {
         ? gap('in', 'Mock gap: resort report did not list a base depth')
         : m(8 + ((index * 7) % 30), 'in', 4),
       open_trails: m(open, 'trails', resort.id === 'sunday-river' ? 20 : 4),
-      temperature: m(14 + ((index * 5) % 21), '°F', 1),
+      // Deliberately old, so the stale flag shows in the list and on the resort page.
+      temperature: m(14 + ((index * 5) % 21), '°F', resort.id === 'sunday-river' ? 20 : 1),
       iciness: mockIciness(ICINESS_LEVELS[index % 3]),
       forecast_daily,
     };

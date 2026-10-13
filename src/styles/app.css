@@ -1,0 +1,269 @@
+/* Layout and screen styles for Sloan Ski, following the Claude Design handoff
+   (design/claude-design-handoff-2026-10-13.zip, README "Screens").
+   Desktop values come straight from the handoff; the phone and tablet rules at
+   the bottom are our own, since the handoff only specifies a laptop layout. */
+
+/* ── Shell ─────────────────────────────────────────────────────────────── */
+.page { min-height: 100vh; background: var(--color-bg); color: var(--color-text); padding-bottom: 120px; }
+.content { padding: 28px 56px 0; max-width: 1340px; }
+.content-detail { padding-top: 16px; }
+.content-narrow { padding-top: 40px; max-width: 1180px; }
+
+.nav.site-nav { padding: 22px 56px; gap: 22px; flex-wrap: wrap; white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; margin-right: auto; }
+.brand-logo { height: 38px; width: auto; display: block; }
+.brand-divider { width: 2px; height: 30px; border-radius: 2px; background: var(--color-accent); }
+.brand-name { font-family: var(--font-heading); font-size: 24px; line-height: 1; color: var(--color-accent); }
+.nav-link-soon { display: inline-flex; align-items: center; gap: 8px; }
+.fresh-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 6px 14px; border-radius: 999px; background: var(--color-surface); }
+.fresh-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-2-600); }
+.dev-refresh { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+.dev-refresh .btn { font-size: 13px; padding: 6px 12px; }
+.dev-refresh-status { color: var(--color-neutral-700); }
+.dev-refresh-status.failed { color: var(--color-accent-700); font-weight: 700; }
+
+.site-footer { padding: 56px 56px 0; font-size: 13px; color: var(--color-neutral-700); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.site-footer img { height: 26px; width: auto; display: block; margin-right: 10px; }
+.site-footer a { color: var(--color-neutral-800); }
+
+/* ── Shared pieces ─────────────────────────────────────────────────────── */
+.kicker { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 700; margin-bottom: 10px; }
+.pips { display: flex; gap: 4px; }
+.pip { width: 22px; height: 7px; border-radius: 999px; }
+.stale-word { font-size: 11px; font-weight: 700; color: var(--color-accent-700); }
+.rank-circle { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-heading); font-size: 22px; background: var(--color-neutral-200); color: var(--color-text); }
+.rank-circle.top { background: var(--color-accent); color: var(--color-bg); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+/* "Ikon bonus": outlined in silver, so it reads as a lesser pass than the filled tags. */
+.tag-outline-silver { border: 1px solid var(--color-accent-2-500); color: var(--color-accent-2-800); cursor: help; }
+.rating-dot { width: 9px; height: 9px; flex: none; border-radius: 50%; }
+.icon { display: block; flex: none; }
+
+.soon-strip { margin-top: 40px; max-width: 1240px; display: flex; align-items: center; gap: 22px; padding: 22px 28px; border-radius: 999px; background: var(--color-accent-2-200); color: var(--color-accent-2-900); flex-wrap: wrap; }
+.soon-strip-text { flex: 1; min-width: 240px; }
+.btn-ghost.on-silver { color: var(--color-accent-2-800); }
+
+/* ── Home ──────────────────────────────────────────────────────────────── */
+.home-head { margin-bottom: 28px; }
+.home-h1 { font-size: 56px; margin: 0 0 12px; text-wrap: balance; max-width: 760px; }
+.lede { font-size: 17px; margin: 0; max-width: 620px; color: var(--color-neutral-800); text-wrap: pretty; }
+
+.tabs { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--color-surface); width: max-content; max-width: 100%; margin-bottom: 26px; }
+.tab { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font-family: var(--font-heading); font-size: 16px; padding: 10px 22px; border-radius: 999px; background: transparent; color: var(--color-text); text-decoration: none; }
+.tab[aria-selected='true'] { background: var(--color-accent); color: var(--color-bg); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 22px 28px; align-items: flex-end; margin-bottom: 32px; }
+.seg-scroll { max-width: 100%; overflow-x: auto; }
+.seg-opt { white-space: nowrap; }
+
+.empty-card { padding: 40px; border-radius: 32px; background: var(--color-surface); max-width: 640px; }
+.empty-card h3 { margin: 0 0 6px; }
+.empty-card p { margin: 0; color: var(--color-neutral-800); }
+
+/* List tab */
+.rank-list { display: flex; flex-direction: column; gap: 12px; max-width: 1240px; container-type: inline-size; }
+.rank-row {
+  display: grid; grid-template-columns: 60px minmax(0, 1.15fr) minmax(0, 2fr) 28px;
+  grid-template-areas: "rank name meters chev";
+  gap: 28px; align-items: center; padding: 20px 24px 20px 20px; border-radius: 32px;
+  background: var(--color-surface); color: inherit; text-decoration: none;
+}
+.rank-row:hover { background: var(--color-neutral-300); color: inherit; }
+.rank-row > .rank-circle { grid-area: rank; }
+.row-name { grid-area: name; min-width: 0; }
+.row-title { font-family: var(--font-heading); font-size: 24px; line-height: 1.15; margin-bottom: 6px; }
+.row-name .tag-row { margin-bottom: 6px; }
+.row-reason { font-size: 14px; color: var(--color-neutral-800); }
+.meters { grid-area: meters; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.meter { min-width: 0; }
+.meter-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-neutral-700); white-space: nowrap; }
+.meter-value-row { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 6px; }
+.meter-value { font-family: var(--font-heading); font-size: 20px; }
+.chevron { grid-area: chev; color: var(--color-neutral-600); }
+
+/* The row's layout depends on the row's own width, not the screen's (container queries),
+   so it also works in split windows and side panels. The design's layout (factors on the
+   right) needs about 920px; "Moderate" alone is about 95px wide at this size. */
+@container (max-width: 920px) {
+  .rank-row {
+    grid-template-columns: 60px minmax(0, 1fr) 28px;
+    grid-template-areas: "rank name chev" "meters meters meters";
+    row-gap: 16px;
+  }
+}
+@container (max-width: 500px) {
+  .rank-row {
+    grid-template-columns: 44px minmax(0, 1fr) 20px;
+    gap: 14px; padding: 16px; border-radius: 24px;
+  }
+  .rank-row > .rank-circle { width: 44px; height: 44px; font-size: 18px; align-self: start; }
+  .row-title { font-size: 21px; }
+  .meters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+}
+.show-more { padding-top: 8px; }
+
+/* Map & table tab */
+.dash { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 24px; align-items: start; }
+.map-card { position: sticky; top: 20px; border-radius: 32px; background: var(--color-neutral-100); overflow: hidden; height: 600px; display: flex; flex-direction: column; }
+.map-area { position: relative; flex: 1; min-height: 0; }
+.map-area svg { display: block; width: 100%; height: 100%; }
+.map-dot { cursor: pointer; }
+.map-tip { position: absolute; pointer-events: none; background: var(--color-text); color: var(--color-bg); font: 600 12px/1.3 var(--font-body); padding: 6px 10px; border-radius: 999px; white-space: nowrap; transform: translate(-50%, -140%); }
+.map-legend { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px 22px 18px; font-size: 12px; color: var(--color-neutral-800); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 50%; }
+.table-card { border-radius: 32px; background: var(--color-surface); padding: 10px 18px 16px; min-width: 0; overflow-x: auto; }
+.table-card .table { font-size: 14px; }
+.resort-table tbody tr { cursor: pointer; }
+.resort-table .rank-cell { font-family: var(--font-heading); color: var(--color-neutral-700); width: 36px; }
+.resort-table .name-cell { font-weight: 600; }
+.resort-table .name-cell a { color: inherit; text-decoration: none; }
+.resort-table .muted-state { font-weight: 400; color: var(--color-neutral-700); font-size: 12px; }
+.resort-table .pass-cell { font-size: 12px; color: var(--color-neutral-800); }
+.factor-cell { white-space: nowrap; }
+.factor-cell-inner { display: inline-flex; align-items: center; gap: 7px; }
+
+/* ── Resort page ───────────────────────────────────────────────────────── */
+.hero { margin-bottom: 40px; max-width: 760px; }
+.hero-rank { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.hero-rank .rank-circle { width: 52px; height: 52px; }
+.hero-rank-caption { font-size: 13px; color: var(--color-neutral-800); }
+.hero h1 { font-size: clamp(36px, 4.2vw, 60px); margin: 0 0 14px; text-wrap: balance; }
+.hero .tag-row { gap: 8px; margin-bottom: 18px; }
+.hero-reason { font-size: 19px; margin: 0 0 22px; max-width: 560px; text-wrap: pretty; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-actions .btn-primary { color: var(--color-bg); }
+.hero-actions .btn-secondary { color: var(--color-text); }
+
+.section-title { margin: 0 0 16px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr); gap: 14px; margin-bottom: 48px; }
+.stat-card { border-radius: 28px; background: var(--color-surface); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stat-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-neutral-800); font-weight: 600; }
+.stat-value-row { display: flex; align-items: baseline; gap: 6px; }
+.stat-value { font-family: var(--font-heading); font-size: 38px; line-height: 1; }
+.stat-unit { font-size: 15px; color: var(--color-neutral-800); }
+.stat-card .pips { margin: 2px 0 4px; }
+.stat-why { font-size: 14px; line-height: 1.45; color: var(--color-text); text-wrap: pretty; }
+.stat-source { font-size: 12px; color: var(--color-neutral-700); margin-top: auto; padding-top: 6px; }
+.stat-source a { color: var(--color-neutral-800); }
+.stale-pill { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--color-accent-200); color: var(--color-accent-800); }
+
+.forecast-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.forecast-head h3 { margin: 0; }
+.forecast-note { font-size: 13px; color: var(--color-neutral-700); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-bottom: 48px; }
+.day-card { border-radius: 24px; background: var(--color-surface); padding: 16px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.day-card.weekend { background: var(--color-accent-200); }
+.day-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 4px; }
+.day-name { font-family: var(--font-heading); font-size: 17px; }
+.day-date { font-size: 12px; color: var(--color-neutral-700); white-space: nowrap; }
+.day-bar-area { height: 96px; width: 100%; display: flex; align-items: flex-end; }
+.day-bar { width: 100%; min-height: 8px; border-radius: 999px 999px 14px 14px; background: var(--color-neutral-300); }
+.day-bar.has-snow { background: var(--color-accent-2-500); }
+.day-snow { font-family: var(--font-heading); font-size: 22px; }
+.day-snow-unit { font-size: 12px; color: var(--color-neutral-800); margin-left: 4px; }
+.day-temps { font-size: 13px; white-space: nowrap; }
+.day-temps .lo { color: var(--color-neutral-700); }
+.day-extra { font-size: 12px; line-height: 1.35; color: var(--color-neutral-800); }
+.day-card .tag { cursor: help; }
+
+.bottom-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mountain-card { border-radius: 32px; background: var(--color-surface); padding: 26px 30px; }
+.mountain-card h4 { margin: 0 0 16px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 18px; }
+.fact-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-neutral-700); }
+.fact-value { font-family: var(--font-heading); font-size: 22px; white-space: nowrap; }
+.mountain-card .data-link { display: inline-block; margin-top: 18px; font-size: 13px; }
+.soon-card { border-radius: 32px; background: var(--color-accent-2-200); padding: 26px 30px; color: var(--color-accent-2-900); }
+.soon-card-kicker { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--color-accent-2-800); margin-bottom: 6px; }
+.soon-card-title { font-family: var(--font-heading); font-size: 22px; line-height: 1.15; margin-bottom: 8px; }
+.soon-card p { margin: 0 0 12px; font-size: 14px; }
+
+/* ── Who's going ───────────────────────────────────────────────────────── */
+.going { padding: 40px 56px 0; max-width: 1240px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 56px; align-items: start; }
+.going h1 { font-size: 60px; margin: 14px 0 16px; text-wrap: balance; }
+.going-lede { font-size: 18px; max-width: 560px; color: var(--color-neutral-800); margin: 0 0 36px; text-wrap: pretty; }
+.steps { display: flex; flex-direction: column; gap: 22px; margin-bottom: 40px; }
+.step { display: flex; gap: 18px; align-items: flex-start; }
+.step-n { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-heading); font-size: 20px; color: var(--color-bg); }
+.step-body { padding-top: 4px; }
+.step-title { font-family: var(--font-heading); font-size: 20px; margin-bottom: 2px; }
+.step-text { font-size: 15px; color: var(--color-neutral-800); }
+.signup-soon { max-width: 520px; padding: 18px 22px; border-radius: 28px; background: var(--color-surface); }
+.signup-soon-title { font-family: var(--font-heading); font-size: 18px; margin-bottom: 4px; }
+.signup-soon p { margin: 0; font-size: 14px; color: var(--color-neutral-800); }
+.preview { border-radius: 40px; background: var(--color-surface); padding: 26px; display: flex; flex-direction: column; gap: 14px; opacity: .7; }
+.preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.preview-kicker { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--color-neutral-700); }
+.sloan-only { background: var(--color-accent); color: #fff; font-weight: 700; letter-spacing: .08em; }
+.preview-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 999px; background: var(--color-bg); }
+.preview-name { font-family: var(--font-heading); font-size: 18px; }
+.preview-line { font-size: 12px; color: var(--color-neutral-700); }
+.avatars { display: flex; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--color-bg); }
+.avatar + .avatar { margin-left: -10px; }
+.preview-btn { font-size: 13px; padding: 6px 12px; }
+
+/* ── How it works ──────────────────────────────────────────────────────── */
+.how h1 { font-size: 56px; margin: 0 0 14px; max-width: 760px; text-wrap: balance; }
+.how-lede { font-size: 18px; max-width: 640px; color: var(--color-neutral-800); margin: 0 0 44px; text-wrap: pretty; }
+.how h3 { margin: 0 0 8px; }
+.how-intro { max-width: 680px; color: var(--color-neutral-800); margin: 0 0 18px; }
+.factor-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 52px; }
+.factor-card { border-radius: 32px; background: var(--color-surface); padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; }
+.factor-card.waiting { background: var(--color-neutral-200); }
+.factor-card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.factor-card-title { font-family: var(--font-heading); font-size: 22px; }
+.factor-card-body { font-size: 15px; color: var(--color-neutral-800); }
+.band-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.band-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; padding: 4px 12px 4px 8px; border-radius: 999px; background: var(--color-bg); }
+.factor-card-source { font-size: 12px; color: var(--color-neutral-700); }
+.how-table-card { border-radius: 32px; background: var(--color-surface); padding: 10px 22px 14px; margin-bottom: 52px; overflow-x: auto; }
+
+/* ── Tablet ────────────────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .dash { grid-template-columns: minmax(0, 1fr); }
+  .map-card { position: static; height: 460px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats .stat-card.wide { grid-column: 1 / -1; }
+  .going { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  /* Seven days never wrap: when there isn't room, they scroll sideways in their own row. */
+  .days { grid-template-columns: repeat(7, minmax(104px, 1fr)); overflow-x: auto; padding-bottom: 6px; }
+  .bottom-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── Phone ─────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .nav.site-nav { padding: 16px; gap: 10px 16px; }
+  .brand { flex-basis: 100%; }
+  .brand-logo { height: 32px; }
+  .brand-name { font-size: 22px; }
+  .content, .going { padding-left: 16px; padding-right: 16px; }
+  .content { padding-top: 20px; }
+  .site-footer { padding: 40px 16px 0; }
+
+  .home-h1, .how h1 { font-size: 36px; }
+  .going h1 { font-size: 38px; }
+  .lede { font-size: 16px; }
+  .tab { font-size: 15px; padding: 9px 16px; }
+  .filters { gap: 16px; }
+
+  .soon-strip { border-radius: 28px; padding: 18px 20px; gap: 12px; }
+
+  .stat-value { font-size: 32px; }
+  .stat-card { padding: 16px 18px; border-radius: 24px; }
+  .mountain-card, .soon-card { padding: 22px; }
+
+  .factor-cards { grid-template-columns: minmax(0, 1fr); }
+  .map-card { height: 380px; }
+}
+
+/* ── Data inspector (#/resort/:id/data) ────────────────────────────────── */
+/* The original plain view of every value, its source and age (ResortCard.jsx). */
+.data-page table { border-collapse: collapse; margin-bottom: 16px; font-size: 14px; background: var(--color-neutral-100); }
+.data-page th, .data-page td { border: 1px solid var(--color-neutral-300); padding: 6px 10px; text-align: left; vertical-align: top; }
+.data-page .stale { background: var(--color-accent-200); }
+.data-page .stale-label { font-weight: 700; color: var(--color-accent-700); }
+.data-page .muted { color: var(--color-neutral-700); font-size: 0.9em; }
+.data-page .warning { background: var(--color-accent-100); padding: 8px 12px; border-radius: 16px; }
+.data-page section { overflow-x: auto; }

@@ -71,10 +71,18 @@ SloanSki/
 │   └── data/
 │       ├── resorts.json      # static resort info, edited by hand
 │       └── conditions.json   # generated; only the pipeline writes this (not tracked by git)
+├── design/
+│   └── claude-design-handoff-2026-10-13.zip  # the Claude Design handoff the interface is built from
 └── src/
-    ├── main.jsx              # starts React
-    ├── App.jsx               # loads both JSON files, lists the resorts
-    ├── ResortCard.jsx        # one resort: current conditions table + 7-day forecast table
+    ├── main.jsx              # starts React; loads fonts and styles
+    ├── App.jsx               # loads both JSON files, picks the screen from the address
+    ├── pages/                # HomePage, ResortPage, DataPage (every number + source), placeholders
+    ├── components/           # nav, footer, list rows, rating pips, "coming soon" strip
+    ├── lib/router.js         # #/ addresses: #/, #/resort/stowe, #/how, with filters like ?pass=Ikon
+    ├── lib/view.js           # display helpers: sorting, filters, labels (no condition values)
+    ├── styles/               # design-system.css (from the handoff, MIT colors) + app.css (layouts, phone)
+    ├── assets/sloan-logo.png # MIT dome logo, from the handoff
+    ├── ResortCard.jsx        # the original plain table of every value (used by DataPage)
     ├── RefreshButton.jsx     # "Pull fresh data" button (only shown during npm run dev)
     └── freshness.js          # "how old is this?" and "is it stale?" helpers
 ```
@@ -161,11 +169,15 @@ Everything else found during research is listed under [Excluded or uncertain](#e
 |---|---|
 | `id` | Short, permanent, lowercase-hyphenated key that links this resort to its entry in `conditions.json`. Never change it, even if the name changes. |
 | `name` | Current official name |
+| `short_name` | Shorter name for lists, e.g. "Attitash" for "Attitash Mountain Resort" (from the design) |
 | `state` | Two-letter code: ME, NH, VT, MA, CT or RI |
 | `lat`, `lon` | A point roughly mid-mountain, used later for weather lookups. **Computed**: the midpoint of `summit_point` and `base_point`. |
 | `summit_elevation_ft` | Highest **lift-served** point, in feet. Hike-to peaks don't count. |
 | `base_elevation_ft` | Lowest lift-served base, in feet, as the resort or its best source states it. This can be lower than the main lodge (Killington's Skyeship base, for example). |
 | `total_trails` | Total trails as the resort publishes it. Resorts count differently (some include glades, some don't); `notes` says which when known. |
+| `drive_minutes_from_cambridge` | Driving time from MIT Sloan (100 Main St) to `base_point`, in minutes, rounded to 5. Calculated with [Valhalla](https://valhalla1.openstreetmap.de) routing on OpenStreetMap data (© OpenStreetMap contributors), with no traffic. **Medium confidence:** these estimates run longer than commonly quoted times on rural routes (Killington comes out at 3h35). The site therefore shows them as approximations: "~25 min" under an hour, otherwise the nearest half hour ("~3.5 hours"). The drive filters use the stored minutes. |
+| `passes` | Multi-resort passes the resort is on for 2026–27: any of `"Epic"`, `"Ikon"`, `"Indy"`, or `[]` for none. From the official epicpass.com, ikonpass.com and indyskipass.com lists. Ikon "Bonus Mountains" are in `bonus_passes` instead. |
+| `bonus_passes` | Passes that give only limited "bonus" access: Cranmore, Jiminy Peak and Ski Butternut are Ikon Bonus Mountains (up to 2 days, full Ikon Pass only, with blackout dates). They appear under the Ikon filter with an "Ikon bonus" label that explains this on hover. |
 | `website` | Resort homepage |
 | `snow_report_url` | The page where daily conditions are posted. This is what later data-source work will read. |
 | `snow_report_kind` | `"official"` (the resort's own site) or `"third_party"` (a trusted service, per rule 3) |
@@ -278,6 +290,19 @@ Why `observed_at` matters: once the pipeline runs on a schedule, `fetched_at` wi
 | `temperature` | Current air temperature (summit or base will be decided when data sources are chosen) | °F |
 | `iciness` | `"low"`, `"moderate"` or `"high"`, rated for the current hour. Has two extra fields: `explanation` (plain English) and `inputs` (the numbers the formula used). See [Iciness formula](#iciness-formula). | none |
 
+Each resort also has a **`reason`**: one plain sentence for the list, e.g. "Storm incoming: 11.4″ forecast by Sunday."
+
+**Ratings.** `snowfall_24h`, `snowfall_48h`, `forecast_snowfall_weekend`, `temperature` and `iciness` each carry a `rating`: `"great"`, `"ok"` or `"poor"`, or `null` when the value is missing. The page draws these as three small bars. The pipeline writes them (`pipeline/ratings.js`, tested in `ratings.test.js`), so the page never classifies values itself.
+
+| Metric | great | ok | poor |
+|---|---|---|---|
+| `forecast_snowfall_weekend` | 6 in or more | 2–6 in | under 2 in |
+| `snowfall_48h` (and `snowfall_24h`, which the design rates the same way) | 4 in or more | 1–4 in | under 1 in |
+| `temperature` | 5–28°F | −5–34°F | anything else |
+| `iciness` | low | moderate | high |
+
+The `reason` is the first rule that matches: 6+ in by Sunday ("Storm incoming"), 4+ in new in 48h, high iciness ("Tune your edges"), 2+ in by Sunday, a drive of 75 minutes or less ("Close by: ~1 hour from Cambridge"), otherwise "Quiet weekend".
+
 #### `forecast_daily`: 7-day forecast
 
 A list with one entry per day, from today through 6 days out:
@@ -312,7 +337,7 @@ Each source sets its own limit, based on how often it updates:
 
 If a metric has no limit, the page uses 12h (`DEFAULT_STALE_AFTER_HOURS` in `src/freshness.js`).
 
-With `npm run pipeline:mock`, the made-up data includes three deliberate problems so you can see the flags work: Sunday River's open trails are 20 hours old, Wachusett's base depth is missing, and one day of Loon's wind forecast is missing. Every other mock value is generated from the resort's position in the list.
+With `npm run pipeline:mock`, the made-up data includes four deliberate problems so you can see the flags work: Sunday River's current temperature and open trails are 20 hours old, Wachusett's base depth is missing, and one day of Loon's wind forecast is missing. The temperature is the one you'll see on the page (Sunday River shows "stale"); open trails and base depth are hidden until there's a licensed source. Every other mock value is generated from the resort's position in the list.
 
 ## Iciness formula
 

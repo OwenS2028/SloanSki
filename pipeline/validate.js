@@ -7,6 +7,8 @@ const CURRENT_METRICS = [
 ];
 const DAILY_METRICS = ['snowfall', 'rain', 'temp_high', 'temp_low', 'wind_speed', 'iciness'];
 const ICINESS_LEVELS = ['low', 'moderate', 'high'];
+const RATED_METRICS = ['snowfall_24h', 'snowfall_48h', 'forecast_snowfall_weekend', 'temperature', 'iciness'];
+const RATINGS = ['great', 'ok', 'poor'];
 const REQUIRED_FIELDS = [
   'value', 'unit', 'source', 'source_url', 'fetched_at', 'observed_at', 'missing_reason', 'stale_after_hours',
 ];
@@ -48,6 +50,14 @@ export function validateConditions(data, resorts) {
       continue;
     }
     for (const key of CURRENT_METRICS) checkMetric(`${resort.id}.${key}`, r[key], errors);
+    for (const key of RATED_METRICS) {
+      const m = r[key];
+      if (!m) continue;
+      if (m.value === null ? m.rating !== null : !RATINGS.includes(m.rating)) {
+        errors.push(`${resort.id}.${key}: rating must be great/ok/poor (or null when the value is missing)`);
+      }
+    }
+    if (typeof r.reason !== 'string' || r.reason === '') errors.push(`${resort.id}: reason must be a non-empty string`);
 
     if (!Array.isArray(r.forecast_daily)) {
       errors.push(`${resort.id}.forecast_daily must be a list`);
@@ -71,6 +81,9 @@ export function validateResorts(resorts) {
     seen.add(r.id);
     if (!NEW_ENGLAND_STATES.includes(r.state)) errors.push(`${r.id}: state "${r.state}" is not in New England`);
     if (typeof r.verified !== 'boolean') errors.push(`${r.id}: verified must be true or false`);
+    if (!Number.isInteger(r.drive_minutes_from_cambridge) && r.drive_minutes_from_cambridge !== null) errors.push(`${r.id}: drive_minutes_from_cambridge must be whole minutes or null`);
+    if (!Array.isArray(r.passes) || r.passes.some((p) => !['Epic', 'Ikon', 'Indy'].includes(p))) errors.push(`${r.id}: passes must be a list of Epic, Ikon, Indy`);
+    if (!Array.isArray(r.bonus_passes) || r.bonus_passes.some((p) => !['Epic', 'Ikon', 'Indy'].includes(p))) errors.push(`${r.id}: bonus_passes must be a list of Epic, Ikon, Indy`);
   }
   return errors;
 }

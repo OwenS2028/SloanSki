@@ -13,9 +13,15 @@
     "backtest:iciness": "node pipeline/tools/backtest-iciness.js"
   },
   "dependencies": {
+    "@fontsource/caprasimo": "^5.3.0",
+    "@fontsource/figtree": "^5.3.0",
+    "d3-geo": "^3.1.1",
     "geotiff": "^3.0.5",
+    "lucide-react": "^1.56.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",

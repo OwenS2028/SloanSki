@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 // "Pull fresh data": asks the dev server to run the data pipeline, then tells the
-// page to reload conditions.json. Shown only during `npm run dev` (see App.jsx);
+// page to reload conditions.json. Shown only during `npm run dev` (see SiteNav.jsx);
 // the server side is dev/pipeline-refresh-plugin.js.
 export default function RefreshButton({ onRefreshed }) {
   const [status, setStatus] = useState('idle'); // 'idle' | 'running' | 'done' | 'failed'
@@ -22,12 +22,25 @@ export default function RefreshButton({ onRefreshed }) {
     }
   }
 
+  // A source can fail (✗) while the run as a whole still succeeds, so say so.
+  const sourceFailed = output.includes('✗');
+  const summary = {
+    idle: '',
+    running: 'Pulling, about 30 seconds…',
+    done: sourceFailed ? 'Done, but a source failed (hover for details)' : 'Done',
+    failed: 'Failed (hover for details)',
+  }[status];
+
   return (
-    <div className="refresh">
-      <button onClick={pullData} disabled={status === 'running'}>
-        {status === 'running' ? 'Pulling data… (about 30 seconds)' : 'Pull fresh data'}
+    <span className="dev-refresh">
+      <button className="btn btn-secondary" onClick={pullData} disabled={status === 'running'}>
+        Pull fresh data
       </button>
-      {output && <pre className={status === 'failed' ? 'warning' : 'muted'}>{output}</pre>}
-    </div>
+      {summary && (
+        <span className={`dev-refresh-status${status === 'failed' || sourceFailed ? ' failed' : ''}`} title={output}>
+          {summary}
+        </span>
+      )}
+    </span>
   );
 }

@@ -14,6 +14,7 @@ import { weekendSnowfallTotal, unlicensedMetric, icinessMetrics } from './derive
 import { fetchOpenMeteo } from './sources/open-meteo.js';
 import { fetchNohrsc } from './sources/nohrsc.js';
 import { buildMockConditions } from './sources/mock.js';
+import { addRatings, reasonFor } from './ratings.js';
 
 const SCHEMA_VERSION = 1;
 
@@ -71,9 +72,12 @@ const conditions = useMock
   ? buildMockConditions(resorts, context)
   : await buildRealConditions(resorts, context);
 
-// The weekend total is calculated the same way for real and mock data.
-for (const r of Object.values(conditions)) {
+// The weekend total, ratings and reason line are calculated the same way for real and mock data.
+for (const resort of resorts) {
+  const r = conditions[resort.id];
   r.forecast_snowfall_weekend = weekendSnowfallTotal(r.forecast_daily, context.days);
+  addRatings(r);
+  r.reason = reasonFor(r, resort);
 }
 
 const data = {
