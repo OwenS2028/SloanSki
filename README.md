@@ -31,6 +31,16 @@ Chosen and implemented 2026-10-05.
 | `iciness` (now and each forecast morning) | Calculated by the pipeline from Open-Meteo's hourly weather: the past 7 days plus the forecast | See [Iciness formula](#iciness-formula). |
 | `base_depth`, `open_trails` | **None yet.** Written as `null` with the reason "No licensed source yet", plus a link to the resort's own `snow_report_url`. | The intended source is the [SnoCountry feed API](https://feeds.snocountry.net/): resort-submitted reports covering all 60 resorts, with a report timestamp. It needs a purchased key; access has been requested. |
 
+**Map zoom.** Pick a state in the State filter, or click a state on the map, and the map is redrawn fitted to that state ("← All of New England" zooms back out). The list and table narrow to that state, and the ranks, top-3 badges and dot sizes are all worked out among that state's resorts, so its best resort gets the biggest dot.
+
+**Dot sizes.** Each dot's size shows how good a resort is on the current sort, relative to the best resort in your filters. The sizes are then scaled down as far as needed so that **no dot or rank badge covers another resort's center** (`src/lib/mapSizing.js`, tested in `mapSizing.test.js`). Smaller dots are drawn on top. Two exceptions:
+- **Resorts on nearly the same spot** at the current scale (e.g. Killington and Pico on the New England view) can't be separated by size. They're left as they are, and the smaller dot stays on top.
+- **A rank badge crowded against a neighbor** overlaps at any size, so neither dot is allowed to grow past that.
+
+The all-of-New-England view therefore has smaller dots (about 9px) than the state views (up to 16px).
+
+**Map outlines.** The Map & table tab draws US state outlines from the [us-atlas](https://github.com/topojson/us-atlas) package (US Census Bureau data, public domain), bundled with the site rather than loaded from a CDN. The map code and outlines (about 140 KB) only download when someone opens that tab ("code splitting").
+
 **Terms we've agreed to by using these:**
 - **Open-Meteo** is free for non-commercial use (no ads or subscriptions), under 10,000 calls a day, and requires the credit "Weather data by Open-Meteo.com" ([CC BY 4.0](https://open-meteo.com/en/licence)).
 - **NOAA** data is US government work and in the public domain.
@@ -77,8 +87,9 @@ SloanSki/
     ├── main.jsx              # starts React; loads fonts and styles
     ├── App.jsx               # loads both JSON files, picks the screen from the address
     ├── pages/                # HomePage, ResortPage, DataPage (every number + source), placeholders
-    ├── components/           # nav, footer, list rows, rating pips, "coming soon" strip
-    ├── lib/router.js         # #/ addresses: #/, #/resort/stowe, #/how, with filters like ?pass=Ikon
+    ├── components/           # nav, footer, list rows, rating pips, "coming soon" strip,
+    │                         # MapAndTable + NewEnglandMap (the Map & table tab)
+    ├── lib/router.js         # #/ addresses: #/, #/resort/stowe, #/how, with filters like ?pass=Ikon&state=VT
     ├── lib/view.js           # display helpers: sorting, filters, labels (no condition values)
     ├── styles/               # design-system.css (from the handoff, MIT colors) + app.css (layouts, phone)
     ├── assets/sloan-logo.png # MIT dome logo, from the handoff

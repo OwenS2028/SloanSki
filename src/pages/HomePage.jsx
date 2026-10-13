@@ -1,12 +1,15 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Menu, Map as MapIcon } from 'lucide-react';
 import ResortRow from '../components/ResortRow.jsx';
 import SoonStrip from '../components/SoonStrip.jsx';
-import MapAndTable from '../components/MapAndTable.jsx';
 import { href, navigate } from '../lib/router.js';
-import { SORTS, DRIVE_OPTIONS, PASS_OPTIONS, rankResorts, weekendLabel, filterParams } from '../lib/view.js';
+import { SORTS, DRIVE_OPTIONS, PASS_OPTIONS, STATE_OPTIONS, STATE_NAMES, rankResorts, weekendLabel, filterParams } from '../lib/view.js';
 
 const LIST_LIMIT = 10;
+
+// The map (and its 115 KB of state outlines) only downloads when someone opens the
+// Map & table tab, so the list view stays quick to load ("code splitting").
+const MapAndTable = lazy(() => import('../components/MapAndTable.jsx'));
 
 // One segmented control ("Sort by", "Drive from Cambridge", "Pass").
 function Segmented({ label, name, options, value, onPick }) {
@@ -39,7 +42,10 @@ export default function HomePage({ resorts, conditions, now, filters }) {
   };
 
   const shown = showAll ? ranked : ranked.slice(0, LIST_LIMIT);
-  const count = `${ranked.length} New England mountain${ranked.length === 1 ? '' : 's'}`;
+  const plural = ranked.length === 1 ? '' : 's';
+  const count = filters.state === 'all'
+    ? `${ranked.length} New England mountain${plural}`
+    : `${ranked.length} mountain${plural} in ${STATE_NAMES[filters.state]}`;
 
   return (
     <div className="content">
@@ -66,12 +72,13 @@ export default function HomePage({ resorts, conditions, now, filters }) {
           options={Object.entries(SORTS).map(([k, s]) => [k, s.label])} onPick={(v) => setFilter('sort', v)} />
         <Segmented label="Drive from Cambridge" name="drive" value={filters.drive} options={DRIVE_OPTIONS} onPick={(v) => setFilter('drive', v)} />
         <Segmented label="Pass" name="pass" value={filters.pass} options={PASS_OPTIONS} onPick={(v) => setFilter('pass', v)} />
+        <Segmented label="State" name="state" value={filters.state} options={STATE_OPTIONS} onPick={(v) => setFilter('state', v)} />
       </div>
 
       {ranked.length === 0 ? (
         <div className="empty-card">
           <h3>Nothing matches those filters.</h3>
-          <p>Try a longer drive or a different pass.</p>
+          <p>Try a longer drive, a different pass, or another state.</p>
         </div>
       ) : filters.view === 'list' ? (
         <div className="rank-list">
@@ -87,7 +94,9 @@ export default function HomePage({ resorts, conditions, now, filters }) {
           )}
         </div>
       ) : (
-        <MapAndTable rows={rows} ranked={ranked} filters={filters} now={now} linkParams={params} />
+        <Suspense fallback={<div className="empty-card"><p>Loading the map…</p></div>}>
+          <MapAndTable rows={rows} ranked={ranked} filters={filters} now={now} linkParams={params} />
+        </Suspense>
       )}
 
       <SoonStrip />

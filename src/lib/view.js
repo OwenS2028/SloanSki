@@ -12,6 +12,11 @@ export const SORTS = {
 export const DRIVE_OPTIONS = [['any', 'Any'], ['180', 'Under 3h'], ['300', 'Under 5h']];
 export const PASS_OPTIONS = [['all', 'All'], ['Epic', 'Epic'], ['Ikon', 'Ikon'], ['Indy', 'Indy']];
 
+export const STATE_NAMES = {
+  ME: 'Maine', NH: 'New Hampshire', VT: 'Vermont', MA: 'Massachusetts', CT: 'Connecticut', RI: 'Rhode Island',
+};
+export const STATE_OPTIONS = [['all', 'All'], ...Object.keys(STATE_NAMES).map((s) => [s, s])];
+
 // Filters come from the address bar, with safe defaults for anything unexpected.
 export function readFilters(params) {
   const pick = (key, allowed, fallback) => (allowed.includes(params.get(key)) ? params.get(key) : fallback);
@@ -19,13 +24,14 @@ export function readFilters(params) {
     sort: pick('sort', Object.keys(SORTS), 'weekend'),
     drive: pick('drive', DRIVE_OPTIONS.map(([v]) => v), 'any'),
     pass: pick('pass', PASS_OPTIONS.map(([v]) => v), 'all'),
+    state: pick('state', STATE_OPTIONS.map(([v]) => v), 'all'),
     view: pick('view', ['list', 'map'], 'list'),
   };
 }
 
 // Only the non-default filters go in the address, so links stay short.
 export function filterParams(filters) {
-  const defaults = { sort: 'weekend', drive: 'any', pass: 'all', view: 'list' };
+  const defaults = { sort: 'weekend', drive: 'any', pass: 'all', state: 'all', view: 'list' };
   return Object.fromEntries(Object.entries(filters).filter(([k, v]) => defaults[k] !== v));
 }
 
@@ -42,12 +48,13 @@ const COMPARE = {
   closest: (a, b) => (a.resort.drive_minutes_from_cambridge ?? Infinity) - (b.resort.drive_minutes_from_cambridge ?? Infinity),
 };
 
-export function matchesFilters(row, { drive, pass }) {
+export function matchesFilters(row, { drive, pass, state }) {
   const minutes = row.resort.drive_minutes_from_cambridge;
   const driveOk = drive === 'any' || (minutes !== null && minutes <= Number(drive));
   // Bonus mountains count for their pass, and are labeled "bonus" wherever they appear.
-  const passOk = pass === 'all' || row.resort.passes.includes(pass) || row.resort.bonus_passes.includes(pass);
-  return driveOk && passOk;
+  const passOk = pass === 'all' || (row.resort.passes ?? []).includes(pass) || (row.resort.bonus_passes ?? []).includes(pass);
+  const stateOk = state === 'all' || row.resort.state === state;
+  return driveOk && passOk && stateOk;
 }
 
 // All resorts paired with their conditions, sorted; `ranked` is the filtered list
@@ -77,9 +84,10 @@ const BONUS_NOTE = {
 
 // One tag per pass: "Indy", "Ikon bonus", or "No pass".
 export function passTags(resort) {
+  // `?? []` tolerates an older resorts.json without these fields (e.g. a cached copy).
   const tags = [
-    ...resort.passes.map((p) => ({ text: p, className: 'tag-accent-2' })),
-    ...resort.bonus_passes.map((p) => ({ text: `${p} bonus`, className: 'tag-outline-silver', title: BONUS_NOTE[p] })),
+    ...(resort.passes ?? []).map((p) => ({ text: p, className: 'tag-accent-2' })),
+    ...(resort.bonus_passes ?? []).map((p) => ({ text: `${p} bonus`, className: 'tag-outline-silver', title: BONUS_NOTE[p] })),
   ];
   return tags.length ? tags : [{ text: 'No pass', className: 'tag-outline' }];
 }
