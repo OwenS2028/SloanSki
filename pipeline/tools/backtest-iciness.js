@@ -7,7 +7,7 @@
 
 import { readFileSync } from 'node:fs';
 import { fetchWithRetry } from '../http.js';
-import { rateIciness, RULES } from '../iciness.js';
+import { rateIciness, RULES, RULES_VERSION } from '../iciness.js';
 
 const RESORT_IDS = ['stowe', 'killington', 'sunday-river', 'loon', 'wachusett', 'mohawk-mountain'];
 const SEASON_START = '2025-12-01';
@@ -35,13 +35,13 @@ const locations = await (await fetchWithRetry(url, { timeoutMs: 120_000 })).json
 
 const LEVELS = ['low', 'moderate', 'high'];
 
-// Rule sets to compare: the current rules, each proposed change alone, and both together.
+// Rule sets to compare: the live rules, plus the earlier v1 for reference.
+// To try a change, add a line here, e.g. 'colder refreeze': { ...RULES, REFREEZE_F: 28 }.
 const VARIANTS = {
-  'current (v1)': RULES,
-  'heavy rain only': { ...RULES, HEAVY_RAIN_IN: 0.25 },
-  'grooming only': { ...RULES, GROOMED_AFTER_HOURS: 36 },
-  'both (v1.1)': { ...RULES, HEAVY_RAIN_IN: 0.25, GROOMED_AFTER_HOURS: 36 },
+  'v1 (previous)': { ...RULES, HEAVY_RAIN_IN: 0.05, GROOMED_AFTER_HOURS: Infinity },
+  [`${RULES_VERSION} (live)`]: RULES,
 };
+const LIVE = `${RULES_VERSION} (live)`;
 
 // Rate every morning of the season at every resort with one rule set.
 function runSeason(rules) {
@@ -80,8 +80,8 @@ for (const [name, rows] of Object.entries(results)) {
   console.log(name.padEnd(20) + LEVELS.map((l) => pct(c[l], total).padStart(10)).join('') + String(regionalDays(rows).length).padStart(12));
 }
 
-const proposed = results['both (v1.1)'];
-console.log('\nv1.1 by resort:\n');
+const proposed = results[LIVE];
+console.log(`\n${LIVE} by resort:\n`);
 console.log('resort'.padEnd(16) + LEVELS.map((l) => l.padStart(10)).join(''));
 for (const resort of resorts) {
   const c = share(proposed.filter((r) => r.resortId === resort.id));
@@ -89,14 +89,14 @@ for (const resort of resorts) {
   console.log(resort.id.padEnd(16) + LEVELS.map((l) => pct(c[l], total).padStart(10)).join(''));
 }
 
-console.log('\nv1.1 by month (all resorts):\n');
+console.log(`\n${LIVE} by month (all resorts):\n`);
 for (const month of [...new Set(proposed.map((r) => r.date.slice(0, 7)))]) {
   const c = share(proposed.filter((r) => r.date.startsWith(month)));
   const total = c.low + c.moderate + c.high;
   console.log(month.padEnd(16) + LEVELS.map((l) => pct(c[l], total).padStart(10)).join(''));
 }
 
-console.log('\nv1.1 regional ice days (high at 4+ resorts), with one example each:\n');
+console.log(`\n${LIVE} regional ice days (high at 4+ resorts), with one example each:\n`);
 for (const date of regionalDays(proposed)) {
   const example = proposed.find((r) => r.date === date && r.level === 'high');
   console.log(`  ${date}  ${example.name}: ${example.explanation}`);

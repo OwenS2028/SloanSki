@@ -316,7 +316,7 @@ With `npm run pipeline:mock`, the made-up data includes three deliberate problem
 
 ## Iciness formula
 
-`pipeline/iciness.js` rates how icy the snow surface is likely to be at a given hour, as `low`, `moderate` or `high`. The rating uses hourly temperature, rain, snowfall and weather codes at the resort's mid-mountain point. It's a set of plain rules, not a weighted score, so every rating can be explained in a sentence and checked by hand. The thresholds are educated guesses (version **v1**), meant to be tuned as we get more data.
+`pipeline/iciness.js` rates how icy the snow surface is likely to be at a given hour, as `low`, `moderate` or `high`. The rating uses hourly temperature, rain, snowfall and weather codes at the resort's mid-mountain point. It's a set of plain rules, not a weighted score, so every rating can be explained in a sentence and checked by hand. The thresholds are educated guesses (version **v1.1**), meant to be tuned as we get more data.
 
 **How ice forms on New England slopes:**
 1. Rain on snow, then a freeze, makes "boilerplate".
@@ -325,17 +325,18 @@ With `npm run pipeline:mock`, the made-up data includes three deliberate problem
 
 New snow on top undoes all three, and so does a surface that hasn't refrozen yet.
 
-**The rules (v1):**
+**The rules (v1.1):**
 1. **Look for an ice-making event in the last 72 hours:**
-   - rain of 0.05 in or more, or any freezing rain or drizzle; or
+   - rain of 0.05 in or more, or any freezing rain or drizzle. It's *heavy rain* at 0.25 in or more; or
    - a thaw: 3+ hours at or above 34°F. It's a *big thaw* if it reaches 40°F.
 2. **Check for a refreeze:** 2 hours in a row at or below 30°F after the event ended.
 3. **Measure the new snow since the refreeze.**
 
 | Situation | Iciness |
 |---|---|
-| Rain or a big thaw → refroze → under 2 in of snow since | high |
-| Small thaw → refroze → under 2 in of snow since | moderate |
+| Heavy rain, freezing rain or a big thaw → refroze within the last 36h → under 2 in of snow since | high |
+| Same, but refroze more than 36h ago (nightly grooming has likely broken up the crust) | moderate |
+| Light rain or a small thaw → refroze → under 2 in of snow since | moderate |
 | Any event → refroze → 2–4 in of snow since | moderate |
 | Event, but not refrozen yet (soft or wet now, icy if it freezes) | moderate |
 | No event, but under 1 in of snow in 7 days (hardpack) | moderate |
@@ -354,13 +355,19 @@ Each rating stores its `explanation` and `inputs`, and its `source` names the fo
 - **Tests** (`npm test`, file `pipeline/iciness.test.js`): made-up weather scenarios with known right answers, one for each rule. Run them after changing any threshold.
 - **Backtest** (`npm run backtest:iciness`): runs the formula on every morning of last winter at six resorts (Stowe, Killington, Sunday River, Loon, Wachusett, Mohawk). It uses Open-Meteo's archive of past forecasts and the same `rateIciness()` function as the pipeline, and compares the current rules with proposed changes.
 
-**What the backtest found for v1 (winter 2025–26):**
+**Why v1.1 replaced v1 (backtest on winter 2025–26, adopted 2026-10-13):**
 - **v1 is too sensitive.** It rated 38% of mornings "high" across the six resorts.
 - **Two causes:**
   - A trace of rain (0.06 in) counts the same as a downpour.
   - "High" lasts up to 3 days, even though nightly grooming breaks up a refrozen crust.
-- **A proposed v1.1 fixes most of it.** It makes only 0.25 in+ of rain or freezing rain count as severe, and drops "high" to "moderate" 36 hours after the refreeze. That cut "high" to 18% of mornings. The 13 days that stayed "high" at most resorts at once were real rain-and-freeze events.
-- **Not yet adopted.** v1.1 makes "moderate" 63% of mornings. Its main causes are "not refrozen yet" (21%), light rain or small thaws (22%) and hardpack (15%).
+- **v1.1 fixes most of it.** It makes only 0.25 in+ of rain or freezing rain count as severe, and drops "high" to "moderate" 36 hours after the refreeze. That cut "high" to 18% of mornings. The 13 days that stayed "high" at most resorts at once were real rain-and-freeze events.
+
+  | Rules | low | moderate | high |
+  |---|---|---|---|
+  | v1 | 19% | 42% | 38% |
+  | **v1.1 (live)** | 19% | 63% | 18% |
+
+- **Known issue:** "moderate" is now 63% of mornings, too common to tell you much. Its main causes are "not refrozen yet" (21%), light rain or small thaws (22%) and hardpack (15%).
 - **Next.** Comparing with resort-reported surface conditions (SnoCountry reports "Icy", "Hard Packed" and so on) is the best way to settle these thresholds.
 
 ## Safety check in the pipeline

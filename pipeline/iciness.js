@@ -11,23 +11,25 @@
 // pipeline (pipeline/build-conditions.js) and the backtest
 // (pipeline/tools/backtest-iciness.js) run exactly the same rules.
 //
-// The thresholds are v1 educated guesses, meant to be tuned as we learn more.
+// The thresholds are educated guesses, meant to be tuned as we learn more.
+// v1.1 (2026-10-13): after a backtest on winter 2025-26 showed v1 rated 38% of
+// mornings "high", only heavy rain counts as severe, and grooming softens "high" after 36h.
 
 // Bump this whenever a threshold or rule changes, so each rating in conditions.json
 // records which version of the formula produced it.
-export const RULES_VERSION = 'v1';
+export const RULES_VERSION = 'v1.1';
 
 export const RULES = {
   LOOKBACK_HOURS: 72, // how far back to look for rain, thaws and refreezes
   SNOW_LOOKBACK_HOURS: 168, // 7 days, for the "no new snow" (hardpack) rule
   RAIN_EVENT_IN: 0.05, // at least this much rain counts as a rain event
-  HEAVY_RAIN_IN: 0.05, // rain this heavy (or any freezing rain) can make it "high"; lighter rain at most "moderate"
+  HEAVY_RAIN_IN: 0.25, // rain this heavy (or any freezing rain) can make it "high"; lighter rain at most "moderate" (v1: 0.05)
   MELT_F: 34, // hours at or above this count as thawing
   MIN_THAW_HOURS: 3, // a thaw needs at least this many thawing hours
   BIG_THAW_F: 40, // a thaw that reaches this is a big thaw
   REFREEZE_F: 30, // hours at or below this count as refreezing
   MIN_REFREEZE_HOURS: 2, // consecutive refreezing hours needed
-  GROOMED_AFTER_HOURS: Infinity, // after this many hours refrozen, assume grooming has broken up the crust
+  GROOMED_AFTER_HOURS: 36, // after this many hours refrozen, assume grooming has broken up the crust (v1: never)
   PARTIAL_COVER_IN: 2, // snow since the refreeze that partly covers ice
   FULL_COVER_IN: 4, // snow since the refreeze that fully covers ice
   HARDPACK_SNOW_7D_IN: 1, // less than this much snow in 7 days means hardpack

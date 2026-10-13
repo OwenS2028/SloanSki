@@ -105,3 +105,34 @@ test('no natural snow on the ground is mentioned in the explanation', () => {
   const { hourly, at } = weather([{ hoursAgo: 0, snowDepthFt: 0 }]);
   assert.match(rateIciness(hourly, at).explanation, /no natural snow/);
 });
+
+// ---- v1.1 rules ----
+
+test('light rain (under 0.25 in), then a refreeze -> moderate, not high', () => {
+  const { hourly, at } = weather(hours(40, 30, { temperature: 38, rain: 0.01 }));
+  const r = rateIciness(hourly, at);
+  assert.equal(r.inputs.rain_72h_in, 0.1);
+  assert.equal(r.level, 'moderate');
+});
+
+test('heavy rain refrozen more than 36h ago -> moderate (groomed since)', () => {
+  const { hourly, at } = weather(hours(60, 50, { temperature: 38, rain: 0.05 }));
+  const r = rateIciness(hourly, at);
+  assert.equal(r.level, 'moderate');
+  assert.match(r.explanation, /grooming/);
+});
+
+test('heavy rain refrozen exactly 36h ago is still high', () => {
+  // Rain from 46 to 37 hours ago, so the refreeze starts 36 hours ago (hours() stops one short of `to`).
+  const { hourly, at } = weather(hours(46, 36, { temperature: 38, rain: 0.05 }));
+  const r = rateIciness(hourly, at);
+  assert.equal(r.inputs.hours_since_refreeze, 36);
+  assert.equal(r.level, 'high');
+});
+
+test('heavy rain refrozen 37h ago -> moderate (one hour past the grooming limit)', () => {
+  const { hourly, at } = weather(hours(47, 37, { temperature: 38, rain: 0.05 }));
+  const r = rateIciness(hourly, at);
+  assert.equal(r.inputs.hours_since_refreeze, 37);
+  assert.equal(r.level, 'moderate');
+});
