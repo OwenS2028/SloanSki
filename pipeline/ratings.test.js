@@ -71,3 +71,10 @@ test('formatDrive rounds to an approximate time', () => {
   assert.equal(formatDrive(215), '~3.5 hours');
   assert.equal(formatDrive(240), '~4 hours');
 });
+
+test('overall score bands: 70+ great, 45 to 69 ok, under 45 poor', () => {
+  assert.equal(BANDS.overall(70), 'great');
+  assert.equal(BANDS.overall(69), 'ok');
+  assert.equal(BANDS.overall(45), 'ok');
+  assert.equal(BANDS.overall(44), 'poor');
+});

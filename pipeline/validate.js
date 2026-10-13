@@ -2,12 +2,12 @@
 // so the frontend never sees bad data.
 
 const CURRENT_METRICS = [
-  'snowfall_24h', 'snowfall_48h', 'forecast_snowfall_weekend',
+  'overall', 'snowfall_24h', 'snowfall_48h', 'forecast_snowfall_weekend',
   'base_depth', 'open_trails', 'temperature', 'iciness',
 ];
 const DAILY_METRICS = ['snowfall', 'rain', 'temp_high', 'temp_low', 'wind_speed', 'iciness'];
 const ICINESS_LEVELS = ['low', 'moderate', 'high'];
-const RATED_METRICS = ['snowfall_24h', 'snowfall_48h', 'forecast_snowfall_weekend', 'temperature', 'iciness'];
+const RATED_METRICS = ['overall', 'snowfall_24h', 'snowfall_48h', 'forecast_snowfall_weekend', 'temperature', 'iciness'];
 const RATINGS = ['great', 'ok', 'poor'];
 const REQUIRED_FIELDS = [
   'value', 'unit', 'source', 'source_url', 'fetched_at', 'observed_at', 'missing_reason', 'stale_after_hours',
@@ -33,6 +33,10 @@ function checkMetric(path, m, errors) {
   if (m.value !== null && m.missing_reason !== null) errors.push(`${path}: has a value but also a missing_reason`);
   if (typeof m.value === 'number' && !Number.isFinite(m.value)) errors.push(`${path}: value is not a real number`);
   if (!(m.stale_after_hours > 0)) errors.push(`${path}: stale_after_hours must be a positive number`);
+  if (path.endsWith('.overall') && m.value !== null) {
+    if (!Number.isInteger(m.value) || m.value < 0 || m.value > 100) errors.push(`${path}: overall score must be a whole number from 0 to 100`);
+    if (typeof m.explanation !== 'string' || m.explanation === '') errors.push(`${path}: overall score needs an explanation`);
+  }
   if (path.endsWith('.iciness') && m.value !== null) {
     if (!ICINESS_LEVELS.includes(m.value)) errors.push(`${path}: iciness must be low, moderate or high`);
     if (typeof m.explanation !== 'string' || m.explanation === '') errors.push(`${path}: iciness needs an explanation`);

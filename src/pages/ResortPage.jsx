@@ -68,6 +68,84 @@ function DayCard({ day, maxSnow }) {
   );
 }
 
+// The overall score's factors, in weight order, and how to show each value.
+const SCORE_FACTORS = [
+  ['fresh_snow', 'Fresh snow', (v) => `${v}″`],
+  ['surface', 'Surface', (v) => `${capitalize(v)} ice`],
+  ['wind', 'Wind', (v) => `${v} mph`],
+  ['temperature', 'Temperature', (v) => `${v}°F high`],
+  ['rain', 'Rain', (v) => `${v}″`],
+];
+const RATING_WORD = { great: 'Great', ok: 'OK', poor: 'Poor' };
+
+// "This weekend's score": the number, and a per-day breakdown of how it was reached.
+// Every number here was calculated by the pipeline; the page only lays them out.
+function ScoreCard({ metric, resort, now }) {
+  const stale = staleReason(metric, now);
+  return (
+    <div className="score-card">
+      <div className="score-head">
+        <div className="score-number">
+          <span className="score-value">{metric?.value ?? '—'}</span>
+          <span className="score-max">/ 100</span>
+        </div>
+        <div className="score-summary">
+          <Pips rating={metric?.rating} />
+          <span className="score-word">{metric?.rating ? RATING_WORD[metric.rating] : 'No score'}</span>
+        </div>
+        <p className="score-caveat">
+          The score rates conditions, not whether {resort.short_name} is open. Check the{' '}
+          <a href={resort.snow_report_url} target="_blank" rel="noreferrer">resort's snow report</a>.
+        </p>
+      </div>
+
+      {metric?.value === null || !metric?.days?.length ? (
+        <p className="score-missing">{metric?.missing_reason ?? 'No breakdown available.'}</p>
+      ) : (
+        <div className="score-table-wrap">
+          <table className="table score-table">
+            <thead>
+              <tr>
+                <th>Factor</th><th>Weight</th>
+                {metric.days.map((d) => <th key={d.date}>{formatDay(d.date, { weekday: 'short', month: 'short', day: 'numeric' })} · {d.score}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {SCORE_FACTORS.map(([key, label, show]) => (
+                <tr key={key}>
+                  <td style={{ fontWeight: 600 }}>{label}</td>
+                  <td>{Math.round(metric.weights[key] * 100)}%</td>
+                  {metric.days.map((d) => (
+                    <td key={d.date}>
+                      {show(d.factors[key].value)} <span className="points">{d.factors[key].points} pts</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="score-note">
+            Fresh snow is the 72 hours up to 9am:{' '}
+            {metric.days.map((d) => `${d.label} ${d.fresh_snow_note}`).join(' · ')}. Forecast snow tends to run low in the
+            mountains. Temperature, wind and rain are for ski hours, 9am–4pm.
+          </p>
+        </div>
+      )}
+
+      <div className="stat-source">
+        Overall score {metric?.version ?? ''} · {ageText(metric, now)}
+        {metric?.source_url && <> · <a href={metric.source_url} target="_blank" rel="noreferrer">weather data</a></>}
+      </div>
+      {stale && (
+        <div className="stale-pill">
+          <TriangleAlert className="icon" size={13} strokeWidth={2.75} aria-hidden="true" />
+          Stale: {stale}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const feet = (v) => (v === null || v === undefined ? '—' : `${v.toLocaleString()} ft`);
 
 export default function ResortPage({ resorts, conditions, now, filters, resortId, linkParams }) {
@@ -117,6 +195,9 @@ export default function ResortPage({ resorts, conditions, now, filters, resortId
           <a className="btn btn-secondary" href={resort.website} target="_blank" rel="noreferrer">Website</a>
         </div>
       </div>
+
+      <h3 className="section-title">This weekend's score</h3>
+      <ScoreCard metric={c.overall} resort={resort} now={now} />
 
       <h3 className="section-title">Right now</h3>
       <div className="stats">

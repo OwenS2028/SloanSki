@@ -28,6 +28,7 @@ const HOURLY = {
   snowfall: { variable: 'snowfall', expectedUnit: 'inch' },
   weatherCode: { variable: 'weather_code', expectedUnit: 'wmo code' },
   snowDepthFt: { variable: 'snow_depth', expectedUnit: 'ft' },
+  windSpeed: { variable: 'wind_speed_10m', expectedUnit: 'mp/h' }, // for the overall score
 };
 
 const BASE_PARAMS = {

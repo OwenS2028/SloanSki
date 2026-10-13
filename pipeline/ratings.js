@@ -13,6 +13,8 @@ export const BANDS = {
   // Cold enough to keep snow dry, not so cold you're miserable.
   temperature: (v) => (v >= 5 && v <= 28 ? 'great' : v >= -5 && v <= 34 ? 'ok' : 'poor'),
   iciness: (v) => ({ low: 'great', moderate: 'ok', high: 'poor' })[v],
+  // The overall score (0-100). In the backtest on winter 2025-26, about 1 in 5 resort-weekends was "great".
+  overall: (v) => (v >= 70 ? 'great' : v >= 45 ? 'ok' : 'poor'),
 };
 
 // Adds `rating` to each rated metric of one resort. A missing value gets rating null.

@@ -74,7 +74,7 @@
 .row-title { font-family: var(--font-heading); font-size: 24px; line-height: 1.15; margin-bottom: 6px; }
 .row-name .tag-row { margin-bottom: 6px; }
 .row-reason { font-size: 14px; color: var(--color-neutral-800); }
-.meters { grid-area: meters; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.meters { grid-area: meters; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .meter { min-width: 0; }
 .meter-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-neutral-700); white-space: nowrap; }
 .meter-value-row { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 6px; }
@@ -82,14 +82,17 @@
 .chevron { grid-area: chev; color: var(--color-neutral-600); }
 
 /* The row's layout depends on the row's own width, not the screen's (container queries),
-   so it also works in split windows and side panels. The design's layout (factors on the
-   right) needs about 920px; "Moderate" alone is about 95px wide at this size. */
-@container (max-width: 920px) {
+   so it also works in split windows and side panels. The design's layout (five factors on the
+   right) needs about 1100px; "Moderate" alone is about 95px wide at this size. */
+@container (max-width: 1100px) {
   .rank-row {
     grid-template-columns: 60px minmax(0, 1fr) 28px;
     grid-template-areas: "rank name chev" "meters meters meters";
     row-gap: 16px;
   }
+}
+@container (max-width: 620px) {
+  .meters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; }
 }
 @container (max-width: 500px) {
   .rank-row {
@@ -140,6 +143,21 @@
 .hero-actions .btn-secondary { color: var(--color-text); }
 
 .section-title { margin: 0 0 16px; }
+
+/* This weekend's score */
+.score-card { border-radius: 28px; background: var(--color-surface); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; max-width: 1240px; }
+.score-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.score-number { display: flex; align-items: baseline; gap: 8px; }
+.score-value { font-family: var(--font-heading); font-size: 56px; line-height: 1; }
+.score-max { font-size: 15px; color: var(--color-neutral-800); }
+.score-summary { display: flex; flex-direction: column; gap: 6px; }
+.score-word { font-family: var(--font-heading); font-size: 18px; }
+.score-caveat { margin: 0; flex: 1 1 260px; font-size: 14px; color: var(--color-neutral-800); }
+.score-table-wrap { overflow-x: auto; }
+.score-table td, .score-table th { white-space: nowrap; }
+.score-table .points { font-size: 12px; color: var(--color-neutral-700); margin-left: 4px; }
+.score-note { margin: 10px 0 0; font-size: 13px; color: var(--color-neutral-800); max-width: 760px; }
+.score-missing { margin: 0; color: var(--color-neutral-800); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr); gap: 14px; margin-bottom: 48px; }
 .stat-card { border-radius: 28px; background: var(--color-surface); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .stat-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-neutral-800); font-weight: 600; }

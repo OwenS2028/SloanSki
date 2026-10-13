@@ -8,13 +8,14 @@ import { SORTS, RATING_COLOR, formatDrive, passLabel, matchesFilters, filterPara
 // in your current filters (so a state's best resort gets the biggest dot in that state).
 // This only sets a drawing size; it isn't shown as a number anywhere.
 const DOT_SCORE = {
+  overall: (row) => row.c.overall?.value ?? 0,
   weekend: (row) => row.c.forecast_snowfall_weekend.value ?? 0,
   new: (row) => row.c.snowfall_48h.value ?? 0,
   ice: (row) => ({ low: 1, moderate: 0.5, high: 0.15 })[row.c.iciness.value] ?? 0,
   closest: (row) => 1 - (row.resort.drive_minutes_from_cambridge ?? 360) / 360,
 };
 // Which metric's rating colors the dots (closest has no rating, so it uses weekend snow).
-const TONE_METRIC = { weekend: 'forecast_snowfall_weekend', new: 'snowfall_48h', ice: 'iciness', closest: 'forecast_snowfall_weekend' };
+const TONE_METRIC = { overall: 'overall', weekend: 'forecast_snowfall_weekend', new: 'snowfall_48h', ice: 'iciness', closest: 'forecast_snowfall_weekend' };
 
 export default function MapAndTable({ rows, ranked, filters, now, linkParams }) {
   const score = DOT_SCORE[filters.sort];
@@ -34,7 +35,7 @@ export default function MapAndTable({ rows, ranked, filters, now, linkParams }) 
     lat: row.resort.lat,
     lon: row.resort.lon,
     score: relative(row),
-    tone: row.c[TONE_METRIC[filters.sort]].rating ?? 'ok',
+    tone: row.c[TONE_METRIC[filters.sort]]?.rating ?? 'ok',
     rank: rankOf.get(row.resort.id) ?? null,
     dim: !matchesFilters(row, filters),
     label: SORTS[filters.sort].mapLabel(row),
@@ -56,7 +57,7 @@ export default function MapAndTable({ rows, ranked, filters, now, linkParams }) 
       <div className="table-card">
         <table className="table resort-table">
           <thead>
-            <tr><th>#</th><th>Mountain</th><th>Drive</th><th>Pass</th><th>Wknd snow</th><th>New 48h</th><th>Temp</th><th>Ice</th></tr>
+            <tr><th>#</th><th>Mountain</th><th>Drive</th><th>Pass</th><th>Overall</th><th>Wknd snow</th><th>New 48h</th><th>Temp</th><th>Ice</th></tr>
           </thead>
           <tbody>
             {ranked.map((row, i) => (

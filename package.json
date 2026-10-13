@@ -10,7 +10,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test \"pipeline/**/*.test.js\" \"src/**/*.test.js\"",
-    "backtest:iciness": "node pipeline/tools/backtest-iciness.js"
+    "backtest:iciness": "node pipeline/tools/backtest-iciness.js",
+    "backtest:overall": "node pipeline/tools/backtest-overall.js"
   },
   "dependencies": {
     "@fontsource/caprasimo": "^5.3.0",

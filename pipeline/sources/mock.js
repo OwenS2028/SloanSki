@@ -42,7 +42,9 @@ export function buildMockConditions(resorts, { now, days }) {
       iciness: mockIciness(ICINESS_LEVELS[(index + i) % 3]),
     }));
 
+    const overall = 20 + ((index * 13) % 75);
     result[resort.id] = {
+      overall: { ...m(overall, null, 1), explanation: 'Mock value, not calculated.', days: [] },
       snowfall_24h: m(snow24, 'in', 4),
       snowfall_48h: m(snow24 + (index % 3), 'in', 4), // 48h always includes the 24h amount
       base_depth: resort.id === 'wachusett'

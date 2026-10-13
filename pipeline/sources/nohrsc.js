@@ -26,7 +26,7 @@ function candidateEndTimes(now) {
 }
 
 // e.g. https://www.nohrsc.noaa.gov/snowfall_v2/data/202602/sfav2_CONUS_24h_2026021512.tif
-function mapUrl(period, endTime) {
+export function mapUrl(period, endTime) {
   const iso = endTime.toISOString(); // "2026-02-15T12:00:00.000Z"
   const yyyymm = iso.slice(0, 4) + iso.slice(5, 7);
   const stamp = yyyymm + iso.slice(8, 10) + iso.slice(11, 13);
@@ -37,7 +37,7 @@ function mapUrl(period, endTime) {
 // EOI_CODE" while decompressing NOAA's files. It's harmless: on 2026-10-05 we checked
 // the values at all 60 resorts against NOAA's NetCDF copy of the same maps, and they
 // matched exactly.
-async function loadGrid(url) {
+export async function loadGrid(url) {
   const response = await fetchWithRetry(url, { timeoutMs: 60_000 });
   const image = await (await fromArrayBuffer(await response.arrayBuffer())).getImage();
   const [values] = await image.readRasters();
@@ -79,7 +79,9 @@ function readMetric(valueAt, resort, { url, endTime, fetchedAt }) {
   return metric({ ...common, value: round(inches, 1), observedAt: endTime.toISOString() });
 }
 
-// Returns { [resortId]: { snowfall_24h, snowfall_48h } }. Never throws.
+// Returns { result: { [resortId]: { snowfall_24h, snowfall_48h } }, error, measured }. Never throws.
+// `measured` hands the 24h/48h/72h maps to the overall score (pipeline/weekend-score.js);
+// it isn't written to conditions.json.
 export async function fetchNohrsc(resorts, { now }) {
   const fetchedAt = now.toISOString();
   const result = {};
@@ -91,7 +93,7 @@ export async function fetchNohrsc(resorts, { now }) {
   } catch (err) {
     const reason = `NOAA snowfall request failed: ${err.message}`;
     for (const r of resorts) result[r.id] = { snowfall_24h: fail(reason), snowfall_48h: fail(reason) };
-    return { result, error: reason };
+    return { result, error: reason, measured: null };
   }
 
   // Use the 48h map ending at the same time, so the two numbers line up.
@@ -104,6 +106,16 @@ export async function fetchNohrsc(resorts, { now }) {
     error48 = `NOAA 48h snowfall request failed: ${err.message}`;
   }
 
+  // The 72h map, for the overall score's fresh snow. Optional: without it, the score uses
+  // the 24h/48h maps or the forecast.
+  let valueAt72 = null;
+  try {
+    valueAt72 = await loadGrid(mapUrl('72h', latest.endTime));
+  } catch {
+    valueAt72 = null;
+  }
+  const measured = { endTime: latest.endTime, at: { '24h': latest.valueAt, '48h': valueAt48, '72h': valueAt72 } };
+
   for (const r of resorts) {
     result[r.id] = {
       snowfall_24h: readMetric(latest.valueAt, r, { url: latest.url, endTime: latest.endTime, fetchedAt }),
@@ -112,5 +124,5 @@ export async function fetchNohrsc(resorts, { now }) {
         : fail(error48),
     };
   }
-  return { result, error: error48 };
+  return { result, error: error48, measured };
 }

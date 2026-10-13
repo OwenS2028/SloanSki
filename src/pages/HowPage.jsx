@@ -44,6 +44,15 @@ const ICE_TAG = { low: 'tag-accent-2', moderate: 'tag-neutral', high: 'tag-accen
 
 const hours = (h) => (h ? `${h} hours` : '—');
 
+// How each factor of the overall score earns points, as written in pipeline/overall.js.
+const SCORE_SCALES = {
+  fresh_snow: ['Fresh snow', 'Snow in the 72 hours up to 9am that day', '0″ = 0, 10″ or more = 100'],
+  surface: ['Surface', 'The iciness rating for 9am that day', 'Low 100 · Moderate 50 · High 0'],
+  wind: ['Wind', 'Strongest wind during ski hours (high wind closes lifts)', '15 mph or less = 100, 40 mph or more = 0'],
+  temperature: ['Temperature', 'High during ski hours', '15–30°F = 100, falling to 0 at −5°F and 45°F'],
+  rain: ['Rain', 'Rain during ski hours', 'None = 100, a quarter inch or more = 0'],
+};
+
 export default function HowPage({ conditions }) {
   // Sources and stale limits come from the data itself, so this page stays in step with the pipeline.
   const sample = Object.values(conditions.resorts)[0];
@@ -55,14 +64,15 @@ export default function HowPage({ conditions }) {
     ['7-day forecast & snow by Sunday', day?.snowfall],
     ['Iciness now', sample?.iciness],
     ['Iciness on forecast days (rated for 9am)', day?.iciness],
+    ['Overall score', sample?.overall],
   ];
 
   return (
     <div className="content content-narrow how">
       <h1>How the ranking works</h1>
       <p className="how-lede">
-        Every number comes from a public source you can check, and none of it is made up on this page. We haven't
-        settled how much each factor should count yet, so there's no single score. You choose which factor to sort by.
+        Every number comes from a public source you can check, and none of it is made up on this page. The overall
+        score combines five factors for this weekend; you can also sort by any single factor.
       </p>
 
       <h3 style={{ marginBottom: 18 }}>What we look at</h3>
@@ -93,6 +103,43 @@ export default function HowPage({ conditions }) {
           <div className="factor-card-source">Source: SnoCountry feed (access requested)</div>
         </div>
       </div>
+
+      <h3>The overall score</h3>
+      <p className="how-intro">
+        Each weekend day is scored 0–100 for ski hours (9am–4pm), and the weekend score is the average of Saturday and
+        Sunday. Drive time and pass aren't part of it: those are about you, not the mountain, so they're filters
+        instead. {sample?.overall?.version && `This is version ${sample.overall.version}.`}
+      </p>
+      <div className="how-table-card">
+        <table className="table">
+          <thead><tr><th>Factor</th><th>Weight</th><th>What it measures</th><th>Points</th></tr></thead>
+          <tbody>
+            {Object.entries(SCORE_SCALES).map(([key, [name, what, scale]]) => (
+              <tr key={key}>
+                <td style={{ fontWeight: 600 }}>{name}</td>
+                <td>{sample?.overall?.weights ? `${Math.round(sample.overall.weights[key] * 100)}%` : '—'}</td>
+                <td>{what}</td>
+                <td>{scale}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="how-intro">
+        <strong>Fresh snow uses measured snowfall wherever it can.</strong> Weather models smooth mountains away and
+        badly underestimate mountain snow: for the late-December storm at Stowe, the model showed 0.7″ where NOAA
+        measured 21.8″. So snow that has already fallen comes from NOAA's measurements, and only the part still to come
+        is forecast. The closer it is to the weekend, the more of the score is measured.
+      </p>
+      <p className="how-intro">
+        <strong>Score bands:</strong> 70 or more is great, 45–69 is OK, under 45 is poor. Tested on every weekend of
+        winter 2025–26 at 12 resorts, about 1 in 5 resort-weekends rated great, and the top days were the big storm days.
+      </p>
+      <p className="how-intro" style={{ marginBottom: 52 }}>
+        <strong>What it can't see yet:</strong> whether a resort is open, how many trails are open, or base depth. Those
+        need the resort-reported data we don't have yet, so a closed resort with a good forecast could rank high early
+        or late in the season.
+      </p>
 
       <h3>Iciness, explained</h3>
       <p className="how-intro">

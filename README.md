@@ -2,7 +2,7 @@
 
 Ranks New England ski resorts by current conditions so MIT Sloan students can pick where to ski each weekend.
 
-> **Status:** the pipeline fetches **real** weather and new-snow data (see [Data sources](#data-sources)), and the site implements the full Claude Design handoff: home list, map & table with state zoom, resort pages, How it works, and a Who's going preview. Open trails and base depth are empty until a licensed source is available. There's no overall score yet; you sort by one factor at a time.
+> **Status:** the pipeline fetches **real** weather and new-snow data (see [Data sources](#data-sources)) and calculates an [overall weekend score](#overall-score) for every resort. The site implements the full Claude Design handoff: home list, map & table with state zoom, resort pages, How it works, and a Who's going preview. Open trails and base depth are empty until a licensed source is available, so the score can't tell whether a resort is open.
 
 ## How it works
 
@@ -70,9 +70,12 @@ SloanSki/
 │   │   └── mock.js           # made-up data for offline work (npm run pipeline:mock)
 │   ├── derived.js            # values the pipeline calculates: weekend snow total, iciness metrics
 │   ├── iciness.js            # the iciness formula (rules and thresholds)
+│   ├── overall.js            # the overall weekend score (factors, points, weights)
+│   ├── weekend-score.js      # live wiring: measured + forecast fresh snow, the `overall` metric
 │   ├── iciness.test.js       # tests for the formula (npm test)
 │   ├── tools/
-│   │   └── backtest-iciness.js  # runs the formula over last winter (npm run backtest:iciness)
+│   │   ├── backtest-iciness.js  # runs the iciness formula over last winter (npm run backtest:iciness)
+│   │   └── backtest-overall.js  # runs the overall score over last winter (npm run backtest:overall)
 │   ├── metric.js             # builds every metric in the standard shape
 │   ├── validate.js           # safety checks on resorts.json and conditions.json
 │   ├── dates.js              # Eastern-time calendar helpers
@@ -132,6 +135,10 @@ npm test
 
 ```bash
 npm run backtest:iciness
+```
+
+```bash
+npm run backtest:overall
 ```
 
 ```bash
@@ -301,12 +308,15 @@ Why `observed_at` matters: once the pipeline runs on a schedule, `fetched_at` wi
 | `temperature` | Current air temperature (summit or base will be decided when data sources are chosen) | °F |
 | `iciness` | `"low"`, `"moderate"` or `"high"`, rated for the current hour. Has two extra fields: `explanation` (plain English) and `inputs` (the numbers the formula used). See [Iciness formula](#iciness-formula). | none |
 
+Each resort also has an **`overall`** metric: the [overall weekend score](#overall-score), a whole number from 0 to 100. Besides the usual fields it has `explanation` (one line per day), `days` (each day's score, factors with their values and points, and how much of the fresh snow was measured versus forecast), `weights` and `version`.
+
 Each resort also has a **`reason`**: one plain sentence for the list, e.g. "Storm incoming: 11.4″ forecast by Sunday."
 
 **Ratings.** `snowfall_24h`, `snowfall_48h`, `forecast_snowfall_weekend`, `temperature` and `iciness` each carry a `rating`: `"great"`, `"ok"` or `"poor"`, or `null` when the value is missing. The page draws these as three small bars. The pipeline writes them (`pipeline/ratings.js`, tested in `ratings.test.js`), so the page never classifies values itself.
 
 | Metric | great | ok | poor |
 |---|---|---|---|
+| `overall` | 70 or more | 45–69 | under 45 |
 | `forecast_snowfall_weekend` | 6 in or more | 2–6 in | under 2 in |
 | `snowfall_48h` (and `snowfall_24h`, which the design rates the same way) | 4 in or more | 1–4 in | under 1 in |
 | `temperature` | 5–28°F | −5–34°F | anything else |
@@ -345,10 +355,44 @@ Each source sets its own limit, based on how often it updates:
 | Open-Meteo forecasts | 12h | Forecasts update several times a day. Open-Meteo doesn't say when a forecast was issued, so the age is measured from `fetched_at`. |
 | Iciness now | 6h | It depends on the current temperature |
 | Iciness on forecast days | 12h | Same as other forecasts |
+| Overall score | 12h | Built from the forecast, so it ages like one |
 
 If a metric has no limit, the page uses 12h (`DEFAULT_STALE_AFTER_HOURS` in `src/freshness.js`).
 
 With `npm run pipeline:mock`, the made-up data includes four deliberate problems so you can see the flags work: Sunday River's current temperature and open trails are 20 hours old, Wachusett's base depth is missing, and one day of Loon's wind forecast is missing. The temperature is the one you'll see on the page (Sunday River shows "stale"); open trails and base depth are hidden until there's a licensed source. Every other mock value is generated from the resort's position in the list.
+
+## Overall score
+
+`pipeline/overall.js` rates how good a resort's conditions look **for the weekend**, from 0 to 100. Each weekend day is scored for ski hours (9am–4pm), and the weekend score is the average of Saturday and Sunday. On a Sunday, "the weekend" is just that day. It's the default sort on the site.
+
+| Factor | Weight | What it measures | Points |
+|---|---|---|---|
+| Fresh snow | 35% | Snow in the 72 hours up to 9am that day | 0″ = 0, 10″ or more = 100 |
+| Surface | 30% | The iciness rating for 9am that day | low 100 · moderate 50 · high 0 |
+| Wind | 15% | Strongest wind during ski hours | 15 mph or less = 100, 40+ mph = 0 |
+| Temperature | 10% | High during ski hours | 15–30°F = 100, falling to 0 at −5°F and 45°F |
+| Rain | 10% | Rain during ski hours | none = 100, 0.25″ or more = 0 |
+
+**Not in the score:**
+- **Drive time and pass.** They're about you, not the mountain, and they're already filters.
+- **Whether a resort is open, open trails and base depth.** There's no licensed source for these yet, so a closed resort with a good forecast could rank high early or late in the season. The page says so next to the score.
+
+**Fresh snow is measured wherever possible.** Weather models smooth mountains away and badly underestimate mountain snow. In the backtest, for the late-December storm at Stowe, the model gave 0.7″ where NOAA measured 21.8″. So `pipeline/weekend-score.js` builds fresh snow from two parts:
+- **Snow that has already fallen**, from NOAA's newest measured map (24h, 48h or 72h, whichever best matches how much of the window has passed).
+- **The rest of the 72-hour window**, from the Open-Meteo forecast.
+
+The resort page shows the split (e.g. "4.1″ measured (48h) + 2″ forecast"). The closer it is to the weekend, the more of the score is measured. Forecast snow probably still runs low.
+
+**The backtest** (`npm run backtest:overall`) scores every weekend of winter 2025–26 at 12 resorts, using the same code as the pipeline. It compares fresh snow from the model with fresh snow from NOAA's measurements:
+
+| Fresh snow from | Fresh snow points (avg) | Highest score | Weekends 80+ | Top days |
+|---|---|---|---|---|
+| Weather model | 8 | 68 | 0% | "fresh" days with under 1″ |
+| **NOAA measurements (used)** | 24 | 100 | 4% | the big storms: 21.8″ Stowe, 13.1″ Jay Peak, 10″+ Killington |
+
+About 1 in 5 resort-weekends rated "great" (70+). Stowe was the top resort on 8 of 17 weekends, which fits it being New England's snowiest major resort.
+
+**Tests:** `overall.test.js` covers the points scales, a perfect powder day scoring 100, rain costing points, only ski hours counting, and the weekend average. `weekend-score.test.js` covers fresh snow at each point in the week: all forecast, part measured, the morning of, and NOAA data missing. `dates.test.js` covers which days count as the weekend.
 
 ## Iciness formula
 

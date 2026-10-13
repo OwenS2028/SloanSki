@@ -3,6 +3,7 @@
 // and reason was written by the pipeline (see pipeline/ratings.js).
 
 export const SORTS = {
+  overall: { label: 'Overall', mapLabel: (r) => `${r.c.overall?.value ?? '—'} overall` },
   weekend: { label: 'Weekend snow', mapLabel: (r) => `${r.c.forecast_snowfall_weekend.value ?? '—'}″ by Sunday` },
   new: { label: 'New snow', mapLabel: (r) => `${r.c.snowfall_48h.value ?? '—'}″ new` },
   ice: { label: 'Least icy', mapLabel: (r) => `${capitalize(r.c.iciness.value)} ice` },
@@ -21,7 +22,7 @@ export const STATE_OPTIONS = [['all', 'All'], ...Object.keys(STATE_NAMES).map((s
 export function readFilters(params) {
   const pick = (key, allowed, fallback) => (allowed.includes(params.get(key)) ? params.get(key) : fallback);
   return {
-    sort: pick('sort', Object.keys(SORTS), 'weekend'),
+    sort: pick('sort', Object.keys(SORTS), 'overall'),
     drive: pick('drive', DRIVE_OPTIONS.map(([v]) => v), 'any'),
     pass: pick('pass', PASS_OPTIONS.map(([v]) => v), 'all'),
     state: pick('state', STATE_OPTIONS.map(([v]) => v), 'all'),
@@ -31,7 +32,7 @@ export function readFilters(params) {
 
 // Only the non-default filters go in the address, so links stay short.
 export function filterParams(filters) {
-  const defaults = { sort: 'weekend', drive: 'any', pass: 'all', state: 'all', view: 'list' };
+  const defaults = { sort: 'overall', drive: 'any', pass: 'all', state: 'all', view: 'list' };
   return Object.fromEntries(Object.entries(filters).filter(([k, v]) => defaults[k] !== v));
 }
 
@@ -39,6 +40,8 @@ const ICE_ORDER = { low: 0, moderate: 1, high: 2 };
 const desc = (a, b) => (b ?? -1) - (a ?? -1); // bigger first; missing values last
 
 const COMPARE = {
+  overall: (a, b) => desc(a.c.overall?.value, b.c.overall?.value)
+    || desc(a.c.forecast_snowfall_weekend.value, b.c.forecast_snowfall_weekend.value),
   weekend: (a, b) => desc(a.c.forecast_snowfall_weekend.value, b.c.forecast_snowfall_weekend.value)
     || desc(a.c.snowfall_48h.value, b.c.snowfall_48h.value),
   new: (a, b) => desc(a.c.snowfall_48h.value, b.c.snowfall_48h.value)
@@ -102,14 +105,17 @@ export function capitalize(s) {
 }
 
 // "THIS WEEKEND · Sat, Jan 16 – Sun, Jan 17" from the forecast dates in the file.
+// Same rule as the pipeline (pipeline/dates.js weekendDays): the coming Saturday and the
+// Sunday after it, or just today if today is Sunday.
 export function weekendLabel(conditions) {
   const first = Object.values(conditions.resorts)[0];
   const dates = first?.forecast_daily.map((d) => d.date) ?? [];
   const weekday = (d) => new Date(`${d}T00:00:00Z`).getUTCDay();
-  const sat = dates.find((d) => weekday(d) === 6);
-  const sun = dates.find((d) => weekday(d) === 0);
-  if (!sat || !sun) return 'This weekend';
-  return `This weekend · ${formatDay(sat, { weekday: 'short', month: 'short', day: 'numeric' })} – ${formatDay(sun, { weekday: 'short', month: 'short', day: 'numeric' })}`;
+  const day = (d) => formatDay(d, { weekday: 'short', month: 'short', day: 'numeric' });
+  if (dates[0] && weekday(dates[0]) === 0) return `This weekend · ${day(dates[0])}`;
+  const sat = dates.findIndex((d) => weekday(d) === 6);
+  if (sat === -1 || !dates[sat + 1]) return 'This weekend';
+  return `This weekend · ${day(dates[sat])} – ${day(dates[sat + 1])}`;
 }
 
 // Dates in the file are calendar days ("2026-10-17"); format them in UTC so they

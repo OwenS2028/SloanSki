@@ -53,8 +53,17 @@ export default function HomePage({ resorts, conditions, now, filters }) {
         <div className="kicker">{weekendLabel(conditions)}</div>
         <h1 className="home-h1">Where are we skiing this weekend?</h1>
         <p className="lede">
-          {count}, sorted by <strong>{SORTS[filters.sort].label.toLowerCase()}</strong>. There's no overall score yet.
-          Pick the thing you care about most. <a href={href('/how')}>How this works</a>
+          {filters.sort === 'overall' ? (
+            <>
+              {count}, sorted by <strong>overall score</strong> for this weekend: fresh snow, surface, wind,
+              temperature and rain. It can't tell yet whether a resort is open. <a href={href('/how')}>How the score works</a>
+            </>
+          ) : (
+            <>
+              {count}, sorted by <strong>{SORTS[filters.sort].label.toLowerCase()}</strong>.{' '}
+              <a href={href('/how')}>How this works</a>
+            </>
+          )}
         </p>
       </div>
 

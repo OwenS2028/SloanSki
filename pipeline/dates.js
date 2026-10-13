@@ -36,3 +36,15 @@ export function upcomingDays(now) {
 export function toUtc(localTime, utcOffsetSeconds) {
   return new Date(Date.parse(`${localTime}:00Z`) - utcOffsetSeconds * 1000).toISOString();
 }
+
+// The weekend the site is about: the coming Saturday and the Sunday after it.
+// On a Sunday, Saturday has passed, so "the weekend" is just today.
+// days: from upcomingDays(). Returns [{ date, label: 'Sat' | 'Sun' }].
+export function weekendDays(days) {
+  if (days[0]?.weekday === 0) return [{ date: days[0].date, label: 'Sun' }];
+  const sat = days.findIndex((d) => d.weekday === 6);
+  if (sat === -1) return [];
+  const weekend = [{ date: days[sat].date, label: 'Sat' }];
+  if (days[sat + 1]) weekend.push({ date: days[sat + 1].date, label: 'Sun' });
+  return weekend;
+}

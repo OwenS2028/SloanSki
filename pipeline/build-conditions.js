@@ -8,13 +8,14 @@
 // never crashes the run: if a source fails, its values become null with the reason.
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import { upcomingDays } from './dates.js';
+import { upcomingDays, weekendDays } from './dates.js';
 import { validateConditions, validateResorts } from './validate.js';
 import { weekendSnowfallTotal, unlicensedMetric, icinessMetrics } from './derived.js';
 import { fetchOpenMeteo } from './sources/open-meteo.js';
 import { fetchNohrsc } from './sources/nohrsc.js';
 import { buildMockConditions } from './sources/mock.js';
 import { addRatings, reasonFor } from './ratings.js';
+import { overallMetric } from './weekend-score.js';
 
 const SCHEMA_VERSION = 1;
 
@@ -45,6 +46,7 @@ async function buildRealConditions(resorts, context) {
     const s = snowfall.result[resort.id];
     const iciness = icinessMetrics(w, context.days);
     result[resort.id] = {
+      overall: overallMetric(resort, w, snowfall.measured, weekendDays(context.days), context.now.toISOString()),
       snowfall_24h: s.snowfall_24h,
       snowfall_48h: s.snowfall_48h,
       base_depth: unlicensedMetric(resort, 'in'),

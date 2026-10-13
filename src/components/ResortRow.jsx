@@ -6,6 +6,7 @@ import { capitalize, formatDrive, passTags } from '../lib/view.js';
 
 // The four factors shown on every row, in order. Values are displayed exactly as stored.
 export const FACTORS = [
+  { key: 'overall', label: 'Overall', show: (v) => `${v}` },
   { key: 'forecast_snowfall_weekend', label: 'Wknd snow', show: (v) => `${v}″` },
   { key: 'snowfall_48h', label: 'New 48h', show: (v) => `${v}″` },
   { key: 'temperature', label: 'Temp now', show: (v) => `${v}°F` },
