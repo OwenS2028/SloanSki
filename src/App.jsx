@@ -5,7 +5,8 @@ import RefreshButton from './RefreshButton.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ResortPage from './pages/ResortPage.jsx';
 import DataPage from './pages/DataPage.jsx';
-import ComingNextPage from './pages/ComingNextPage.jsx';
+import GoingPage from './pages/GoingPage.jsx';
+import HowPage from './pages/HowPage.jsx';
 import { useRoute } from './lib/router.js';
 import { readFilters, filterParams } from './lib/view.js';
 
@@ -102,8 +103,8 @@ export default function App() {
         {screen === 'home' && <HomePage {...props} />}
         {screen === 'resort' && <ResortPage {...props} />}
         {screen === 'data' && <DataPage {...props} />}
-        {screen === 'going' && <ComingNextPage title="Who's going" />}
-        {screen === 'how' && <ComingNextPage title="How it works" />}
+        {screen === 'going' && <GoingPage {...props} />}
+        {screen === 'how' && <HowPage {...props} />}
       </>
     );
   }

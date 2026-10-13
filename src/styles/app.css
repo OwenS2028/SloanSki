@@ -253,6 +253,8 @@
   .filters { gap: 16px; }
 
   .soon-strip { border-radius: 28px; padding: 18px 20px; gap: 12px; }
+  /* Pills that wrap onto several lines look like ovals; use rounded corners instead. */
+  .preview-row { border-radius: 24px; }
 
   .stat-value { font-size: 32px; }
   .stat-card { padding: 16px 18px; border-radius: 24px; }

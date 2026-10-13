@@ -2,7 +2,7 @@
 
 Ranks New England ski resorts by current conditions so MIT Sloan students can pick where to ski each weekend.
 
-> **Status:** the pipeline fetches **real** weather and new-snow data (see [Data sources](#data-sources)). Iciness is calculated by the pipeline (see [Iciness formula](#iciness-formula)). Open trails and base depth are empty until a licensed source is available. The ranking formula is a later step.
+> **Status:** the pipeline fetches **real** weather and new-snow data (see [Data sources](#data-sources)), and the site implements the full Claude Design handoff: home list, map & table with state zoom, resort pages, How it works, and a Who's going preview. Open trails and base depth are empty until a licensed source is available. There's no overall score yet; you sort by one factor at a time.
 
 ## How it works
 
@@ -86,7 +86,7 @@ SloanSki/
 └── src/
     ├── main.jsx              # starts React; loads fonts and styles
     ├── App.jsx               # loads both JSON files, picks the screen from the address
-    ├── pages/                # HomePage, ResortPage, DataPage (every number + source), placeholders
+    ├── pages/                # HomePage, ResortPage, DataPage (every number + source), HowPage, GoingPage
     ├── components/           # nav, footer, list rows, rating pips, "coming soon" strip,
     │                         # MapAndTable + NewEnglandMap (the Map & table tab)
     ├── lib/router.js         # #/ addresses: #/, #/resort/stowe, #/how, with filters like ?pass=Ikon&state=VT
