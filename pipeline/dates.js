@@ -30,3 +30,9 @@ export function upcomingDays(now) {
     return { date: d.toISOString().slice(0, 10), weekday: d.getUTCDay() };
   });
 }
+
+// Converts a local time with no offset ("2026-10-05T18:15", as Open-Meteo gives it),
+// plus that place's UTC offset in seconds, to a UTC timestamp like every other time in our file.
+export function toUtc(localTime, utcOffsetSeconds) {
+  return new Date(Date.parse(`${localTime}:00Z`) - utcOffsetSeconds * 1000).toISOString();
+}

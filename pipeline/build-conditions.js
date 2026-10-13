@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { upcomingDays } from './dates.js';
 import { validateConditions, validateResorts } from './validate.js';
-import { weekendSnowfallTotal, unlicensedMetric, icinessPlaceholder } from './derived.js';
+import { weekendSnowfallTotal, unlicensedMetric, icinessMetrics } from './derived.js';
 import { fetchOpenMeteo } from './sources/open-meteo.js';
 import { fetchNohrsc } from './sources/nohrsc.js';
 import { buildMockConditions } from './sources/mock.js';
@@ -42,14 +42,15 @@ async function buildRealConditions(resorts, context) {
   for (const resort of resorts) {
     const w = weather.result[resort.id];
     const s = snowfall.result[resort.id];
+    const iciness = icinessMetrics(w, context.days);
     result[resort.id] = {
       snowfall_24h: s.snowfall_24h,
       snowfall_48h: s.snowfall_48h,
       base_depth: unlicensedMetric(resort, 'in'),
       open_trails: unlicensedMetric(resort, 'trails'),
       temperature: w.temperature,
-      iciness: icinessPlaceholder(),
-      forecast_daily: w.forecast_daily,
+      iciness: iciness.now,
+      forecast_daily: w.forecast_daily.map((day) => ({ ...day, iciness: iciness.byDate[day.date] })),
     };
   }
   return result;

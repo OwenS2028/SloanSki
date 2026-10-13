@@ -1,10 +1,11 @@
-// Weather from Open-Meteo (https://open-meteo.com): the 7-day daily forecast and
-// the current temperature, at each resort's mid-mountain point.
+// Weather from Open-Meteo (https://open-meteo.com): the 7-day daily forecast, the
+// current temperature, and hourly weather for the past 7 days plus the next 7
+// (used by the iciness formula), at each resort's mid-mountain point.
 // Free for non-commercial use; the page must credit "Weather data by Open-Meteo.com".
 
 import { fetchWithRetry } from '../http.js';
 import { metric, missingMetric, round } from '../metric.js';
-import { TIME_ZONE, FORECAST_DAYS } from '../dates.js';
+import { TIME_ZONE, FORECAST_DAYS, toUtc } from '../dates.js';
 
 const SOURCE = 'Open-Meteo forecast (weather model)';
 const CURRENT_SOURCE = 'Open-Meteo current conditions (weather model estimate)';
@@ -20,14 +21,25 @@ const DAILY = {
   wind_speed: { variable: 'wind_speed_10m_max', unit: 'mph', expectedUnit: 'mp/h', decimals: 0 },
 };
 
+// Hourly variables the iciness formula needs, with the units we expect back.
+const HOURLY = {
+  temperature: { variable: 'temperature_2m', expectedUnit: '°F' },
+  rain: { variable: 'rain', expectedUnit: 'inch' },
+  snowfall: { variable: 'snowfall', expectedUnit: 'inch' },
+  weatherCode: { variable: 'weather_code', expectedUnit: 'wmo code' },
+  snowDepthFt: { variable: 'snow_depth', expectedUnit: 'ft' },
+};
+
 const BASE_PARAMS = {
   timezone: TIME_ZONE,
   forecast_days: String(FORECAST_DAYS),
+  past_days: '7', // hourly history for the iciness formula's 7-day look-back
   temperature_unit: 'fahrenheit',
   wind_speed_unit: 'mph',
   precipitation_unit: 'inch',
   daily: Object.values(DAILY).map((d) => d.variable).join(','),
   current: 'temperature_2m',
+  hourly: Object.values(HOURLY).map((h) => h.variable).join(','),
 };
 
 function requestUrl(lats, lons) {
@@ -44,12 +56,11 @@ function checkUnits(location) {
     }
   }
   if (location.current_units.temperature_2m !== '°F') throw new Error('Open-Meteo current temperature is not in °F');
-}
-
-// Open-Meteo gives local time without an offset ("2026-10-05T18:15"), plus the
-// offset separately. Convert to a UTC timestamp like every other time in our file.
-function toUtc(localTime, utcOffsetSeconds) {
-  return new Date(Date.parse(`${localTime}:00Z`) - utcOffsetSeconds * 1000).toISOString();
+  for (const { variable, expectedUnit } of Object.values(HOURLY)) {
+    if (location.hourly_units[variable] !== expectedUnit) {
+      throw new Error(`Open-Meteo returned hourly ${variable} in "${location.hourly_units[variable]}", expected "${expectedUnit}"`);
+    }
+  }
 }
 
 function failedResort(days, reason) {
@@ -60,10 +71,14 @@ function failedResort(days, reason) {
       date,
       ...Object.fromEntries(Object.entries(DAILY).map(([key, d]) => [key, missing(d.unit, FORECAST_STALE_HOURS)])),
     })),
+    weather: null, // no hourly weather, so iciness can't be calculated
+    failure: reason,
   };
 }
 
-// Returns { [resortId]: { temperature, forecast_daily } }. Never throws: if the
+// Returns { [resortId]: { temperature, forecast_daily, weather } }. `weather` is the
+// hourly series for the iciness formula; it is used by the pipeline, not written
+// to conditions.json. Never throws: if the
 // request fails, every value is null with the reason, so the gap is visible.
 export async function fetchOpenMeteo(resorts, { now, days }) {
   const fetchedAt = now.toISOString();
@@ -122,7 +137,18 @@ export async function fetchOpenMeteo(resorts, { now, days }) {
           observedAt: toUtc(loc.current.time, loc.utc_offset_seconds), staleAfterHours: CURRENT_STALE_HOURS,
         });
 
-    result[resort.id] = { temperature, forecast_daily };
+    // Hourly series in the shape rateIciness() expects (see pipeline/iciness.js).
+    const hourly = Object.fromEntries(Object.entries(HOURLY).map(([key, h]) => [key, loc.hourly[h.variable]]));
+    hourly.time = loc.hourly.time;
+    const weather = {
+      hourly,
+      currentHour: loc.current?.time ? `${loc.current.time.slice(0, 13)}:00` : null, // "2026-10-13T14:15" -> "2026-10-13T14:00"
+      utcOffsetSeconds: loc.utc_offset_seconds,
+      sourceUrl,
+      fetchedAt,
+    };
+
+    result[resort.id] = { temperature, forecast_daily, weather };
   });
 
   return { result, error: null };

@@ -2,7 +2,7 @@
 
 Ranks New England ski resorts by current conditions so MIT Sloan students can pick where to ski each weekend.
 
-> **Status:** the pipeline fetches **real** weather and new-snow data (see [Data sources](#data-sources)). Open trails and base depth are empty until a licensed source is available. Iciness and the ranking formula are later steps.
+> **Status:** the pipeline fetches **real** weather and new-snow data (see [Data sources](#data-sources)). Iciness is calculated by the pipeline (see [Iciness formula](#iciness-formula)). Open trails and base depth are empty until a licensed source is available. The ranking formula is a later step.
 
 ## How it works
 
@@ -28,7 +28,7 @@ Chosen and implemented 2026-10-05.
 | `forecast_snowfall_weekend` | Open-Meteo | The pipeline adds up the daily snowfall from today through Sunday. |
 | `temperature` | Open-Meteo "current" value | A model estimate at mid-mountain, **not** a thermometer reading. |
 | `snowfall_24h`, `snowfall_48h` | [NOAA National Snowfall Analysis](https://www.nohrsc.noaa.gov/snowfall/) | Measured snowfall maps (weather stations + radar), published twice daily; the pipeline reads the value at each resort's point. Independent and consistent across resorts. Can undercount mountain snow, because most stations are in valleys. |
-| `iciness` | Computed by the pipeline from Open-Meteo's recent temperature and rain history | The formula is a later step. |
+| `iciness` (now and each forecast morning) | Calculated by the pipeline from Open-Meteo's hourly weather: the past 7 days plus the forecast | See [Iciness formula](#iciness-formula). |
 | `base_depth`, `open_trails` | **None yet.** Written as `null` with the reason "No licensed source yet", plus a link to the resort's own `snow_report_url`. | The intended source is the [SnoCountry feed API](https://feeds.snocountry.net/): resort-submitted reports covering all 60 resorts, with a report timestamp. It needs a purchased key; access has been requested. |
 
 **Terms we've agreed to by using these:**
@@ -58,7 +58,11 @@ SloanSki/
 │   │   ├── open-meteo.js     # 7-day forecast + current temperature
 │   │   ├── nohrsc.js         # NOAA observed 24h/48h snowfall
 │   │   └── mock.js           # made-up data for offline work (npm run pipeline:mock)
-│   ├── derived.js            # values the pipeline calculates (weekend snow total) + placeholders
+│   ├── derived.js            # values the pipeline calculates: weekend snow total, iciness metrics
+│   ├── iciness.js            # the iciness formula (rules and thresholds)
+│   ├── iciness.test.js       # tests for the formula (npm test)
+│   ├── tools/
+│   │   └── backtest-iciness.js  # runs the formula over last winter (npm run backtest:iciness)
 │   ├── metric.js             # builds every metric in the standard shape
 │   ├── validate.js           # safety checks on resorts.json and conditions.json
 │   ├── dates.js              # Eastern-time calendar helpers
@@ -99,6 +103,16 @@ To work offline, or to see the stale flags in action, use made-up data instead (
 
 ```bash
 npm run pipeline:mock
+```
+
+To check the iciness formula (see [Iciness formula](#iciness-formula)):
+
+```bash
+npm test
+```
+
+```bash
+npm run backtest:iciness
 ```
 
 ```bash
@@ -262,7 +276,7 @@ Why `observed_at` matters: once the pipeline runs on a schedule, `fetched_at` wi
 | `base_depth` | Depth of the packed snow base | in |
 | `open_trails` | Trails open now (the total is in `resorts.json`) | trails |
 | `temperature` | Current air temperature (summit or base will be decided when data sources are chosen) | °F |
-| `iciness` | `"low"`, `"moderate"` or `"high"`. How it's worked out will be decided later; the pipeline computes it, never the frontend. | none |
+| `iciness` | `"low"`, `"moderate"` or `"high"`, rated for the current hour. Has two extra fields: `explanation` (plain English) and `inputs` (the numbers the formula used). See [Iciness formula](#iciness-formula). | none |
 
 #### `forecast_daily`: 7-day forecast
 
@@ -275,6 +289,7 @@ A list with one entry per day, from today through 6 days out:
 | `rain` | Forecast rain that day | in |
 | `temp_high` / `temp_low` | Forecast high and low temperatures | °F |
 | `wind_speed` | Forecast wind speed | mph |
+| `iciness` | Iciness rated for **9am** that day, using past weather plus the forecast up to that hour. Same extra fields as the current `iciness`. | none |
 
 Each field except `date` is a metric object. The forecast stops at 7 days because weather forecasts lose most of their accuracy beyond about a week.
 
@@ -292,10 +307,61 @@ Each source sets its own limit, based on how often it updates:
 | NOAA new snowfall | 18h | A new map every 12h, plus a few hours for NOAA to publish it |
 | Open-Meteo current temperature | 6h | Temperature changes fast |
 | Open-Meteo forecasts | 12h | Forecasts update several times a day. Open-Meteo doesn't say when a forecast was issued, so the age is measured from `fetched_at`. |
+| Iciness now | 6h | It depends on the current temperature |
+| Iciness on forecast days | 12h | Same as other forecasts |
 
 If a metric has no limit, the page uses 12h (`DEFAULT_STALE_AFTER_HOURS` in `src/freshness.js`).
 
 With `npm run pipeline:mock`, the made-up data includes three deliberate problems so you can see the flags work: Sunday River's open trails are 20 hours old, Wachusett's base depth is missing, and one day of Loon's wind forecast is missing. Every other mock value is generated from the resort's position in the list.
+
+## Iciness formula
+
+`pipeline/iciness.js` rates how icy the snow surface is likely to be at a given hour, as `low`, `moderate` or `high`. The rating uses hourly temperature, rain, snowfall and weather codes at the resort's mid-mountain point. It's a set of plain rules, not a weighted score, so every rating can be explained in a sentence and checked by hand. The thresholds are educated guesses (version **v1**), meant to be tuned as we get more data.
+
+**How ice forms on New England slopes:**
+1. Rain on snow, then a freeze, makes "boilerplate".
+2. A thaw, then a freeze, makes a refrozen crust.
+3. Days without new snow leave scraped hardpack.
+
+New snow on top undoes all three, and so does a surface that hasn't refrozen yet.
+
+**The rules (v1):**
+1. **Look for an ice-making event in the last 72 hours:**
+   - rain of 0.05 in or more, or any freezing rain or drizzle; or
+   - a thaw: 3+ hours at or above 34°F. It's a *big thaw* if it reaches 40°F.
+2. **Check for a refreeze:** 2 hours in a row at or below 30°F after the event ended.
+3. **Measure the new snow since the refreeze.**
+
+| Situation | Iciness |
+|---|---|
+| Rain or a big thaw → refroze → under 2 in of snow since | high |
+| Small thaw → refroze → under 2 in of snow since | moderate |
+| Any event → refroze → 2–4 in of snow since | moderate |
+| Event, but not refrozen yet (soft or wet now, icy if it freezes) | moderate |
+| No event, but under 1 in of snow in 7 days (hardpack) | moderate |
+| No event, or 4+ in of snow since the refreeze | low |
+
+**Where it's used:**
+- **Now:** rated for the current hour.
+- **Each forecast day:** rated for 9am, when people start skiing, using the past weather plus the forecast up to that hour.
+
+Each rating stores its `explanation` and `inputs`, and its `source` names the formula version. The page shows the explanation; on forecast days, hover over the rating.
+
+**Caveat:** the weather model doesn't know about snowmaking. When it shows no natural snow on the ground, the explanation says so.
+
+### Checking the formula
+
+- **Tests** (`npm test`, file `pipeline/iciness.test.js`): made-up weather scenarios with known right answers, one for each rule. Run them after changing any threshold.
+- **Backtest** (`npm run backtest:iciness`): runs the formula on every morning of last winter at six resorts (Stowe, Killington, Sunday River, Loon, Wachusett, Mohawk). It uses Open-Meteo's archive of past forecasts and the same `rateIciness()` function as the pipeline, and compares the current rules with proposed changes.
+
+**What the backtest found for v1 (winter 2025–26):**
+- **v1 is too sensitive.** It rated 38% of mornings "high" across the six resorts.
+- **Two causes:**
+  - A trace of rain (0.06 in) counts the same as a downpour.
+  - "High" lasts up to 3 days, even though nightly grooming breaks up a refrozen crust.
+- **A proposed v1.1 fixes most of it.** It makes only 0.25 in+ of rain or freezing rain count as severe, and drops "high" to "moderate" 36 hours after the refreeze. That cut "high" to 18% of mornings. The 13 days that stayed "high" at most resorts at once were real rain-and-freeze events.
+- **Not yet adopted.** v1.1 makes "moderate" 63% of mornings. Its main causes are "not refrozen yet" (21%), light rain or small thaws (22%) and hardpack (15%).
+- **Next.** Comparing with resort-reported surface conditions (SnoCountry reports "Icy", "Hard Packed" and so on) is the best way to settle these thresholds.
 
 ## Safety check in the pipeline
 

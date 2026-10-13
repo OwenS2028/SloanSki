@@ -17,6 +17,7 @@ const DAILY_METRICS = [
   ['temp_high', 'High'],
   ['temp_low', 'Low'],
   ['wind_speed', 'Wind'],
+  ['iciness', 'Ice (9am)'],
 ];
 
 // "2026-10-10" -> "Sat Oct 10". We tell the formatter to use UTC because
@@ -54,6 +55,7 @@ function MetricRow({ label, metric, now, totalTrails }) {
       <td>
         {displayOpenTrails(metric, totalTrails) ?? displayValue(metric)}
         {metric?.missing_reason && <div className="muted">{metric.missing_reason}</div>}
+        {metric?.explanation && <div className="muted">{metric.explanation}</div>}
         {metric?.period_start && (
           <div className="muted">
             {formatDate(metric.period_start)} – {formatDate(metric.period_end)}
@@ -82,7 +84,8 @@ function SourceLink({ metric }) {
 function ForecastCell({ metric, now }) {
   const reason = staleReason(metric, now);
   return (
-    <td className={reason ? 'stale' : ''} title={metric?.missing_reason ?? ''}>
+    // Hover over a cell to see why it's missing or, for iciness, how it was rated.
+    <td className={reason ? 'stale' : ''} title={metric?.missing_reason ?? metric?.explanation ?? ''}>
       {displayValue(metric)}
       <StaleLabel reason={reason} />
     </td>

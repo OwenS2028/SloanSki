@@ -8,7 +8,9 @@
     "pipeline:mock": "node pipeline/build-conditions.js --mock",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"pipeline/**/*.test.js\"",
+    "backtest:iciness": "node pipeline/tools/backtest-iciness.js"
   },
   "dependencies": {
     "geotiff": "^3.0.5",

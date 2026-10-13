@@ -20,6 +20,8 @@ export function buildMockConditions(resorts, { now, days }) {
   });
   const gap = (unit, reason) => missingMetric({ unit, source: SOURCE, fetchedAt, staleAfterHours: STALE_HOURS, reason });
 
+  const mockIciness = (level) => ({ ...m(level, null, 1), explanation: 'Mock value, not calculated.', inputs: {} });
+
   const result = {};
   resorts.forEach((resort, index) => {
     const snow24 = index % 5;
@@ -37,6 +39,7 @@ export function buildMockConditions(resorts, { now, days }) {
       wind_speed: resort.id === 'loon' && i === 4
         ? gap('mph', 'Mock gap: forecast had no wind for this day')
         : m(10 + ((i * 3) % 12), 'mph', 3),
+      iciness: mockIciness(ICINESS_LEVELS[(index + i) % 3]),
     }));
 
     result[resort.id] = {
@@ -47,7 +50,7 @@ export function buildMockConditions(resorts, { now, days }) {
         : m(8 + ((index * 7) % 30), 'in', 4),
       open_trails: m(open, 'trails', resort.id === 'sunday-river' ? 20 : 4),
       temperature: m(14 + ((index * 5) % 21), '°F', 1),
-      iciness: m(ICINESS_LEVELS[index % 3], null, 4),
+      iciness: mockIciness(ICINESS_LEVELS[index % 3]),
       forecast_daily,
     };
   });
