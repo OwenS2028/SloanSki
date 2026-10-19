@@ -168,7 +168,7 @@ Once the site is published, GitHub Actions will run the same pipeline on a sched
 
 ## Publishing (GitHub Pages)
 
-**Status: prepared, not published.** No GitHub repository exists yet; everything below is ready for when it does.
+**Status: code on GitHub (private repository), website off.** The workflow's jobs are skipped until the repository variable `PUBLISH_SITE` is set to `true` (Settings → Secrets and variables → Actions → Variables), so nothing runs or publishes yet.
 
 `.github/workflows/deploy.yml` tells GitHub what to do. Every 3 hours (and on each push to `main`, or from the **Run workflow** button on the repo's Actions tab), a fresh GitHub computer:
 1. installs the dependencies (`npm ci`) and runs the tests;
@@ -192,7 +192,7 @@ npx vite preview --base /SloanSki/
 - whether the public site keeps the MIT dome logo (MIT restricts use of its logos);
 - how often to refresh (the `cron` line in `deploy.yml`; GitHub's clock is UTC).
 
-**To publish:** create the repository on GitHub and push `main`, then in the repository's Settings → Pages set Source to "GitHub Actions". Note that GitHub pauses scheduled runs on public repositories after 60 days with no new commits; a push or a manual run restarts them.
+**To publish:** in the repository's Settings → Pages, set Source to "GitHub Actions" (a private repository needs GitHub Pro for this, or make the repository public first). Then set the `PUBLISH_SITE` variable to `true` and run the workflow from the Actions tab. Note that GitHub pauses scheduled runs on public repositories after 60 days with no new commits; a push or a manual run restarts them.
 
 ## Data files
 

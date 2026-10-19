@@ -6,6 +6,10 @@
 # `npm run pipeline` as the local button) → build → publish. conditions.json is made
 # fresh every run and never committed, so the repo's history stays clean.
 # If any step fails, nothing is published and the previous version stays up.
+#
+# OFF SWITCH: both jobs are skipped (no run time used, no failure emails) unless the
+# repository variable PUBLISH_SITE is "true" (repo Settings → Secrets and variables →
+# Actions → Variables). Set it when you're ready for the site to go live.
 
 name: Refresh data and deploy
 
@@ -28,6 +32,7 @@ concurrency:
 
 jobs:
   build:
+    if: vars.PUBLISH_SITE == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
