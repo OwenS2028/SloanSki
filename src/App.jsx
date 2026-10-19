@@ -18,8 +18,10 @@ const IS_DEV = import.meta.env.DEV;
 
 // Downloads one JSON file from public/data. `cache: 'no-store'` makes the browser
 // always get the latest file instead of a saved copy.
+// BASE_URL is where the site lives ("/" locally, "./" in the built site), so the same
+// code works at localhost, at username.github.io/SloanSki/, or on any other address.
 async function loadJson(path) {
-  const response = await fetch(path, { cache: 'no-store' });
+  const response = await fetch(`${import.meta.env.BASE_URL}${path}`, { cache: 'no-store' });
   // A missing file can come back as the HTML page instead of an error, so check the type too.
   const isJson = response.headers.get('content-type')?.includes('json');
   if (!response.ok || !isJson) throw new Error(`Could not load ${path} (missing or not JSON)`);
@@ -51,7 +53,7 @@ export default function App() {
 
   // Load both files at the same time: when the page first appears, and again after each pull.
   useEffect(() => {
-    Promise.all([loadJson('/data/resorts.json'), loadJson('/data/conditions.json')])
+    Promise.all([loadJson('data/resorts.json'), loadJson('data/conditions.json')])
       .then(([resortsData, conditionsData]) => {
         setResorts(resortsData);
         setConditions(conditionsData);

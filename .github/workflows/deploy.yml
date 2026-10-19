@@ -1,0 +1,55 @@
+# Refreshes the data and publishes the site to GitHub Pages.
+# Nothing here runs until the code is pushed to GitHub and Pages is turned on
+# (repo Settings → Pages → Source: "GitHub Actions").
+#
+# Each run, on a fresh GitHub computer: install → test → pull data (the same
+# `npm run pipeline` as the local button) → build → publish. conditions.json is made
+# fresh every run and never committed, so the repo's history stays clean.
+# If any step fails, nothing is published and the previous version stays up.
+
+name: Refresh data and deploy
+
+on:
+  schedule:
+    - cron: '17 */3 * * *' # every 3 hours, at :17 past (GitHub's clock is UTC; off the hour avoids its busiest minutes)
+  workflow_dispatch: # a "Run workflow" button on the repo's Actions tab
+  push:
+    branches: [main] # redeploy whenever new code lands on main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a new run waits for the current one instead of cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run pipeline
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

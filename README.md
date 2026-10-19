@@ -59,6 +59,8 @@ SloanSki/
 ├── README.md
 ├── package.json              # project dependencies + npm scripts (shortcuts like `npm run dev`)
 ├── vite.config.js            # settings for Vite, the dev server/build tool
+├── .github/workflows/
+│   └── deploy.yml            # GitHub Actions: pull data, build, publish to GitHub Pages (not live yet)
 ├── dev/
 │   └── pipeline-refresh-plugin.js  # dev-server-only: lets the page's button run the pipeline
 ├── index.html                # page shell; React draws everything inside <div id="root">
@@ -101,7 +103,7 @@ SloanSki/
     └── freshness.js          # "how old is this?" and "is it stale?" helpers
 ```
 
-Files in `public/` are served exactly as they are, so the page downloads `/data/conditions.json` when it loads. That means the pipeline can update the data without rebuilding the app.
+Files in `public/` are served exactly as they are, so the page downloads `data/conditions.json` (next to the page, wherever it's hosted) when it loads. That means the pipeline can update the data without rebuilding the app.
 
 ## Running it locally
 
@@ -162,7 +164,35 @@ Both run exactly the same script.
 - It runs one pull at a time.
 - It exists only in dev mode, so the built site (`npm run build`) contains no button and no endpoint.
 
-Later the pipeline will run on a schedule (GitHub Actions), and that will replace the button.
+Once the site is published, GitHub Actions will run the same pipeline on a schedule (see [Publishing](#publishing-github-pages)). The button stays for local work.
+
+## Publishing (GitHub Pages)
+
+**Status: prepared, not published.** No GitHub repository exists yet; everything below is ready for when it does.
+
+`.github/workflows/deploy.yml` tells GitHub what to do. Every 3 hours (and on each push to `main`, or from the **Run workflow** button on the repo's Actions tab), a fresh GitHub computer:
+1. installs the dependencies (`npm ci`) and runs the tests;
+2. runs `npm run pipeline`, the same script as the local button, to make a fresh `conditions.json`;
+3. builds the site (`npm run build`) and publishes the `dist/` folder to GitHub Pages.
+
+If any step fails, nothing is published and the previous version stays up. `conditions.json` is made fresh on every run and never committed.
+
+**Works at any address.** The built site uses relative links (`base: './'` in `vite.config.js`) and `#/` page addresses, so it works at `username.github.io/SloanSki/`, on a custom domain, or in a subfolder of a portfolio site. To try the built site under `/SloanSki/` locally:
+
+```bash
+npm run build
+```
+
+```bash
+npx vite preview --base /SloanSki/
+```
+
+**Before publishing, decide:**
+- public or private repository (GitHub Pages from a private repository needs GitHub Pro);
+- whether the public site keeps the MIT dome logo (MIT restricts use of its logos);
+- how often to refresh (the `cron` line in `deploy.yml`; GitHub's clock is UTC).
+
+**To publish:** create the repository on GitHub and push `main`, then in the repository's Settings → Pages set Source to "GitHub Actions". Note that GitHub pauses scheduled runs on public repositories after 60 days with no new commits; a push or a manual run restarts them.
 
 ## Data files
 
