@@ -187,9 +187,8 @@ npm run build
 npx vite preview --base /SloanSki/
 ```
 
-**Before publishing, decide:**
+**Before publishing, decide** (the MIT dome logo stays, decided 2026-10-19):
 - public or private repository (GitHub Pages from a private repository needs GitHub Pro);
-- whether the public site keeps the MIT dome logo (MIT restricts use of its logos);
 - how often to refresh (the `cron` line in `deploy.yml`; GitHub's clock is UTC).
 
 **To publish:** in the repository's Settings → Pages, set Source to "GitHub Actions" (a private repository needs GitHub Pro for this, or make the repository public first). Then set the `PUBLISH_SITE` variable to `true` and run the workflow from the Actions tab. Note that GitHub pauses scheduled runs on public repositories after 60 days with no new commits; a push or a manual run restarts them.
