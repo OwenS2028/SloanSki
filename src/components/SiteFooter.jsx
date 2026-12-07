@@ -13,6 +13,9 @@ export default function SiteFooter() {
       </span>
       <span>·</span>
       <span>Made by and for MIT Sloan skiers</span>
+      <span>·</span>
+      {/* The page shows the MIT logo, so say plainly that this isn't an official MIT site. */}
+      <span>A student project, not an official MIT site</span>
     </footer>
   );
 }

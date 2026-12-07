@@ -168,7 +168,7 @@ Once the site is published, GitHub Actions will run the same pipeline on a sched
 
 ## Publishing (GitHub Pages)
 
-**Status: code on GitHub (private repository), website off.** The workflow's jobs are skipped until the repository variable `PUBLISH_SITE` is set to `true` (Settings → Secrets and variables → Actions → Variables), so nothing runs or publishes yet.
+**Status: live** at https://owens2028.github.io/SloanSki/ (public repository, since 2026-12-07). To take the site down, turn off Pages in Settings → Pages; to pause the data refresh, set the repository variable `PUBLISH_SITE` to anything other than `true` (Settings → Secrets and variables → Actions → Variables).
 
 `.github/workflows/deploy.yml` tells GitHub what to do. Every 3 hours (and on each push to `main`, or from the **Run workflow** button on the repo's Actions tab), a fresh GitHub computer:
 1. installs the dependencies (`npm ci`) and runs the tests;
